@@ -1,0 +1,69 @@
+from io import BytesIO
+from pathlib import Path
+
+import pytest
+from middleware.auth_middleware import generate_token
+
+HEADERS = {'Authorization': 'Bearer ' + generate_token('000000000000000000000004', 'qa.estudios', 'estudios')}
+
+
+@pytest.fixture
+def study(isolated_database, tmp_path, monkeypatch, app):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(app, 'root_path', str(tmp_path))
+    monkeypatch.setattr(app, 'static_folder', str(tmp_path / 'static'))
+    db = isolated_database
+    db.catalogo_examenes.insert_one({'id_catalogo': 990, 'tipo': 'LABORATORIO', 'nombre': 'QA'})
+    db.examenes.insert_one({'id_examen': 990, 'id_atencion': 1})
+    db.examenes_det.insert_one({'id_examen': 990, 'id_catalogo': 990, 'estado': 'PENDIENTE'})
+    return db
+
+
+def upload(client, content=b'%PDF-1.4\nQA SINTETICO', filename='qa.pdf', kind='LABORATORIO'):
+    return client.post('/api/v1/exams/990/results/upload', headers=HEADERS,
+                       data={'type': kind, 'archivos': (BytesIO(content), filename)})
+
+
+@pytest.mark.parametrize('content,filename', [(b'', 'qa.pdf'), (b'fake', 'qa.pdf'), (b'%PDF-1.4', 'qa.exe'), (b'%PDF-1.4', 'qa.png')])
+def test_invalid_file_never_writes(client, study, content, filename):
+    assert upload(client, content, filename).status_code == 400
+    assert study.examenes_det.find_one({'id_examen': 990})['estado'] == 'PENDIENTE'
+    assert not list(Path('.').rglob('qa.*'))
+
+
+def test_wrong_type_does_not_create_orphan_file(client, study):
+    study.catalogo_examenes.insert_one({'id_catalogo': 991, 'tipo': 'GABINETE'})
+    assert upload(client, kind='GABINETE').status_code == 400
+    assert not list(Path('.').rglob('*.pdf'))
+
+
+def test_upload_preview_and_duplicate_protection(client, study):
+    assert upload(client).status_code == 200
+    detail = study.examenes_det.find_one({'id_examen': 990})
+    assert detail['estado'] == 'REALIZADO'
+    file = detail['archivo_resultado']
+    assert client.get('/api/v1/exams/990/results/file', headers=HEADERS,
+                      query_string={'filename': file}).status_code == 200
+    assert client.get('/api/v1/exams/990/results/file', query_string={'filename': file}).status_code == 401
+    assert upload(client).status_code == 400
+    assert len(list(Path('.').rglob('*.pdf'))) == 1
+
+
+def test_invalid_edit_keeps_original_attachment(client, study):
+    assert upload(client).status_code == 200
+    before = study.examenes_det.find_one({'id_examen': 990})
+    response = client.put('/api/v1/exams/990/edit', headers=HEADERS,
+                          data={'type': 'LABORATORIO', 'eliminar_archivos': before['archivo_resultado'],
+                                'archivos': (BytesIO(b'fake'), 'qa.pdf')})
+    assert response.status_code == 400
+    assert study.examenes_det.find_one({'id_examen': 990}) == before
+    assert len(list(Path('.').rglob('*.pdf'))) == 1
+
+
+def test_edit_cannot_remove_last_attachment(client, study):
+    assert upload(client).status_code == 200
+    name = study.examenes_det.find_one({'id_examen': 990})['archivo_resultado']
+    response = client.put('/api/v1/exams/990/edit', headers=HEADERS,
+                          data={'type': 'LABORATORIO', 'eliminar_archivos': name})
+    assert response.status_code == 400
+    assert len(list(Path('.').rglob('*.pdf'))) == 1
