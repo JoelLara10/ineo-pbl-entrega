@@ -13,13 +13,26 @@ import Medications from '../pages/enfermeria/EnfermeriaMedicationsScreen';
 import Assessment from '../pages/enfermeria/EnfermeriaAssessmentScreen';
 import Balance from '../pages/enfermeria/EnfermeriaFluidBalanceScreen';
 import Care from '../pages/enfermeria/EnfermeriaCareScreen';
+import MedicalList from '../pages/medico/MedicoScreen';
+import NursingList from '../pages/enfermeria/EnfermeriaScreen';
 const { t } = vi.hoisted(() => ({ t: key => key }));
 vi.mock('../services/api', () => ({ default: { get: vi.fn(), post: vi.fn() } }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t, i18n: { language: 'es' } }) }));
 vi.mock('react-router-dom', () => ({ useLocation: () => ({ state: {} }), useNavigate: () => vi.fn() }));
 vi.mock('../context/PatientContext', () => ({ usePatient: () => ({ selectedPatient: { id_atencion: 1, Id_exp: 1 } }) }));
+vi.mock('../context/AuthContext', () => ({ useAuth: () => ({ user: { username: 'QA' } }) }));
 beforeEach(() => { clearClinicalCache(); vi.clearAllMocks(); });
 afterEach(cleanup);
+it.each([['Medical', MedicalList], ['Nursing', NursingList]])('%s list shows its cached patient before the API responds', async (_name, Component) => {
+ const data = { beds_consulta: [{ id_cama: 1, id_atencion: 1, Id_exp: 1, nom_pac: 'QA CACHE', estatus: 'OCUPADA', tiene_atencion: true }], beds_preparacion: [], beds_recuperacion: [] };
+ setClinicalCache('medical_qa_/medico', data);
+ let resolve; api.get.mockImplementation(() => new Promise(done => { resolve = done; }));
+ render(<Component />);
+ await screen.findByText('QA CACHE');
+ expect(screen.getByText('common.cachedDataRefreshing')).toBeTruthy();
+ await act(async () => { resolve({ data: { beds_consulta: [], beds_preparacion: [], beds_recuperacion: [] } }); });
+ await waitFor(() => expect(screen.queryByText('QA CACHE')).toBeNull());
+});
 it.each([
  ['signos', Vitals, 'vital-signs'], ['notas', Notes, 'nursing-notes'], ['medicamentos', Medications, 'medications'],
  ['valoración', Assessment, 'nursing-assessment'], ['balance', Balance, 'fluid-balance'], ['cuidados', Care, 'nursing-care'],
