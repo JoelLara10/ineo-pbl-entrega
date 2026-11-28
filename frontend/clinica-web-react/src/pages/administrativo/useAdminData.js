@@ -40,6 +40,7 @@ export default function useAdminData(cacheKey, loader, initialValue) {
       setError('');
     } catch (requestError) {
       if (currentRequest !== requestId.current) return;
+      if ([401, 403].includes(requestError?.response?.status) || requestError?.code === 'ERR_SESSION_CHANGED') { setData(initialData.current); setUpdatedAt(null); }
       setError(adminErrorMessage(requestError, t));
     } finally {
       if (currentRequest === requestId.current) {

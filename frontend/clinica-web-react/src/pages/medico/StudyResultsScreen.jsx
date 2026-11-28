@@ -43,7 +43,12 @@ function StudyResultsScreen() {
   const reloadData = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) {setErrorMessage('Selecciona un paciente válido.'); setLoading(false); return;}
     setLoading(true);
-    await Promise.all([load(`/paciente/${idAtencion}/${idExp}`, data => setPatient(data.paciente), 'object'),load(`/exams/patient/${idAtencion}?type=LABORATORIO`,setLabResults),load(`/exams/patient/${idAtencion}?type=GABINETE`,setImagingResults)]);
+    const resources = [[`/paciente/${idAtencion}/${idExp}`, data => setPatient(data.paciente), 'object'], [`/exams/patient/${idAtencion}?type=LABORATORIO`, setLabResults, 'array'], [`/exams/patient/${idAtencion}?type=GABINETE`, setImagingResults, 'array']];
+    const available = new Set();
+    await Promise.all(resources.map(([url, apply, shape]) => load(url, data => {
+      apply(data); available.add(url);
+      if (available.size === resources.length) setLoading(false);
+    }, shape)));
     if (current()) setLoading(false);
   };
   useEffect(() => {reloadData();},[idAtencion,idExp]);
@@ -153,6 +158,8 @@ function StudyResultsScreen() {
       </article>
     );
   };
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

@@ -84,7 +84,7 @@ it('uses only a temporary cached copy after a failed refresh and recovers',async
  clearClinicalCache(); // Expired cache must not hide data already visible on this screen.
  api.get.mockRejectedValueOnce(new Error('private token'));
  await act(async()=>{await result.current.load('/appointments/1/medical-notes',apply);});
- expect(result.current.connection.status).toBe('cache');expect(apply).toHaveBeenCalledTimes(2);
+ expect(result.current.connection.status).toBe('cache');expect(apply).toHaveBeenLastCalledWith([{id_nota:1}]);
  api.get.mockResolvedValueOnce({data:[]});
  await act(async()=>{await result.current.load('/appointments/1/medical-notes',apply);});
  expect(result.current.connection.status).toBe('remote');
@@ -98,7 +98,8 @@ it('does not apply a late request after unmount',async()=>{
 it('discards an earlier history response after a newer refresh',async()=>{
  const resolvers=[];api.get.mockImplementation(()=>new Promise(done=>resolvers.push(done)));
  const {result}=renderHook(()=>useMedicalRequests('1_1'));const apply=vi.fn();let first,second;
- await act(async()=>{first=result.current.load('/appointments/1/medical-notes',apply);second=result.current.load('/appointments/1/medical-notes',apply);});
+ await act(async()=>{first=result.current.load('/appointments/1/medical-notes',apply);});
+ await act(async()=>{second=result.current.load('/appointments/1/medical-notes',apply);});
  await act(async()=>{resolvers[1]({data:[{id_nota:2}]});await second;resolvers[0]({data:[{id_nota:1}]});await first;});
  expect(apply).toHaveBeenCalledTimes(1);expect(apply).toHaveBeenCalledWith([{id_nota:2}]);
 });
@@ -107,5 +108,5 @@ it('never falls back to a cached history after permission denial',async()=>{
  await act(async()=>{await result.current.load('/appointments/1/medical-notes',apply);});
  apply.mockClear();api.get.mockRejectedValueOnce({response:{status:403,data:{error:'private token'}}});
  await act(async()=>{await result.current.load('/appointments/1/medical-notes',apply);});
- expect(result.current.connection.status).toBe('error');expect(apply).not.toHaveBeenCalled();expect(result.current.connection.message).not.toMatch(/private token/);
+ expect(result.current.connection.status).toBe('error');expect(result.current.connection.denied).toBe(true);expect(apply).toHaveBeenLastCalledWith([]);expect(result.current.connection.message).not.toMatch(/private token/);
 });

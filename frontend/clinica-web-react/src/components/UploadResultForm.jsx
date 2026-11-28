@@ -43,7 +43,7 @@ function StudyForm() {
     if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
       setError(t('studies.missingExamId')); setLoading(false); return;
     }
-    await requests.load(`/exams/${id_examen}/info`, data => { setSolicitud(data); }, value => value && typeof value.paciente === 'string');
+    await requests.load(`/exams/${id_examen}/info`, data => { setLoading(false); setSolicitud(data); }, value => value && typeof value.paciente === 'string');
     if (requests.current()) setLoading(false);
   };
   useEffect(() => { reload(); }, [id_examen, tipo]);
@@ -158,6 +158,8 @@ function StudyForm() {
       </div>
     );
   }
+
+  if (requests.connection.denied) return <ConnectionStatus {...requests.connection} />;
 
   return (
     <div style={styles.page}>

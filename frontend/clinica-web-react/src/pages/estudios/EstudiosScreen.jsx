@@ -153,11 +153,8 @@ export default function EstudiosScreen() {
         if (cachedEntry && Array.isArray(cachedEntry.data)) {
           cachedData = cachedEntry.data;
           showPage(cachedData);
-          if (cachedEntry.isFresh && !force) {
-            setLoading(false);
-            setLoadingMessage('');
-            return;
-          }
+          setLoading(false);
+          setLoadingMessage('');
         } else if (!force) {
           setHasCachedData(false);
           setAllItems([]);
@@ -242,7 +239,7 @@ export default function EstudiosScreen() {
           const cachedEntry = await getCacheEntry(CacheKeys.counts);
           if (cachedEntry) {
             setCounts(cachedEntry.data);
-            if (cachedEntry.isFresh) return;
+
           }
         }
         const response = await api.get('/exams/counts');

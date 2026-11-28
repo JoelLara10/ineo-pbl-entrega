@@ -1,3 +1,5 @@
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/adminError';
 import { nursingContextError, validateNursingInput } from '../../utils/nursingValidation';
 import { NursingPatientCard, NursingFormCard, NursingHistoryCard } from '../../components/nursing/NursingSections';
@@ -25,8 +27,9 @@ export default function EnfermeriaCareScreen() {
   const currentAttention = useRef(idAtencion);
   currentAttention.current = idAtencion;
   const [loadingHistory, setLoadingHistory] = useState(false);
-  const [historyError, setHistoryError] = useState('');
+  const [historyError] = useState('');
   const [history, setHistory] = useState([]);
+  const requests = useMedicalRequests(`nursing:${idAtencion}:${idExp}`);
   const [formData, setFormData] = useState({
     diagnostico_enfermeria: '',
     objetivos: '',
@@ -53,19 +56,9 @@ export default function EnfermeriaCareScreen() {
   const loadHistory = useCallback(async () => {
     if (!idAtencion) return;
     setLoadingHistory(true);
-    setHistoryError('');
-    try {
-      const response = await api.get(`/appointments/${idAtencion}/nursing-care`);
-      if (currentAttention.current !== idAtencion) return;
-      if (!Array.isArray(response.data)) throw new Error('invalid_response');
-      setHistory(response.data || []);
-    } catch (error) {
-      if (currentAttention.current !== idAtencion) return;
-      setHistoryError(adminErrorMessage(error, t));
-
-    } finally {
-      setLoadingHistory(false);
-    }
+    const records = await requests.load(`/appointments/${idAtencion}/nursing-care`, data => { setHistory(data); setLoadingHistory(false); });
+    if (requests.current()) setLoadingHistory(false);
+    return records;
   }, [idAtencion, t]);
 
   useEffect(() => {
@@ -104,6 +97,8 @@ export default function EnfermeriaCareScreen() {
     }
   };
 
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} onRetry={loadHistory} />;
+
   return (
     <main className="nursing-care-page">
       <header className="nursing-care-header">
@@ -116,6 +111,7 @@ export default function EnfermeriaCareScreen() {
         </div>
         <div className="nursing-care-header-spacer" />
       </header>
+      <MedicalConnectionStatus {...requests.connection} onRetry={loadHistory} />
 
       <NursingPatientCard theme="care" title={t('nursingCare.selectedPatient')} label={patientLabel} />
 

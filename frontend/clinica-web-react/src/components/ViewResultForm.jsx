@@ -34,7 +34,7 @@ function StudyForm() {
     if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
       setError(t('studies.missingExamId')); setLoading(false); return;
     }
-    await requests.load(`/exams/${id_examen}/files?type=${tipo}`, data => { setArchivos(data); setSelectedFile(previous => data.find(file => file.nombre === previous?.nombre) || data[0] || null); }, 'array');
+    await requests.load(`/exams/${id_examen}/files?type=${tipo}`, data => { setLoading(false); setArchivos(data); setSelectedFile(previous => data.find(file => file.nombre === previous?.nombre) || data[0] || null); }, 'array');
     if (requests.current()) { setLoading(false); setPreviewRevision(value => value + 1); }
   };
   useEffect(() => { reload(); }, [id_examen, tipo]);
@@ -154,6 +154,8 @@ function StudyForm() {
       </div>
     );
   }
+
+  if (requests.connection.denied) return <ConnectionStatus {...requests.connection} />;
 
   return (
     <div style={styles.page}>

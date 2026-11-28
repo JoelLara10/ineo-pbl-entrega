@@ -1,7 +1,6 @@
 import MedicalRefreshButton from '../../components/MedicalRefreshButton';
 import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -12,11 +11,7 @@ import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
 
-const CACHE_PREFIX = 'ineo_web_cache_medico_patient_detail_';
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function calculateAge(fecnac) {
   if (!fecnac) return 'N/A';
@@ -90,6 +85,8 @@ export default function PatientDetailScreen() {
     { title: t('medicalDetail.results'), subtitle: t('medicalDetail.resultsSub'), icon: FiActivity, color: '#7c3aed', background: '#faf5ff', path: '/medico/resultados' },
     { title: t('medicalDetail.print'), subtitle: t('medicalDetail.printSub'), icon: FiFileText, color: '#4f46e5', background: '#eef2ff', path: '/medico/imprimir' },
   ];
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

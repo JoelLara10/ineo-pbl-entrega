@@ -43,11 +43,12 @@ function StudyForm() {
 
   const requests = useMedicalRequests(`studies:${id_examen}:${tipo}`);
   const initialized = useRef(false);
+  const dirty = useRef(false);
   const reload = async () => {
     if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
       setError(t('studies.missingExamId')); setLoading(false); return;
     }
-    await requests.load(`/exams/${id_examen}/edit-info?type=${tipo}`, data => { if (!initialized.current) { setInfo({ paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [], observaciones: data.observaciones || '' }); setArchivosAEliminar({}); initialized.current = true; } else { setInfo(previous => ({ ...previous, paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [] })); } }, value => value && typeof value.paciente === 'string' && Array.isArray(value.archivos));
+    await requests.load(`/exams/${id_examen}/edit-info?type=${tipo}`, data => { setLoading(false); if (!initialized.current) { setInfo({ paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [], observaciones: data.observaciones || '' }); setArchivosAEliminar({}); initialized.current = true; } else { setInfo(previous => ({ ...previous, observaciones: dirty.current ? previous.observaciones : data.observaciones || '', paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [] })); } }, value => value && typeof value.paciente === 'string' && Array.isArray(value.archivos));
     if (requests.current()) setLoading(false);
   };
   useEffect(() => { reload(); }, [id_examen, tipo]);
@@ -184,6 +185,8 @@ function StudyForm() {
     );
   }
 
+  if (requests.connection.denied) return <ConnectionStatus {...requests.connection} />;
+
   return (
     <>
       <style>{`
@@ -286,7 +289,7 @@ function StudyForm() {
               rows="4"
               placeholder={t('studies.observationsPlaceholder')}
               value={info.observaciones}
-              onChange={(e) => setInfo({ ...info, observaciones: e.target.value })}
+              onChange={(e) => { dirty.current = true; setInfo({ ...info, observaciones: e.target.value }); }}
             />
           </div>
 
