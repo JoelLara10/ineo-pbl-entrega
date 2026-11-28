@@ -9,10 +9,24 @@ import io
 import os
 import tempfile
 import traceback
+from functools import wraps
 
 from utils.database import serialize_doc
 
 pdf_bp = Blueprint('pdf', __name__, url_prefix='/pdf')
+
+def clinical_pdf_auth(handler):
+    """Accept Bearer headers and keep existing mobile downloads compatible."""
+    authenticated = token_required(handler)
+    @wraps(handler)
+    def wrapped(*args, **kwargs):
+        if not request.headers.get('Authorization'):
+            legacy_token = request.args.get('token')
+            if legacy_token:
+                request.environ['HTTP_AUTHORIZATION'] = 'Bearer ' + legacy_token
+        return authenticated(*args, **kwargs)
+    return wrapped
+
 
 
 # ==================== FUNCIONES AUXILIARES ====================
@@ -123,15 +137,12 @@ def get_identification_sheet(id_exp, id_atencion):
 
 # ==================== PDF DE SIGNOS VITALES ====================
 @pdf_bp.route('/vital-signs/<int:id_signos>', methods=['GET'])
+@clinical_pdf_auth
 def get_vital_signs_pdf(id_signos):
     try:
-        token = request.args.get('token')
         id_atencion = request.args.get('id_atencion', type=int)
-        if not token or not id_atencion:
-            return jsonify({'error': 'Token e id_atencion son requeridos'}), 400
-        from middleware.auth_middleware import verify_token
-        if not verify_token(token):
-            return jsonify({'error': 'Token inválido o expirado'}), 401
+        if not id_atencion:
+            return jsonify({'error': 'id_atencion es requerido'}), 400
         db = get_db()
         datos = db['signos_vitales'].find_one({'id_signos': id_signos, 'id_atencion': id_atencion})
         if not datos:
@@ -201,17 +212,14 @@ def get_vital_signs_pdf(id_signos):
 # ==================== PDF DE NOTA MÉDICA ====================
 @pdf_bp.route('/medical-note/<int:id_nota>', methods=['GET'])
 
+@clinical_pdf_auth
 def get_medical_note_pdf(id_nota):
     try:
-        token = request.args.get('token')
         id_atencion = request.args.get('id_atencion', type=int)
         
-        if not token or not id_atencion:
-            return jsonify({'error': 'Token e id_atencion son requeridos'}), 400
+        if not id_atencion:
+            return jsonify({'error': 'id_atencion es requerido'}), 400
 
-        from middleware.auth_middleware import verify_token
-        if not verify_token(token):
-            return jsonify({'error': 'Token inválido o expirado'}), 401
 
         db = get_db()
 
@@ -245,7 +253,7 @@ def get_medical_note_pdf(id_nota):
         pdf.ln(5)
 
         pdf.set_font('Arial', '', 11)
-        pdf.cell(0, 7, f"Paciente: {datos['papell']} {datos['sapell']} {datos['nom_pac']}", ln=True)
+        pdf.cell(0, 7, f"Paciente: {datos['papell']} {datos.get('sapell', '')} {datos['nom_pac']}", ln=True)
         pdf.cell(0, 7, f"Expediente: {datos['Id_exp']}", ln=True)
         pdf.cell(0, 7, f"Fecha: {formatear_fecha(datos.get('fecha_registro'))}", ln=True)
         if datos.get('medico_nombre'):
@@ -286,16 +294,13 @@ def get_medical_note_pdf(id_nota):
 
 # ==================== PDF DE DIAGNÓSTICO ====================
 @pdf_bp.route('/diagnosis/<int:id_diagnostico>', methods=['GET'])
+@clinical_pdf_auth
 def get_diagnosis_pdf(id_diagnostico):
     try:
-        token = request.args.get('token')
         id_atencion = request.args.get('id_atencion', type=int)
-        if not token or not id_atencion:
-            return jsonify({'error': 'Token e id_atencion son requeridos'}), 400
+        if not id_atencion:
+            return jsonify({'error': 'id_atencion es requerido'}), 400
 
-        from middleware.auth_middleware import verify_token
-        if not verify_token(token):
-            return jsonify({'error': 'Token inválido o expirado'}), 401
 
         db = get_db()
         if not db['diagnosticos'].find_one({'id_diagnostico': id_diagnostico, 'id_atencion': id_atencion}):
@@ -328,7 +333,7 @@ def get_diagnosis_pdf(id_diagnostico):
         pdf.ln(5)
 
         pdf.set_font('Arial', '', 11)
-        pdf.cell(0, 7, f"Paciente: {datos['papell']} {datos['sapell']} {datos['nom_pac']}", ln=True)
+        pdf.cell(0, 7, f"Paciente: {datos['papell']} {datos.get('sapell', '')} {datos['nom_pac']}", ln=True)
         pdf.cell(0, 7, f"Expediente: {datos['Id_exp']}", ln=True)
         pdf.cell(0, 7, f"Fecha: {formatear_fecha(datos.get('fecha_registro'))}", ln=True)
         if datos.get('medico_nombre'):
@@ -368,16 +373,13 @@ def get_diagnosis_pdf(id_diagnostico):
 
 # ==================== PDF DE RECETA ====================
 @pdf_bp.route('/prescription/<int:id_receta>', methods=['GET'])
+@clinical_pdf_auth
 def get_prescription_pdf(id_receta):
     try:
-        token = request.args.get('token')
         id_atencion = request.args.get('id_atencion', type=int)
-        if not token or not id_atencion:
-            return jsonify({'error': 'Token e id_atencion son requeridos'}), 400
+        if not id_atencion:
+            return jsonify({'error': 'id_atencion es requerido'}), 400
 
-        from middleware.auth_middleware import verify_token
-        if not verify_token(token):
-            return jsonify({'error': 'Token inválido o expirado'}), 401
 
         db = get_db()
         if not db['recetas'].find_one({'id_receta': id_receta, 'id_atencion': id_atencion}):
@@ -410,7 +412,7 @@ def get_prescription_pdf(id_receta):
         pdf.ln(5)
 
         pdf.set_font('Arial', '', 11)
-        pdf.cell(0, 7, f"Paciente: {datos['papell']} {datos['sapell']} {datos['nom_pac']}", ln=True)
+        pdf.cell(0, 7, f"Paciente: {datos['papell']} {datos.get('sapell', '')} {datos['nom_pac']}", ln=True)
         pdf.cell(0, 7, f"Expediente: {datos['Id_exp']}", ln=True)
         pdf.cell(0, 7, f"Fecha: {formatear_fecha(datos.get('fecha_registro'))}", ln=True)
         if datos.get('medico_nombre'):
@@ -454,16 +456,13 @@ def get_prescription_pdf(id_receta):
 
 # ==================== PDF DE LABORATORIO ====================
 @pdf_bp.route('/lab/<int:id_examen>', methods=['GET'])
+@clinical_pdf_auth
 def get_lab_pdf(id_examen):
     try:
-        token = request.args.get('token')
         id_atencion = request.args.get('id_atencion', type=int)
-        if not token or not id_atencion:
-            return jsonify({'error': 'Token e id_atencion son requeridos'}), 400
+        if not id_atencion:
+            return jsonify({'error': 'id_atencion es requerido'}), 400
 
-        from middleware.auth_middleware import verify_token
-        if not verify_token(token):
-            return jsonify({'error': 'Token inválido o expirado'}), 401
 
         db = get_db()
         if not db['examenes'].find_one({'id_examen': id_examen, 'id_atencion': id_atencion}):
@@ -525,7 +524,7 @@ def get_lab_pdf(id_examen):
         pdf.ln(5)
 
         pdf.set_font('Arial', '', 11)
-        pdf.cell(0, 7, f"Paciente: {encabezado['papell']} {encabezado['sapell']} {encabezado['nom_pac']}", ln=True)
+        pdf.cell(0, 7, f"Paciente: {encabezado['papell']} {encabezado.get('sapell', '')} {encabezado['nom_pac']}", ln=True)
         pdf.cell(0, 7, f"Expediente: {encabezado['Id_exp']}", ln=True)
         pdf.cell(0, 7, f"Fecha de solicitud: {formatear_fecha(encabezado.get('fecha'))}", ln=True)
         if encabezado.get('medico_nombre'):
@@ -577,16 +576,13 @@ def get_lab_pdf(id_examen):
 
 # ==================== PDF DE GABINETE ====================
 @pdf_bp.route('/imaging/<int:id_examen>', methods=['GET'])
+@clinical_pdf_auth
 def get_imaging_pdf(id_examen):
     try:
-        token = request.args.get('token')
         id_atencion = request.args.get('id_atencion', type=int)
-        if not token or not id_atencion:
-            return jsonify({'error': 'Token e id_atencion son requeridos'}), 400
+        if not id_atencion:
+            return jsonify({'error': 'id_atencion es requerido'}), 400
 
-        from middleware.auth_middleware import verify_token
-        if not verify_token(token):
-            return jsonify({'error': 'Token inválido o expirado'}), 401
 
         db = get_db()
         if not db['examenes'].find_one({'id_examen': id_examen, 'id_atencion': id_atencion}):
@@ -634,7 +630,7 @@ def get_imaging_pdf(id_examen):
         pdf.ln(5)
 
         pdf.set_font('Arial', '', 11)
-        pdf.cell(0, 7, f"Paciente: {encabezado['papell']} {encabezado['sapell']} {encabezado['nom_pac']}", ln=True)
+        pdf.cell(0, 7, f"Paciente: {encabezado['papell']} {encabezado.get('sapell', '')} {encabezado['nom_pac']}", ln=True)
         pdf.cell(0, 7, f"Expediente: {encabezado['Id_exp']}", ln=True)
         pdf.cell(0, 7, f"Fecha de solicitud: {formatear_fecha(encabezado.get('fecha'))}", ln=True)
         if encabezado.get('medico_nombre'):

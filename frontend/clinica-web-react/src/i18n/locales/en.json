@@ -515,7 +515,8 @@
     "previous": "Previous",
     "next": "Next",
     "remoteDataLoaded": "Data refreshed from the server.",
-    "cachedDataWarning": "Offline: showing a temporary copy."
+    "cachedDataWarning": "Offline: showing a temporary copy.",
+    "reload": "Refresh"
   },
   "vitalSigns": {
     "eyebrow": "NURSING",
@@ -839,7 +840,7 @@
     "imagingExamsDesc": "Latest imaging request",
     "preparing": "Preparing...",
     "print": "Print",
-    "docsNote": "Documents will open in a new tab as PDFs ready for printing.",
+    "docsNote": "Documents will download as PDFs ready to open or print.",
     "footer": "OftalCore v2.0 - Document printing",
     "recentHistory": "Recently printed documents",
     "lastDocuments": "Last {{count}}",
