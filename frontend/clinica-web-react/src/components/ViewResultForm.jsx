@@ -55,6 +55,9 @@ function StudyForm() {
       params: { filename: selectedFile.nombre },
       responseType: 'blob',
     }).then(({ data }) => {
+      if (!(data instanceof Blob) || !data.size || !/^(application\/pdf|image\/(png|jpeg))$/i.test(data.type)) {
+        throw new Error('Invalid attachment');
+      }
       objectUrl = URL.createObjectURL(data);
       if (cancelled) URL.revokeObjectURL(objectUrl);
       else setPreviewUrl(objectUrl);
@@ -101,7 +104,12 @@ function StudyForm() {
     }
 
     if (ext === 'pdf') {
-      return <iframe title={selectedFile.nombre} src={previewUrl} style={styles.pdfFrame} />;
+      return <div style={styles.previewPdf}>
+        <FiFile size={64} color="#667eea" />
+        <p style={styles.pdfName}>{selectedFile.nombre}</p>
+        <p style={styles.pdfInfo}>{t('studies.openPdfInViewer')}</p>
+        <a href={previewUrl} download={selectedFile.nombre} style={{ display: 'inline-block', padding: '12px 20px', borderRadius: 12, backgroundColor: '#4f46e5', color: '#fff', textDecoration: 'none' }}>{t('studies.downloadPdf')}</a>
+      </div>;
     } else if (['png', 'jpg', 'jpeg', 'gif'].includes(ext)) {
       return (
         <div style={styles.imageContainer}>

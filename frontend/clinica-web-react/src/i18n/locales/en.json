@@ -122,6 +122,7 @@
     "footer": "OftalCore v2.0 - Hospital Management System"
   },
   "studies": {
+    "openPdfInViewer": "Download the PDF to open it in your viewer.",
     "module": "Studies",
     "management": "Study Management",
     "labRequests": "Lab Requests",

@@ -34,3 +34,17 @@ it.each([Upload, Edit])('keeps the draft and shows only the cached connection ca
   expect(draft.value).toBe('BORRADOR QA SIN ENVIAR');
   expect(api.post).not.toHaveBeenCalled(); expect(api.put).not.toHaveBeenCalled();
 });
+it('offers an authenticated PDF download without a blocked embedded frame', async () => {
+  const create = vi.fn(() => 'blob:qa-pdf');
+  vi.stubGlobal('URL', { createObjectURL: create, revokeObjectURL: vi.fn() });
+  api.get.mockImplementation(url => Promise.resolve({ data: url.includes('/results/file')
+    ? new Blob(['%PDF-1.4 QA SINTETICO'], { type: 'application/pdf' })
+    : [{ nombre: 'qa.pdf', tipo: 'pdf' }] }));
+  show(View);
+  const link = await screen.findByRole('link', { name: 'studies.downloadPdf' });
+  expect(link.getAttribute('href')).toBe('blob:qa-pdf');
+  expect(link.getAttribute('download')).toBe('qa.pdf');
+  expect(document.querySelector('iframe')).toBeNull();
+  expect(api.get.mock.calls.find(([url]) => url.includes('/results/file'))[1].responseType).toBe('blob');
+  cleanup(); vi.unstubAllGlobals();
+});
