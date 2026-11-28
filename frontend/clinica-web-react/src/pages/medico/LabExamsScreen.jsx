@@ -38,7 +38,7 @@ function LabExamsScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true); setLoadingCatalog(true);
-    await Promise.all([load('/exams/catalog?type=LABORATORIO', setExams), load(`/exams/requested/${idAtencion}?type=LABORATORIO`, setHistory)]);
+    await Promise.all([load('/exams/catalog?type=LABORATORIO', data => { setExams(data); setLoadingCatalog(false); }), load(`/exams/requested/${idAtencion}?type=LABORATORIO`, data => { setHistory(data); setLoadingHistory(false); })]);
     if (current()) { setLoadingHistory(false); setLoadingCatalog(false); }
   };
   const reloadAll = reloadHistory;

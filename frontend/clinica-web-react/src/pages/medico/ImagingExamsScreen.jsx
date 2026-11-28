@@ -38,7 +38,7 @@ function ImagingExamsScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true); setLoadingCatalog(true);
-    await Promise.all([load('/exams/catalog?type=GABINETE', setExams), load(`/exams/requested/${idAtencion}?type=GABINETE`, setHistory)]);
+    await Promise.all([load('/exams/catalog?type=GABINETE', data => { setExams(data); setLoadingCatalog(false); }), load(`/exams/requested/${idAtencion}?type=GABINETE`, data => { setHistory(data); setLoadingHistory(false); })]);
     if (current()) { setLoadingHistory(false); setLoadingCatalog(false); }
   };
   const reloadAll = reloadHistory;

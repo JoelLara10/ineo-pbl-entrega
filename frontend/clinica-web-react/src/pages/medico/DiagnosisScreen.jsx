@@ -36,7 +36,7 @@ function DiagnosisScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true); setLoadingData(true);
-    await Promise.all([load(`/appointments/${idAtencion}/diagnosis`, data => {setCurrentDiagnosis(data); if (!dirty.current) setFormData({diagnostico_principal:data.diagnostico_principal || '', diagnosticos_secundarios:data.diagnosticos_secundarios || '', observaciones:data.observaciones || ''});}, 'object'),load(`/appointments/${idAtencion}/diagnosis/history`,setHistory)]);
+    await Promise.all([load(`/appointments/${idAtencion}/diagnosis`, data => {setCurrentDiagnosis(data); if (!dirty.current) setFormData({diagnostico_principal:data.diagnostico_principal || '', diagnosticos_secundarios:data.diagnosticos_secundarios || '', observaciones:data.observaciones || ''});}, 'object'),load(`/appointments/${idAtencion}/diagnosis/history`, data => { setHistory(data); setLoadingHistory(false); })]);
     if (current()) { setLoadingHistory(false); setLoadingData(false); }
   };
   const reloadAll = reloadHistory;

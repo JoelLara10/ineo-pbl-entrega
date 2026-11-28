@@ -59,7 +59,7 @@ export default function PatientDetailScreen() {
   const reloadData = async () => {
     if (!/^[1-9]\d*$/.test(String(routeIdAtencion)) || !/^[1-9]\d*$/.test(String(routeIdExp))) {setErrorMessage('Selecciona un paciente válido.');setLoading(false);return;}
     setLoading(true);
-    await load(`/paciente/${routeIdAtencion}/${routeIdExp}`,setPatient,value => Boolean(value?.paciente));
+    await load(`/paciente/${routeIdAtencion}/${routeIdExp}`, data => { setPatient(data); setLoading(false); },value => Boolean(value?.paciente));
     if(current()) setLoading(false);
   };
   useEffect(() => {setPatient(null);reloadData();},[routeIdAtencion,routeIdExp]);

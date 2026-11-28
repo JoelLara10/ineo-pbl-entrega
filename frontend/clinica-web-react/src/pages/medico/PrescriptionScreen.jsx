@@ -44,7 +44,7 @@ function PrescriptionScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true);
-    await load(`/appointments/${idAtencion}/prescriptions`, setHistory);
+    await load(`/appointments/${idAtencion}/prescriptions`, data => { setHistory(data); setLoadingHistory(false); });
     if (current()) { setLoadingHistory(false); }
   };
   const reloadAll = reloadHistory;
