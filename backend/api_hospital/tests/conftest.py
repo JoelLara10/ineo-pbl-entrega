@@ -14,6 +14,8 @@ os.environ['SECRET_KEY'] = 'ineo-test-only-secret-32-characters'
 @pytest.fixture(autouse=True)
 def isolated_database(monkeypatch):
     import mongomock
+    from mongomock.gridfs import enable_gridfs_integration
+    enable_gridfs_integration()
     from utils.database import db_instance
     from testing.seed import reset
     from security.login_limiter import login_limiter

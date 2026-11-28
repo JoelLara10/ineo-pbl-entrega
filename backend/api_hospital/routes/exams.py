@@ -5,6 +5,7 @@ from utils.database import get_db, serialize_doc, get_next_sequence
 from datetime import datetime, date
 from bson import ObjectId
 from services.exam_service import ExamService
+from services.study_files import read_study_file, study_file_response, store_study_file
 from werkzeug.utils import secure_filename
 from utils.safe_files import confined_file
 import os
@@ -327,6 +328,10 @@ def get_exam_result_file(id_examen):
         if requested not in (stored_path, stored_basename) and requested_basename != stored_basename:
             continue
 
+        stored = read_study_file(id_examen, stored_basename)
+        if stored is not None:
+            return study_file_response(stored)
+
         candidates = []
         if os.path.isabs(stored_path):
             candidates.append(stored_path)
@@ -346,6 +351,9 @@ def get_exam_result_file(id_examen):
             except ValueError:
                 is_allowed = False
             if is_allowed and os.path.isfile(candidate):
+                # Preserve an available legacy attachment before a temporary disk is recycled.
+                with open(candidate, 'rb') as legacy:
+                    store_study_file(id_examen, stored_basename, legacy)
                 return send_from_directory(
                     os.path.dirname(candidate),
                     os.path.basename(candidate),
@@ -569,6 +577,12 @@ def download_exam_file(filename):
     tipo = request.args.get('tipo', '').upper()
     if tipo not in ('LABORATORIO', 'GABINETE'):
         abort(400, 'Tipo de examen no válido')
+
+    prefix = filename.split('_', 1)[0]
+    if prefix.isdigit():
+        stored = read_study_file(int(prefix), filename)
+        if stored is not None:
+            return study_file_response(stored)
 
     # Carpeta base donde se guardan los archivos
     base_dir = ('static/resultados/laboratorio' if tipo == 'LABORATORIO'
