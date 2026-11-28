@@ -99,3 +99,32 @@ def test_edit_replaces_persistent_file_and_keeps_other_request_files(client, stu
     result = client.get('/api/v1/exams/990/results/file', headers=HEADERS,
                         query_string={'filename': name})
     assert result.status_code == 200 and result.data.endswith(b'REPLACEMENT QA')
+
+
+def test_available_legacy_file_is_migrated_before_temporary_disk_disappears(client, study):
+    folder = Path('static/resultados/laboratorio')
+    folder.mkdir(parents=True)
+    file = folder / '990_legacy.pdf'
+    file.write_bytes(b'%PDF-1.4\nLEGACY QA')
+    study.examenes_det.update_one({'id_examen': 990}, {'$set': {
+        'archivo_resultado': file.name, 'estado': 'REALIZADO'}})
+    endpoint = '/api/v1/exams/990/results/file?filename=' + file.name
+    assert client.get(endpoint, headers=HEADERS).status_code == 200
+    assert study['study_files.files'].count_documents({}) == 1
+    file.unlink()
+    response = client.get(endpoint, headers=HEADERS)
+    assert response.status_code == 200 and response.data.endswith(b'LEGACY QA')
+    legacy = client.get('/api/v1/exams/download/990_legacy.pdf?tipo=LABORATORIO', headers=HEADERS)
+    assert legacy.status_code == 200 and legacy.data == response.data
+
+
+def test_delete_only_removes_persistent_attachments_for_requested_exam(client, study):
+    from services.study_files import store_study_file
+    assert upload(client).status_code == 200
+    with client.application.app_context():
+        store_study_file(991, '991_foreign.pdf', BytesIO(b'%PDF-1.4\nOTHER QA'))
+    response = client.delete('/api/v1/exams/990/results?type=LABORATORIO', headers=HEADERS)
+    assert response.status_code == 200
+    assert study.examenes.count_documents({'id_examen': 990}) == 0
+    assert study['study_files.files'].count_documents({'metadata.id_examen': 990}) == 0
+    assert study['study_files.files'].count_documents({'metadata.id_examen': 991}) == 1
