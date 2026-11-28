@@ -78,6 +78,7 @@ it('una respuesta tardía de otro paciente no aparece bajo la atención nueva', 
   api.get.mockImplementationOnce(() => new Promise(resolve => { resolveOld = resolve; }))
     .mockResolvedValue({ data: [] });
   const view = render(<Notes />);
+  await waitFor(() => expect(typeof resolveOld).toBe('function'));
   stable.patient = { id_atencion: 3, Id_exp: 3 };
   view.rerender(<Notes />);
   resolveOld({ data: [{ id_nota: 777, nota: 'NO MOSTRAR PACIENTE ANTERIOR' }] });

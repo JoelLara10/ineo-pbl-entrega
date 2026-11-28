@@ -37,13 +37,20 @@ function VitalSignsListScreen() {
   const reloadData = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) {setErrorMessage('Selecciona un paciente válido.'); setLoading(false); return;}
     setLoading(true);
-    await Promise.all([load(`/paciente/${idAtencion}/${idExp}`, data => setPatient(data.paciente), 'object'),load(`/appointments/${idAtencion}/vital-signs`,setHistory)]);
+    const resources = [[`/paciente/${idAtencion}/${idExp}`, data => setPatient(data.paciente), 'object'], [`/appointments/${idAtencion}/vital-signs`, setHistory, 'array']];
+    const available = new Set();
+    await Promise.all(resources.map(([url, apply, shape]) => load(url, data => {
+      apply(data); available.add(url);
+      if (available.size === resources.length) setLoading(false);
+    }, shape)));
     if (current()) setLoading(false);
   };
   useEffect(() => {reloadData();},[idAtencion,idExp]);
 
 
   const openPdfForVitalSigns = async id => {try {await downloadMedicalPdf(`/pdf/vital-signs/${id}`,idAtencion);} catch(error) {window.alert(adminErrorMessage(error));}};
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
+
   return (
     <div style={styles.page}>
       <div style={styles.header}>

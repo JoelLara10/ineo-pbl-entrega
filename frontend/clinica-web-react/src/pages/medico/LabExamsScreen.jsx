@@ -2,7 +2,6 @@ import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/medicalFeedback';
 import { validatePrescription } from '../../utils/medicalSecurity';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -12,10 +11,7 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
-const CACHE_TTL = 5 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(key, data, ttl); }
 
 function LabExamsScreen() {
   const { t, i18n } = useTranslation();
@@ -42,7 +38,7 @@ function LabExamsScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true); setLoadingCatalog(true);
-    await Promise.all([load('/exams/catalog?type=LABORATORIO', setExams), load(`/exams/requested/${idAtencion}?type=LABORATORIO`, setHistory)]);
+    await Promise.all([load('/exams/catalog?type=LABORATORIO', data => { setExams(data); setLoadingCatalog(false); }), load(`/exams/requested/${idAtencion}?type=LABORATORIO`, data => { setHistory(data); setLoadingHistory(false); })]);
     if (current()) { setLoadingHistory(false); setLoadingCatalog(false); }
   };
   const reloadAll = reloadHistory;
@@ -69,6 +65,8 @@ function LabExamsScreen() {
       if (current()) window.alert(adminErrorMessage(error));
     } finally { sending.current = false; if (current()) setLoading(false); }
   };
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

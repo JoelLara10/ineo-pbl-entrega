@@ -59,7 +59,7 @@ function PrintDocsScreen() {
   const reloadData = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) {setErrorMessage('Selecciona un paciente válido.'); setLoading(false); return;}
     setLoading(true);
-    await load(`/paciente/${idAtencion}/${idExp}`, data => setPatientInfo(data.paciente), 'object');
+    await load(`/paciente/${idAtencion}/${idExp}`, data => { setPatientInfo(data.paciente); setLoading(false); }, 'object');
     if (current()) setLoading(false);
   };
   useEffect(() => {reloadData();},[idAtencion,idExp]);
@@ -136,6 +136,8 @@ function PrintDocsScreen() {
     { id: 'lab-exams', title: t('printDocs.labExams'), description: t('printDocs.labExamsDesc'), icon: FiFileText, color: '#0ea5e9', accent: '#f0f9ff' },
     { id: 'imaging-exams', title: t('printDocs.imagingExams'), description: t('printDocs.imagingExamsDesc'), icon: MdOutlineScreenshotMonitor, color: '#7c3aed', accent: '#faf5ff' },
   ];
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

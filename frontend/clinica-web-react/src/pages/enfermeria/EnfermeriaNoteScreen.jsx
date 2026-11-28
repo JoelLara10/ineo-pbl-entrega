@@ -1,6 +1,7 @@
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/adminError';
 import { nursingContextError, validateNursingInput } from '../../utils/nursingValidation';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -9,11 +10,7 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
-const CACHE_PREFIX = 'ineo_web_cache_enfermeria_notes_';
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 export default function EnfermeriaNoteScreen() {
   const { t, i18n } = useTranslation();
@@ -25,13 +22,14 @@ export default function EnfermeriaNoteScreen() {
   const idAtencion = location.state?.id_atencion || selectedPatient?.id_atencion;
   const idExp = location.state?.Id_exp || selectedPatient?.Id_exp;
   const [loading, setLoading] = useState(false);
-  const [historyError, setHistoryError] = useState('');
+  const [historyError] = useState('');
   const sending = useRef(false);
   const currentAttention = useRef(idAtencion);
   currentAttention.current = idAtencion;
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [history, setHistory] = useState([]);
+  const requests = useMedicalRequests(`nursing:${idAtencion}:${idExp}`);
   const [note, setNote] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -47,60 +45,15 @@ export default function EnfermeriaNoteScreen() {
 
     setErrorMessage('');
 
-    const loadNursingNotesHistory = async (forceRefresh = false) => {
-      setLoadingHistory(true);
-    setHistoryError('');
-      const cacheKey = String(idAtencion);
-
-      if (!forceRefresh) {
-        const cachedData = getCachedValue(cacheKey);
-        if (cachedData) {
-          setHistory(cachedData);
-          setLoadingHistory(false);
-          return;
-        }
-      }
-
-      try {
-        const response = await api.get(`/appointments/${idAtencion}/nursing-notes`);
-      if (currentAttention.current !== idAtencion) return;
-      if (!Array.isArray(response.data)) throw new Error('invalid_response');
-        const nextHistory = response.data || [];
-        setCachedValue(cacheKey, nextHistory);
-        setHistory(nextHistory);
-      } catch (error) {
-      if (currentAttention.current !== idAtencion) return;
-      setHistoryError(adminErrorMessage(error, t));
-        const cachedData = getCachedValue(cacheKey);
-        if (cachedData) {
-          setHistory(cachedData);
-        }
-      } finally {
-        setLoadingHistory(false);
-      }
-    };
-
-    loadNursingNotesHistory();
+    reloadHistory();
   }, [idAtencion]);
 
   const reloadHistory = async () => {
     if (!idAtencion) return;
     setLoadingHistory(true);
-    setHistoryError('');
-
-    try {
-      const response = await api.get(`/appointments/${idAtencion}/nursing-notes`);
-      if (currentAttention.current !== idAtencion) return;
-      if (!Array.isArray(response.data)) throw new Error('invalid_response');
-      const nextHistory = response.data || [];
-      setCachedValue(String(idAtencion), nextHistory);
-      setHistory(nextHistory);
-    } catch (error) {
-      if (currentAttention.current !== idAtencion) return;
-      setHistoryError(adminErrorMessage(error, t));
-    } finally {
-      setLoadingHistory(false);
-    }
+    const records = await requests.load(`/appointments/${idAtencion}/nursing-notes`, data => { setHistory(data); setLoadingHistory(false); });
+    if (requests.current()) setLoadingHistory(false);
+    return records;
   };
 
   const handleSubmit = async () => {
@@ -128,6 +81,8 @@ export default function EnfermeriaNoteScreen() {
     }
   };
 
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} onRetry={reloadHistory} />;
+
   return (
     <div style={styles.page}>
       <div style={styles.header}>
@@ -140,6 +95,7 @@ export default function EnfermeriaNoteScreen() {
         </div>
         <div style={styles.headerSpacer} />
       </div>
+      <MedicalConnectionStatus {...requests.connection} onRetry={reloadHistory} />
 
       {historyError && <div role="alert" style={{ margin: '16px 0', padding: 16, background: '#fff7ed', color: '#9b1c1c' }}><span>{historyError}</span> <button type="button" disabled={loadingHistory} onClick={() => reloadHistory()}>{t('common.retry')}</button></div>}
       <section style={styles.patientCard}>

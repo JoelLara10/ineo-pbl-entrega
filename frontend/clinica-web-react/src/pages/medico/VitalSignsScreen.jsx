@@ -3,7 +3,6 @@ import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/medicalFeedback';
 import { validateNursingInput } from '../../utils/nursingValidation';
 import { validatePrescription } from '../../utils/medicalSecurity';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -12,11 +11,7 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
-const CACHE_PREFIX = 'ineo_web_cache_medico_vital_signs_';
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function parseNumericValue(value) {
   if (!value || value === '') return null;
@@ -45,7 +40,7 @@ function VitalSignsScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true);
-    await load(`/appointments/${idAtencion}/vital-signs`, setHistory);
+    await load(`/appointments/${idAtencion}/vital-signs`, data => { setHistory(data); setLoadingHistory(false); });
     if (current()) { setLoadingHistory(false); }
   };
   const reloadAll = reloadHistory;
@@ -78,6 +73,8 @@ function VitalSignsScreen() {
     { key: 'peso', label: t('vitalSigns.peso'), placeholder: '70' },
     { key: 'talla', label: t('vitalSigns.talla'), placeholder: '1.70' },
   ];
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>
