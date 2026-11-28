@@ -1,3 +1,4 @@
+import MedicalRefreshButton from '../../components/MedicalRefreshButton';
 import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { formatRegionalDate } from '../../i18n/regional';
@@ -161,11 +162,10 @@ function StudyResultsScreen() {
           <div style={styles.headerEyebrow}>MÉDICO</div>
           <h1 style={styles.headerTitle}>{t('studyResults.title')}</h1>
         </div>
-        <div style={styles.headerSpacer} />
+        <MedicalRefreshButton onClick={reloadData} disabled={loading} />
       </div>
 
       <MedicalConnectionStatus status={connection.status} message={connection.message} />
-      <button type="button" onClick={reloadData}>Recargar</button>
       <section style={styles.patientCard}>
         <div style={styles.patientAvatar}><FiUser size={30} color="#fff" /></div>
         <div>
