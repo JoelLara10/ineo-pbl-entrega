@@ -123,10 +123,10 @@ function StudyForm() {
       await removeCache(CACHE_KEYS.counts);
       await removeCache(CACHE_KEYS.examenInfo(id_examen));
 
+      if (!requests.current()) return;
       window.alert(t('studies.uploadSuccess'));
       navigate(`/estudios?initialSection=${returnSection}`);
     } catch (err) {
-      console.error('Error uploading:', err);
       let msg = t('studies.uploadError');
       msg = adminErrorMessage(err, msg);
 

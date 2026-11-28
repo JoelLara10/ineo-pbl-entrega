@@ -47,7 +47,7 @@ function StudyForm() {
     if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
       setError(t('studies.missingExamId')); setLoading(false); return;
     }
-    await requests.load(`/exams/${id_examen}/edit-info?type=${tipo}`, data => { if (!initialized.current) { setInfo({ paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [], observaciones: data.observaciones || '' }); setArchivosAEliminar({}); initialized.current = true; } }, value => value && typeof value.paciente === 'string' && Array.isArray(value.archivos));
+    await requests.load(`/exams/${id_examen}/edit-info?type=${tipo}`, data => { if (!initialized.current) { setInfo({ paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [], observaciones: data.observaciones || '' }); setArchivosAEliminar({}); initialized.current = true; } else { setInfo(previous => ({ ...previous, paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [] })); } }, value => value && typeof value.paciente === 'string' && Array.isArray(value.archivos));
     if (requests.current()) setLoading(false);
   };
   useEffect(() => { reload(); }, [id_examen, tipo]);
@@ -147,10 +147,10 @@ function StudyForm() {
       await removeCache(CACHE_KEYS.counts);
       await removeCache(CACHE_KEYS.examenInfo(id_examen));
 
+      if (!requests.current()) return;
       alert(t('studies.changesSaved'));
       navigate(`/estudios?initialSection=${returnSection}`);
     } catch (err) {
-      console.error('Error updating:', err);
       let msg = t('studies.updateError');
       msg = adminErrorMessage(err, msg);
       alert(msg);
