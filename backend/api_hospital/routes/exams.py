@@ -228,9 +228,13 @@ def get_study_counts():
 @token_required
 @role_required('admin', 'estudios')
 def update_exam_results(id_examen):
-    data = request.get_json()
-    if 'results' not in data:
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get('results'), list) or not data['results']:
         return jsonify({'error': 'Se requieren los resultados'}), 400
+    if any(not isinstance(item, dict) or type(item.get('id_catalogo')) is not int
+           or not isinstance(item.get('resultado'), str) or not item['resultado'].strip()
+           for item in data['results']):
+        return jsonify({'error': 'Los resultados no son válidos'}), 400
     result = ExamService.update_exam_results(id_examen, data['results'])
     if not result:
         return jsonify({'error': 'Examen no encontrado'}), 404
@@ -287,7 +291,7 @@ def get_patient_exams(id_atencion):
 
 @exams_bp.route('/<int:id_examen>/results/file', methods=['GET'])
 @token_required
-@role_required('admin', 'medico')
+@role_required('admin', 'medico', 'estudios')
 def get_exam_result_file(id_examen):
     """Entrega un adjunto solo si está asociado al examen solicitado."""
     requested = request.args.get('filename', '').strip()
@@ -400,6 +404,8 @@ def upload_exam_results_multiple(id_examen):
         print("=== Subida exitosa ===")
         return jsonify({'message': 'Resultados subidos correctamente'}), 200
 
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 400
     except Exception as e:
         print(f"Error en upload_exam_results: {e}")
         import traceback
@@ -493,6 +499,8 @@ def update_exam_results_edit(id_examen):
         if not result:
             return jsonify({'error': 'Error al actualizar'}), 400
         return jsonify({'message': 'Actualizado correctamente'}), 200
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 400
     except Exception as e:
         print(f"Error en update_exam_results_edit: {e}")
         import traceback

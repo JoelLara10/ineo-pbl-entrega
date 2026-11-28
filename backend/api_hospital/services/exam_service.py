@@ -5,6 +5,13 @@ import os
 import re
 from werkzeug.utils import secure_filename
 from utils.safe_files import confined_file
+from utils.study_uploads import validate_study_upload
+from flask import current_app, has_app_context
+
+
+def study_directory(relative):
+    root = current_app.root_path if has_app_context() else os.getcwd()
+    return os.path.join(root, relative)
 
 class ExamService:
 
@@ -355,7 +362,7 @@ class ExamService:
 
     @staticmethod
     def upload_exam_file(id_examen, file):
-        upload_dir = 'uploads/exams'
+        upload_dir = study_directory('uploads/exams')
         os.makedirs(upload_dir, exist_ok=True)
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         safe_name = secure_filename(file.filename or '')
@@ -380,6 +387,7 @@ class ExamService:
 
     @staticmethod
     def upload_exam_results(id_examen, exam_type, files, observaciones=''):
+        validate_study_upload(files, observaciones)
         db = get_collection('examenes_det').database
         ids_catalogo = ExamService._get_catalog_ids_by_type(exam_type)
         if not ids_catalogo:
@@ -389,10 +397,18 @@ class ExamService:
         if not exam:
             return False
 
+        pending_query = {
+            'id_examen': id_examen,
+            'id_catalogo': {'$in': ids_catalogo},
+            'estado': {'$regex': '^PENDIENTE$', '$options': 'i'}
+        }
+        if not db['examenes_det'].find_one(pending_query):
+            return False
+
         if exam_type.upper() == 'LABORATORIO':
-            upload_folder = 'static/resultados/laboratorio'
+            upload_folder = study_directory('static/resultados/laboratorio')
         else:
-            upload_folder = 'static/resultados/gabinete'
+            upload_folder = study_directory('static/resultados/gabinete')
 
         os.makedirs(upload_folder, exist_ok=True)
 
@@ -435,7 +451,7 @@ class ExamService:
             }}
         )
         print(f"Documentos actualizados: {result.modified_count}")
-        return True
+        return result.modified_count > 0
     
 
 
@@ -514,6 +530,7 @@ class ExamService:
 
     @staticmethod
     def update_edit(id_examen, exam_type, new_files, delete_files, observaciones):
+        validate_study_upload(new_files, observaciones)
         db = get_collection('examenes_det').database
         ids_catalogo = ExamService._get_catalog_ids_by_type(exam_type)
         if not ids_catalogo:
@@ -530,8 +547,11 @@ class ExamService:
         archivos_actuales = [a.strip() for a in archivo_str.split(',') if a.strip()]
         archivos_actuales = list(dict.fromkeys(archivos_actuales))
 
+        if not [name for name in archivos_actuales if name not in delete_files] and not new_files:
+            raise ValueError('Conserva o agrega al menos un archivo de resultados.')
+
         # Eliminar archivos marcados
-        upload_folder = 'static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete'
+        upload_folder = study_directory('static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete')
         if delete_files:
             for nombre in delete_files:
                 # Only files registered on this exam can be removed.
@@ -631,7 +651,7 @@ class ExamService:
         ))
 
         # 2. Eliminar archivos físicos
-        upload_folder = 'static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete'
+        upload_folder = study_directory('static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete')
         for row in rows:
             archivo = row.get('archivo_resultado')
             if archivo:
