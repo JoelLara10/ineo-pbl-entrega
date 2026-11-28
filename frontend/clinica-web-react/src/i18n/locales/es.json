@@ -515,7 +515,8 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "remoteDataLoaded": "Datos actualizados desde el servidor.",
-    "cachedDataWarning": "Sin conexión: se muestra una copia temporal."
+    "cachedDataWarning": "Sin conexión: se muestra una copia temporal.",
+    "reload": "Recargar"
   },
   "vitalSigns": {
     "eyebrow": "ENFERMERÍA",
@@ -839,7 +840,7 @@
     "imagingExamsDesc": "Última solicitud de gabinete",
     "preparing": "Preparando...",
     "print": "Imprimir",
-    "docsNote": "Los documentos se abrirán en una nueva pestaña como PDF listos para impresión.",
+    "docsNote": "Los documentos se descargarán como PDF listos para abrir o imprimir.",
     "footer": "OftalCore v2.0 - Impresión de documentos",
     "recentHistory": "Últimos documentos impresos",
     "lastDocuments": "Últimos {{count}}",

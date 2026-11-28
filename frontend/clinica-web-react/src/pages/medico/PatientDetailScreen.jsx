@@ -1,3 +1,4 @@
+import MedicalRefreshButton from '../../components/MedicalRefreshButton';
 import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
@@ -100,11 +101,10 @@ export default function PatientDetailScreen() {
           <div style={styles.headerEyebrow}>MÉDICO</div>
           <h1 style={styles.headerTitle}>{t('medicalDetail.title')}</h1>
         </div>
-        <div style={styles.headerSpacer} />
+        <MedicalRefreshButton onClick={reloadData} disabled={loading} />
       </div>
 
       <MedicalConnectionStatus status={connection.status} message={connection.message} />
-      <button type="button" onClick={reloadData}>Recargar</button>
       {loading ? (
         <div style={styles.loadingCard}>{t('medicalDetail.loading')}</div>
       ) : errorMessage ? (
