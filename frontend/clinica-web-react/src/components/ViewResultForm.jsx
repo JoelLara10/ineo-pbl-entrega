@@ -27,6 +27,7 @@ function StudyForm() {
   const [previewUrl, setPreviewUrl] = useState('');
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState('');
+  const [previewRevision, setPreviewRevision] = useState(0);
 
   const requests = useMedicalRequests(`studies:${id_examen}:${tipo}`);
   const reload = async () => {
@@ -34,7 +35,7 @@ function StudyForm() {
       setError(t('studies.missingExamId')); setLoading(false); return;
     }
     await requests.load(`/exams/${id_examen}/files?type=${tipo}`, data => { setArchivos(data); setSelectedFile(previous => data.find(file => file.nombre === previous?.nombre) || data[0] || null); }, 'array');
-    if (requests.current()) setLoading(false);
+    if (requests.current()) { setLoading(false); setPreviewRevision(value => value + 1); }
   };
   useEffect(() => { reload(); }, [id_examen, tipo]);
 
@@ -76,7 +77,7 @@ function StudyForm() {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [id_examen, selectedFile?.nombre, t]);
+  }, [id_examen, selectedFile?.nombre, previewRevision, t]);
 
   // Render preview
   const renderPreview = () => {

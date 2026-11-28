@@ -3,9 +3,11 @@ from datetime import datetime
 from bson import ObjectId
 import os
 import re
+from urllib.parse import quote
 from werkzeug.utils import secure_filename
 from utils.safe_files import confined_file
 from utils.study_uploads import validate_study_upload
+from services.study_files import store_study_file, delete_study_file
 from flask import current_app, has_app_context
 
 
@@ -426,10 +428,8 @@ class ExamService:
             filename_secure = secure_filename(file.filename)
             ts = datetime.now().strftime('%Y%m%d%H%M%S%f')
             nombre_guardado = f"{id_examen}_{ts}_{filename_secure}"
-            filepath = os.path.join(upload_folder, nombre_guardado)
-            file.save(filepath)
+            store_study_file(id_examen, nombre_guardado, file)
             nombres_guardados.append(nombre_guardado)
-            print(f"Archivo guardado: {filepath}")
 
         if not nombres_guardados:
             print("No se guardó ningún archivo válido.")
@@ -552,6 +552,7 @@ class ExamService:
 
         # Eliminar archivos marcados
         upload_folder = study_directory('static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete')
+        delete_after = []
         if delete_files:
             for nombre in delete_files:
                 # Only files registered on this exam can be removed.
@@ -562,11 +563,7 @@ class ExamService:
                 except ValueError:
                     continue
                 archivos_actuales.remove(nombre)
-                if ruta.is_file():
-                    try:
-                        os.remove(ruta)
-                    except:
-                        pass
+                delete_after.append((nombre, ruta))
 
         # Guardar nuevos archivos
         os.makedirs(upload_folder, exist_ok=True)
@@ -579,8 +576,7 @@ class ExamService:
                 filename_secure = secure_filename(file.filename)
                 ts = datetime.now().strftime('%Y%m%d%H%M%S%f')
                 nombre_guardado = f"{id_examen}_{ts}_{filename_secure}"
-                filepath = os.path.join(upload_folder, nombre_guardado)
-                file.save(filepath)
+                store_study_file(id_examen, nombre_guardado, file)
                 nuevos_guardados.append(nombre_guardado)
 
         archivos_finales = archivos_actuales + nuevos_guardados
@@ -596,6 +592,11 @@ class ExamService:
                 'estado': 'REALIZADO'
             }}
         )
+        if result.modified_count > 0:
+            for nombre, ruta in delete_after:
+                delete_study_file(id_examen, nombre)
+                if ruta.is_file():
+                    os.remove(ruta)
         return result.modified_count > 0
     
 
@@ -614,7 +615,6 @@ class ExamService:
             "estado": {"$regex": "^REALIZADO$", "$options": "i"}
         }, {"archivo_resultado": 1})
 
-        folder = 'laboratorio' if tipo == 'LABORATORIO' else 'gabinete'
         archivos_dict = {}
         for d in dets:
             ar = d.get('archivo_resultado')
@@ -625,7 +625,7 @@ class ExamService:
                         archivos_dict[nombre] = {
                             'nombre': nombre,
                             'tipo': nombre.split('.')[-1].lower(),
-                            'url': f'/static/resultados/{folder}/{nombre}'
+                            'url': f'/api/v1/exams/{id_examen}/results/file?filename={quote(nombre, safe="")}'
                         }
         return list(archivos_dict.values())
     
@@ -658,6 +658,7 @@ class ExamService:
                 for nombre in archivo.split(','):
                     nombre = nombre.strip()
                     if nombre:
+                        delete_study_file(id_examen, nombre)
                         try:
                             ruta = confined_file(upload_folder, nombre)
                         except ValueError:

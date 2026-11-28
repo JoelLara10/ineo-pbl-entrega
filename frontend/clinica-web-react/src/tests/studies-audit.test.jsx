@@ -48,3 +48,16 @@ it('offers an authenticated PDF download without a blocked embedded frame', asyn
   expect(api.get.mock.calls.find(([url]) => url.includes('/results/file'))[1].responseType).toBe('blob');
   cleanup(); vi.unstubAllGlobals();
 });
+it('retries the same attachment after a connection failure using refresh', async () => {
+  vi.stubGlobal('URL', { createObjectURL: () => 'blob:qa-recovered', revokeObjectURL: vi.fn() });
+  let connected = false;
+  api.get.mockImplementation(url => url.includes('/results/file')
+    ? connected ? Promise.resolve({ data: new Blob(['%PDF-1.4'], { type: 'application/pdf' }) }) : Promise.reject(new Error('Network Error'))
+    : Promise.resolve({ data: [{ nombre: 'qa.pdf', tipo: 'pdf' }] }));
+  show(View);
+  await screen.findByText('studies.couldNotLoadFiles');
+  connected = true;
+  fireEvent.click(screen.getByRole('button', { name: 'common.reload' }));
+  expect((await screen.findByRole('link', { name: 'studies.downloadPdf' })).getAttribute('href')).toBe('blob:qa-recovered');
+  cleanup(); vi.unstubAllGlobals();
+});
