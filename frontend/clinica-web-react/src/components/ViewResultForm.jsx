@@ -1,3 +1,6 @@
+import useMedicalRequests from '../hooks/useMedicalRequests';
+import ConnectionStatus from './MedicalConnectionStatus';
+import MedicalRefreshButton from './MedicalRefreshButton';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FiArrowLeft, FiEye, FiFolder, FiFile } from 'react-icons/fi';
@@ -5,6 +8,10 @@ import api from '../services/api';
 import { useTranslation } from 'react-i18next';
 
 export default function ViewResultForm() {
+  const location = useLocation();
+  return <StudyForm key={location.search} />;
+}
+function StudyForm() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -21,33 +28,15 @@ export default function ViewResultForm() {
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState('');
 
-  useEffect(() => {
-    const loadFiles = async () => {
-      if (!id_examen) {
-        setError(t('studies.missingExamId'));
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        const response = await api.get(`/exams/${id_examen}/files`, {
-          params: { type: tipo },
-        });
-        setArchivos(response.data);
-        if (response.data.length > 0) {
-          setSelectedFile(response.data[0]);
-        }
-        setError('');
-      } catch (err) {
-        console.error('Error loading files:', err);
-        setError(t('studies.couldNotLoadFiles'));
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadFiles();
-  }, [id_examen, tipo, t]);
+  const requests = useMedicalRequests(`studies:${id_examen}:${tipo}`);
+  const reload = async () => {
+    if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
+      setError(t('studies.missingExamId')); setLoading(false); return;
+    }
+    await requests.load(`/exams/${id_examen}/files?type=${tipo}`, data => { setArchivos(data); setSelectedFile(previous => data.find(file => file.nombre === previous?.nombre) || data[0] || null); }, 'array');
+    if (requests.current()) setLoading(false);
+  };
+  useEffect(() => { reload(); }, [id_examen, tipo]);
 
   const handleSelectFile = (file) => {
     setSelectedFile(file);
@@ -168,8 +157,9 @@ export default function ViewResultForm() {
           <div style={styles.headerEyebrow}>{t('studies.results')}</div>
           <h1 style={styles.headerTitle}>{t('studies.viewResults')}</h1>
         </div>
-        <div style={{ width: 44 }}></div>
+          <MedicalRefreshButton onClick={reload} />
       </div>
+      <ConnectionStatus {...requests.connection} />
 
       {/* Main content: two columns */}
       <div style={styles.main}>

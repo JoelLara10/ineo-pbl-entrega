@@ -21,7 +21,7 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe.each([
-  ['view', ViewResultForm, '/exams/123/files'],
+  ['view', ViewResultForm, '/exams/123/files?type=LABORATORIO'],
   ['edit', EditResultForm, '/exams/123/edit-info?type=LABORATORIO'],
   ['upload', UploadResultForm, '/exams/123/info'],
 ])('Study request safety for %s', (_name, Form, endpoint) => {

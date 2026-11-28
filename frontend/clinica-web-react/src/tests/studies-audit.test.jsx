@@ -1,0 +1,36 @@
+// @vitest-environment jsdom
+import React from 'react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import Upload from '../components/UploadResultForm';
+import Edit from '../components/EditResultForm';
+import View from '../components/ViewResultForm';
+import api from '../services/api';
+import { clearClinicalCache } from '../services/clinicalCache';
+vi.mock('../services/api', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn() } }));
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: key => key }) }));
+beforeEach(() => { vi.clearAllMocks(); clearClinicalCache(); vi.spyOn(window, 'alert').mockImplementation(() => {}); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+function show(Form) { return render(<MemoryRouter initialEntries={['/form?id_examen=990']}><Form /></MemoryRouter>); }
+it.each([Upload, Edit, View])('recovers after a safe connection failure using the header icon', async Form => {
+  api.get.mockRejectedValue(new Error('private mongodb password'));
+  show(Form);
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/conexión/));
+  expect(document.body.textContent).not.toContain('password');
+  api.get.mockResolvedValue({ data: Form === View ? [] : { paciente: 'QA SINTETICO', archivos: [] } });
+  fireEvent.click(screen.getByRole('button', { name: 'common.reload' }));
+  await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+});
+it.each([Upload, Edit])('keeps the draft and shows only the cached connection card on a failed reload', async Form => {
+  api.get.mockResolvedValue({ data: { paciente: 'QA SINTETICO', archivos: ['qa.pdf'], observaciones: 'original' } });
+  show(Form);
+  await screen.findByText('QA SINTETICO', { exact: false });
+  const draft = screen.getByRole('textbox');
+  fireEvent.change(draft, { target: { value: 'BORRADOR QA SIN ENVIAR' } });
+  api.get.mockRejectedValue(new Error('Network Error'));
+  fireEvent.click(screen.getByRole('button', { name: 'common.reload' }));
+  await screen.findByText('common.cachedDataWarning');
+  expect(draft.value).toBe('BORRADOR QA SIN ENVIAR');
+  expect(api.post).not.toHaveBeenCalled(); expect(api.put).not.toHaveBeenCalled();
+});

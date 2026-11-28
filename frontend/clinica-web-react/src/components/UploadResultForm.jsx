@@ -1,8 +1,12 @@
+import useMedicalRequests from '../hooks/useMedicalRequests';
+import ConnectionStatus from './MedicalConnectionStatus';
+import { adminErrorMessage } from '../utils/medicalFeedback';
+import MedicalRefreshButton from './MedicalRefreshButton';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FiArrowLeft, FiUpload, FiX, FiFile } from 'react-icons/fi';
 import api from '../services/api';
-import { getCache, setCache, invalidateCachePrefix, removeCache } from '../services/EstudiosCache';
+import { invalidateCachePrefix, removeCache } from '../services/EstudiosCache';
 import { useTranslation } from 'react-i18next';
 
 const CACHE_KEYS = {
@@ -11,17 +15,18 @@ const CACHE_KEYS = {
 };
 
 export default function UploadResultForm() {
+  const location = useLocation();
+  return <StudyForm key={location.search} />;
+}
+function StudyForm() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  
+
   const rawExamId = queryParams.get('id_examen') || '';
   const id_examen = /^[1-9]\d{0,14}$/.test(rawExamId) ? encodeURIComponent(String(Number(rawExamId))) : '';
   const tipo = queryParams.get('tipo') || 'LABORATORIO';
-  const pacienteParam = queryParams.get('paciente');
-  const habitacionParam = queryParams.get('habitacion');
-  const estudiosParam = queryParams.get('estudios');
   const returnSection = queryParams.get('returnSection') || 'solicitudes_lab';
 
   const [loading, setLoading] = useState(true);
@@ -33,51 +38,15 @@ export default function UploadResultForm() {
 
   const fileInputRef = useRef(null);
 
-  useEffect(() => {
-    if (!id_examen) {
-      setError(t('studies.missingExamId'));
-      setLoading(false);
-      return;
+  const requests = useMedicalRequests(`studies:${id_examen}:${tipo}`);
+  const reload = async () => {
+    if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
+      setError(t('studies.missingExamId')); setLoading(false); return;
     }
-
-    const loadSolicitud = async () => {
-      try {
-        setLoading(true);
-        let data = null;
-
-        if (pacienteParam && habitacionParam && estudiosParam) {
-          data = {
-            paciente: pacienteParam,
-            habitacion: habitacionParam,
-            estudios: estudiosParam,
-          };
-          console.log('📦 Using data from query params');
-        } else {
-          const cacheKey = CACHE_KEYS.examenInfo(id_examen);
-          let cached = await getCache(cacheKey);
-          if (cached) {
-            data = cached;
-            console.log('📦 Using cache');
-          } else {
-            console.log('🌐 Loading from API');
-            const response = await api.get(`/exams/${id_examen}/info`);
-            data = response.data;
-            await setCache(cacheKey, data);
-          }
-        }
-
-        setSolicitud(data);
-        setError('');
-      } catch (err) {
-        console.error('Error loading request:', err);
-        setError(t('studies.loadInfoError', { error: err.message || t('studies.unknownError') }));
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadSolicitud();
-  }, [id_examen, pacienteParam, habitacionParam, estudiosParam, t]);
+    await requests.load(`/exams/${id_examen}/info`, data => { setSolicitud(data); }, value => value && typeof value.paciente === 'string');
+    if (requests.current()) setLoading(false);
+  };
+  useEffect(() => { reload(); }, [id_examen, tipo]);
 
   const pickDocuments = () => {
     fileInputRef.current?.click();
@@ -108,6 +77,9 @@ export default function UploadResultForm() {
   };
 
   const handleSubmit = async () => {
+    if (requests.sending.current) return;
+    if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) return;
+    if (!requests.current() || requests.connection.status === 'error') return;
     if (!id_examen) {
       setError(t('studies.missingExamId'));
       return;
@@ -125,6 +97,12 @@ export default function UploadResultForm() {
       }
     }
 
+    const message = archivos.length > 10 ? 'Selecciona como máximo 10 archivos.'
+      : observaciones.length > 2000 ? 'Las observaciones deben tener como máximo 2000 caracteres.'
+      : archivos.some(file => !/\.(pdf|png|jpe?g)$/i.test(file.name) || !file.size || file.size > 25 * 1024 * 1024)
+        ? 'Selecciona archivos PDF, PNG o JPEG con datos y de hasta 25 MB.' : '';
+    if (message) { window.alert(message); return; }
+    requests.sending.current = true;
     setSubmitting(true);
 
     try {
@@ -150,11 +128,12 @@ export default function UploadResultForm() {
     } catch (err) {
       console.error('Error uploading:', err);
       let msg = t('studies.uploadError');
-      if (err.response?.data?.error) msg = err.response.data.error;
-      else if (err.message) msg = err.message;
+      msg = adminErrorMessage(err, msg);
+
       window.alert(msg);
     } finally {
-      setSubmitting(false);
+      requests.sending.current = false;
+      if (requests.current()) setSubmitting(false);
     }
   };
 
@@ -191,8 +170,9 @@ export default function UploadResultForm() {
           <div style={styles.headerEyebrow}>{t('studies.results')}</div>
           <h1 style={styles.headerTitle}>{t('studies.uploadResults')}</h1>
         </div>
-        <div style={{ width: 44 }}></div>
+          <MedicalRefreshButton onClick={reload} />
       </div>
+      <ConnectionStatus {...requests.connection} />
 
       {/* Hero / Info Card */}
       <div style={styles.heroCard}>
