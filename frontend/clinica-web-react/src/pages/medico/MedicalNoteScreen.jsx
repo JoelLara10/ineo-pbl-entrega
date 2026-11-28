@@ -2,7 +2,6 @@ import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/medicalFeedback';
 import { validatePrescription } from '../../utils/medicalSecurity';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -11,11 +10,7 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
-const CACHE_PREFIX = 'ineo_web_cache_medical_notes_';
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function MedicalNoteScreen() {
   const { t, i18n } = useTranslation();
@@ -39,7 +34,7 @@ function MedicalNoteScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true);
-    await load(`/appointments/${idAtencion}/medical-notes`, setHistory);
+    await load(`/appointments/${idAtencion}/medical-notes`, data => { setHistory(data); setLoadingHistory(false); });
     if (current()) { setLoadingHistory(false); }
   };
   const reloadAll = reloadHistory;
@@ -74,6 +69,8 @@ function MedicalNoteScreen() {
     { key: 'analisis', label: t('medicalSoap.analysis'), badge: 'A', color: '#ed8936', placeholder: t('medicalSoap.analysisPlaceholder') },
     { key: 'plan', label: t('medicalSoap.plan'), badge: 'P', color: '#9f7aea', placeholder: t('medicalSoap.planPlaceholder') },
   ];
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

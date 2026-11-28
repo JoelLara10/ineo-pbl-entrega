@@ -8,6 +8,7 @@ import { createAppI18n } from '../i18n/setup';
 import EnfermeriaCareScreen from '../pages/enfermeria/EnfermeriaCareScreen';
 import SparkAnalysisScreen from '../pages/spark/SparkAnalysisScreen';
 import api from '../services/api';
+import { clearClinicalCache } from '../services/clinicalCache';
 import { sparkService } from '../services/sparkService';
 
 vi.mock('../services/api', () => ({ default: { get: vi.fn(), post: vi.fn() } }));
@@ -35,7 +36,7 @@ async function render(component) {
 }
 
 async function click(text) {
-  const button = [...host.querySelectorAll('button')].find((item) => item.textContent.includes(text));
+  const button = [...host.querySelectorAll('button')].find((item) => item.textContent.includes(text) || item.getAttribute('aria-label') === text);
   expect(button).toBeDefined();
   await act(async () => button.click());
 }
@@ -48,6 +49,7 @@ function fill(control, value) {
 }
 
 beforeEach(() => {
+  clearClinicalCache();
   vi.clearAllMocks();
   vi.spyOn(window, 'alert').mockImplementation(() => {});
   URL.revokeObjectURL = vi.fn();

@@ -2,7 +2,6 @@ import { validateClinicalHistory } from '../../utils/medicalSecurity';
 import { adminErrorMessage } from '../../utils/medicalFeedback';
 import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiCheckCircle, FiClipboard, FiRefreshCw, FiSave, FiShield, FiUser } from 'react-icons/fi';
@@ -10,15 +9,11 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
-const CACHE_PREFIX = 'ineo_web_cache_historia_clinica_';
-const CACHE_TTL = 5 * 60 * 1000;
 
 const sintomasOptions = ['Dolor', 'Ojo rojo', 'Lagrimeo', 'Vision borrosa', 'Fotofobia', 'Prurito', 'Cuerpo extrano'];
 const heredoOptions = ['Diabetes', 'Hipertension', 'Cancer', 'Glaucoma', 'Catarata'];
 const nopatOptions = ['Tabaquismo', 'Alcohol', 'Sedentarismo', 'Vacunacion COVID'];
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function HistoriaClinicaScreen() {
   const { t } = useTranslation();
@@ -41,7 +36,7 @@ function HistoriaClinicaScreen() {
   const reloadData = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) {setErrorMessage('Selecciona un paciente válido.'); setLoadingData(false); return;}
     setLoadingData(true);
-    await load(`/historia-clinica/${idAtencion}/${idExp}`, data => { if (!dirty.current) setFormData(current => ({...current, ...data, ...Object.fromEntries(['sintomatologia','heredo','nopat'].map(key => [key, Array.isArray(data[key]) ? data[key] : (data[key] || '').split(',').filter(Boolean)]))}));}, 'object');
+    await load(`/historia-clinica/${idAtencion}/${idExp}`, data => { if (!dirty.current) setFormData(current => ({...current, ...data, ...Object.fromEntries(['sintomatologia','heredo','nopat'].map(key => [key, Array.isArray(data[key]) ? data[key] : (data[key] || '').split(',').filter(Boolean)]))}));setLoadingData(false); }, 'object');
     if (current()) setLoadingData(false);
   };
   useEffect(() => {reloadData();},[idAtencion,idExp]);
@@ -87,6 +82,8 @@ function HistoriaClinicaScreen() {
       <input style={styles.input} placeholder={`Otros ${title.toLowerCase()}...`} value={formData[`${field}_otros`]} onChange={(event) => handleChange(`${field}_otros`, event.target.value)} />
     </section>
   );
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

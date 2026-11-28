@@ -32,14 +32,17 @@ const api = axios.create({
   timeout: 30000,
   headers: { 'Content-Type': 'application/json' },
 });
+let cacheGeneration = 0;
 
 // 🔐 Interceptor: agregar token
 api.interceptors.request.use(
   (config) => {
+    config.cacheGeneration = cacheGeneration;
     if (navigator.onLine === false) {
       return Promise.reject(Object.assign(new Error('offline_operation_not_permitted'), { code: 'ERR_OFFLINE' }));
     }
     const token = localStorage.getItem('@ineo_token');
+    config.sessionIdentity = token || null;
     if (config.preferenceOwner) {
       let storedUser;
       try { storedUser = JSON.parse(localStorage.getItem('@ineo_user')); } catch { /* Invalid session. */ }
@@ -48,6 +51,7 @@ api.interceptors.request.use(
       }
     }
     if (token) config.headers.Authorization = `Bearer ${token}`;
+    else delete config.headers.Authorization;
     return config;
   },
   (error) => Promise.reject(error)
@@ -56,14 +60,26 @@ api.interceptors.request.use(
 // 🚨 Interceptor: token inválido
 api.interceptors.response.use(
   (response) => {
+    if (response.config && 'sessionIdentity' in response.config && response.config.sessionIdentity !== (localStorage.getItem('@ineo_token') || null)) {
+      return Promise.reject(Object.assign(new Error('session_changed'), { code: 'ERR_SESSION_CHANGED' }));
+    }
     const sentAuthorization = response.config?.headers?.Authorization;
     const currentToken = localStorage.getItem('@ineo_token');
     if (sentAuthorization && sentAuthorization !== `Bearer ${currentToken}`) {
       return Promise.reject(Object.assign(new Error('session_changed'), { code: 'ERR_SESSION_CHANGED' }));
     }
+    const method = response.config?.method?.toLowerCase();
+    if (['post', 'put', 'patch', 'delete'].includes(method)) { cacheGeneration++; clearClinicalCache(); }
+    if (method === 'get' && response.config.cacheGeneration !== undefined && response.config.cacheGeneration !== cacheGeneration) {
+      if (response.config.cacheRetried) return Promise.reject(Object.assign(new Error('cache_invalidated'), { code: 'ERR_CACHE_INVALIDATED' }));
+      return api.request({ ...response.config, cacheRetried: true });
+    }
     return response;
   },
   (error) => {
+    if (error.config && 'sessionIdentity' in error.config && error.config.sessionIdentity !== (localStorage.getItem('@ineo_token') || null)) {
+      return Promise.reject(Object.assign(new Error('session_changed'), { code: 'ERR_SESSION_CHANGED' }));
+    }
     const sentAuthorization = error.config?.headers?.Authorization;
     if (sentAuthorization && sentAuthorization !== `Bearer ${localStorage.getItem('@ineo_token')}`) {
       return Promise.reject(Object.assign(new Error('session_changed'), { code: 'ERR_SESSION_CHANGED' }));

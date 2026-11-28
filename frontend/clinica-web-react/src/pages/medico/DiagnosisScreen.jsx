@@ -2,7 +2,6 @@ import useMedicalRequests from '../../hooks/useMedicalRequests';
 import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/medicalFeedback';
 import { validatePrescription } from '../../utils/medicalSecurity';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -11,10 +10,7 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(key, data, ttl); }
 
 function DiagnosisScreen() {
   const { t, i18n } = useTranslation();
@@ -40,7 +36,7 @@ function DiagnosisScreen() {
   const reloadHistory = async () => {
     if (!/^[1-9]\d*$/.test(String(idAtencion)) || !/^[1-9]\d*$/.test(String(idExp))) { setErrorMessage('Selecciona un paciente válido.'); return; }
     setLoadingHistory(true); setLoadingData(true);
-    await Promise.all([load(`/appointments/${idAtencion}/diagnosis`, data => {setCurrentDiagnosis(data); if (!dirty.current) setFormData({diagnostico_principal:data.diagnostico_principal || '', diagnosticos_secundarios:data.diagnosticos_secundarios || '', observaciones:data.observaciones || ''});}, 'object'),load(`/appointments/${idAtencion}/diagnosis/history`,setHistory)]);
+    await Promise.all([load(`/appointments/${idAtencion}/diagnosis`, data => {setCurrentDiagnosis(data); if (!dirty.current) setFormData({diagnostico_principal:data.diagnostico_principal || '', diagnosticos_secundarios:data.diagnosticos_secundarios || '', observaciones:data.observaciones || ''});}, 'object'),load(`/appointments/${idAtencion}/diagnosis/history`, data => { setHistory(data); setLoadingHistory(false); })]);
     if (current()) { setLoadingHistory(false); setLoadingData(false); }
   };
   const reloadAll = reloadHistory;
@@ -68,6 +64,8 @@ function DiagnosisScreen() {
       if (current()) window.alert(adminErrorMessage(error));
     } finally { sending.current = false; if (current()) setLoading(false); }
   };
+
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
 
   return (
     <div style={styles.page}>

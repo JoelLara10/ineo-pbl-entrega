@@ -495,6 +495,7 @@
     "cancelPasswordChange": "Conservar contraseña actual"
   },
   "common": {
+    "cachedDataRefreshing": "Se muestra una copia temporal mientras se actualizan los datos.",
     "screenLoadError": "No se pudo abrir esta pantalla. Revisa tu conexión y recarga para obtener la versión actual.",
     "reloadPage": "Recargar aplicación",
     "loading": "Cargando...",

@@ -1,11 +1,12 @@
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { adminErrorMessage } from '../../utils/adminError';
 import { useDebouncedSearch } from '../../hooks/usePageRevalidation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { FiDownload, FiPlus, FiSearch, FiTrash2 } from 'react-icons/fi';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import adminService from '../../services/adminService';
-import { clearAdminCache } from '../../services/adminCache';
+import { clearAdminCache, getAdminCache, setAdminCache } from '../../services/adminCache';
 import AdminLayout from './AdminLayout';
 import useAdminData from './useAdminData';
 import { formatRegionalNumber } from '../../i18n/regional';
@@ -30,6 +31,10 @@ export default function PacienteDetailScreen() {
   const [requestedPage, setPage] = useState(1);
   const [attention, setAttention] = useState(selectedAttention || '');
   const [account, setAccount] = useState(null);
+  const [accountStatus, setAccountStatus] = useState('loading');
+  const [accountDenied, setAccountDenied] = useState(false);
+  const accountRequest = useRef(0);
+  useEffect(() => () => { accountRequest.current++; }, []);
   const [options, setOptions] = useState({ servicios: [], medicamentos: [] });
   const [charge, setCharge] = useState({ type: 'service', id: '', description: '', quantity: 1 });
   const [busy, setBusy] = useState('');
@@ -43,12 +48,27 @@ export default function PacienteDetailScreen() {
 
   const loadAccount = useCallback(async (idAttention) => {
     if (!idAttention) return;
-    setBusy('account'); setMessage('');
+    const version = ++accountRequest.current;
+    const key = `account:${idAttention}`;
+    const cached = getAdminCache(key);
+    const cachedOptions = getAdminCache('account-options');
+    setBusy('account'); setMessage(''); setAccountDenied(false);
+    if (cached) {
+      setAccount(cached.data); setOptions(cachedOptions?.data || {});
+      setAttention(idAttention); setBusy(''); setAccountStatus('refreshing');
+    }
     try {
       const [value, opts] = await Promise.all([adminService.getAccount(idAttention), adminService.getOptions()]);
+      if (version !== accountRequest.current) return;
       setAccount(value); setOptions(opts || {}); setAttention(idAttention);
-    } catch (error) { setMessage(adminErrorMessage(error, t)); }
-    finally { setBusy(''); }
+      setAdminCache(key, value); setAdminCache('account-options', opts || {}); setAccountStatus('remote');
+    } catch (error) {
+      if (version !== accountRequest.current) return;
+      const denied = [401, 403].includes(error?.response?.status) || error?.code === 'ERR_SESSION_CHANGED';
+      if (denied) { setAccount(null); setOptions({}); setAccountDenied(true); }
+      if (cached && !denied) { setAccountStatus('cache'); }
+      else { setAccountStatus('error'); setMessage(adminErrorMessage(error, t)); }
+    } finally { if (version === accountRequest.current) setBusy(''); }
   }, [t]);
   useEffect(() => { if (selectedAttention) loadAccount(selectedAttention); }, [loadAccount, selectedAttention]);
 
@@ -100,7 +120,9 @@ export default function PacienteDetailScreen() {
   const total = account?.total ?? charges.reduce((sum, item) => sum + Number(item.quantity || 1) * Number(item.price || item.amount || 0), 0);
   const paid = account?.advance ?? account?.total_paid ?? 0;
 
+  if (accountDenied) return <AdminLayout title={t('administrative.patientAccount')}><MedicalConnectionStatus status="error" message={message} /></AdminLayout>;
   return <AdminLayout title={t('administrative.patientAccount')} subtitle={patient?.name || patient?.patient || t('administrative.selectAccount')} onRefresh={reloadAll} refreshing={listState.refreshing} updatedAt={listState.updatedAt}>
+    <MedicalConnectionStatus status={accountStatus === 'error' ? 'loading' : accountStatus} />
     {listState.error && <div role="alert" className="adm-alert">{listState.error}</div>}
     {listState.loading && <div role="status" className="adm-loading">{t('common.loading')}</div>}
     {message && <div role="alert" className="adm-alert">{message}</div>}
