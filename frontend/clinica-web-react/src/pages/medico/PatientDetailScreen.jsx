@@ -1,4 +1,6 @@
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
+import MedicalRefreshButton from '../../components/MedicalRefreshButton';
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -9,11 +11,7 @@ import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
 
-const CACHE_PREFIX = 'ineo_web_cache_medico_patient_detail_';
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function calculateAge(fecnac) {
   if (!fecnac) return 'N/A';
@@ -41,6 +39,7 @@ export default function PatientDetailScreen() {
   const [patient, setPatient] = useState(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const {connection, load, current} = useMedicalRequests(`${routeIdAtencion}_${routeIdExp}`);
 
   useEffect(() => {
     if (!routeIdExp || !routeIdAtencion) {
@@ -57,47 +56,14 @@ export default function PatientDetailScreen() {
     setLoading(true);
   }, [routeIdAtencion, routeIdExp, selectPatient, setSelectedPatient]);
 
-  useEffect(() => {
-    if (!routeIdExp || !routeIdAtencion) return;
+  const reloadData = async () => {
+    if (!/^[1-9]\d*$/.test(String(routeIdAtencion)) || !/^[1-9]\d*$/.test(String(routeIdExp))) {setErrorMessage('Selecciona un paciente válido.');setLoading(false);return;}
+    setLoading(true);
+    await load(`/paciente/${routeIdAtencion}/${routeIdExp}`, data => { setPatient(data); setLoading(false); },value => Boolean(value?.paciente));
+    if(current()) setLoading(false);
+  };
+  useEffect(() => {setPatient(null);reloadData();},[routeIdAtencion,routeIdExp]);
 
-    let isCancelled = false;
-
-    const loadPatientData = async () => {
-      const cacheKey = `${routeIdAtencion}_${routeIdExp}`;
-      const cachedData = getCachedValue(cacheKey);
-
-      if (cachedData) {
-        if (!isCancelled) {
-          setPatient(cachedData);
-          setLoading(false);
-        }
-        return;
-      }
-
-      try {
-        const response = await api.get(`/paciente/${routeIdAtencion}/${routeIdExp}`);
-        setCachedValue(cacheKey, response.data);
-        if (!isCancelled) {
-          setPatient(response.data);
-        }
-      } catch (error) {
-        console.error('Error loading medico patient detail:', error);
-        if (!isCancelled) {
-          setErrorMessage(t('medicalDetail.errorLoading'));
-        }
-      } finally {
-        if (!isCancelled) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadPatientData();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [routeIdAtencion, routeIdExp]);
 
   const patientData = patient?.paciente || {};
   const familiarData = patient?.familiar || {};
@@ -120,6 +86,8 @@ export default function PatientDetailScreen() {
     { title: t('medicalDetail.print'), subtitle: t('medicalDetail.printSub'), icon: FiFileText, color: '#4f46e5', background: '#eef2ff', path: '/medico/imprimir' },
   ];
 
+  if (connection.denied) return <MedicalConnectionStatus {...connection} />;
+
   return (
     <div style={styles.page}>
       <div style={styles.header}>
@@ -130,9 +98,10 @@ export default function PatientDetailScreen() {
           <div style={styles.headerEyebrow}>MÉDICO</div>
           <h1 style={styles.headerTitle}>{t('medicalDetail.title')}</h1>
         </div>
-        <div style={styles.headerSpacer} />
+        <MedicalRefreshButton onClick={reloadData} disabled={loading} />
       </div>
 
+      <MedicalConnectionStatus status={connection.status} message={connection.message} />
       {loading ? (
         <div style={styles.loadingCard}>{t('medicalDetail.loading')}</div>
       ) : errorMessage ? (
@@ -187,7 +156,7 @@ export default function PatientDetailScreen() {
                 const ModuleIcon = module.icon;
                 return (
                   <button
-                    key={module.title}
+                    disabled={!patient?.paciente || connection.status === 'error'} key={module.title}
                     type="button"
                     onClick={() => navigate(module.path, { state: { id_atencion: routeIdAtencion, Id_exp: routeIdExp } })}
                     style={{ ...styles.moduleCard, backgroundColor: module.background }}

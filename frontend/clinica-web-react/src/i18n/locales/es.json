@@ -58,6 +58,7 @@
   },
   "dashboard": {
     "greeting": "¡Hola, {{name}}!",
+    "loadError": "No se pudieron actualizar todos los indicadores. Revisa tu conexión y vuelve a intentar; los valores disponibles corresponden a la última consulta correcta.",
     "activePatients": "Pacientes Activos",
     "occupiedBeds": "Camas Ocupadas",
     "pendingStudies": "Estudios Pendientes",
@@ -121,6 +122,7 @@
     "footer": "OftalCore v2.0 - Sistema de Gestión Hospitalaria"
   },
   "studies": {
+    "openPdfInViewer": "Descarga el PDF para abrirlo en tu visor.",
     "module": "Estudios",
     "management": "Gestión de estudios",
     "labRequests": "Solicitudes de laboratorio",
@@ -490,9 +492,15 @@
     "userUpdated": "Usuario actualizado correctamente.",
     "passwordOptionalPlaceholder": "Dejar vacío para conservar la contraseña actual",
     "changeUserPassword": "Cambiar contraseña",
-    "cancelPasswordChange": "Conservar contraseña actual"
+    "cancelPasswordChange": "Conservar contraseña actual",
+    "automationInvalid": "Revisa el intervalo (5 a 525600 minutos), la retención (1 a 50) y las colecciones seleccionadas.",
+    "invalidDiagnostic": "Escribe un código de hasta 20 caracteres y un diagnóstico de hasta 250 caracteres.",
+    "userPasswordLength": "La contraseña no puede superar 72 bytes."
   },
   "common": {
+    "cachedDataRefreshing": "Se muestra una copia temporal mientras se actualizan los datos.",
+    "screenLoadError": "No se pudo abrir esta pantalla. Revisa tu conexión y recarga para obtener la versión actual.",
+    "reloadPage": "Recargar aplicación",
     "loading": "Cargando...",
     "saving": "Guardando...",
     "save": "Guardar",
@@ -510,7 +518,10 @@
     "view": "Ver",
     "select": "Seleccionar",
     "previous": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "remoteDataLoaded": "Datos actualizados desde el servidor.",
+    "cachedDataWarning": "Sin conexión: se muestra una copia temporal.",
+    "reload": "Recargar"
   },
   "vitalSigns": {
     "eyebrow": "ENFERMERÍA",
@@ -834,7 +845,7 @@
     "imagingExamsDesc": "Última solicitud de gabinete",
     "preparing": "Preparando...",
     "print": "Imprimir",
-    "docsNote": "Los documentos se abrirán en una nueva pestaña como PDF listos para impresión.",
+    "docsNote": "Los documentos se descargarán como PDF listos para abrir o imprimir.",
     "footer": "OftalCore v2.0 - Impresión de documentos",
     "recentHistory": "Últimos documentos impresos",
     "lastDocuments": "Últimos {{count}}",
@@ -1205,7 +1216,19 @@
     "confirmCloseAccount": "¿Deseas cerrar esta cuenta?",
     "searchPreviousPatients": "Buscar paciente atendido anteriormente",
     "reactivatePatient": "Reactivar en una nueva atención",
-    "patientAlreadyActive": "Ya tiene una atención activa"
+    "patientAlreadyActive": "Ya tiene una atención activa",
+    "errors": {
+      "offline": "No hay conexión a Internet. Conéctate y vuelve a intentarlo.",
+      "timeout": "Se agotó el tiempo de espera del servidor. Vuelve a intentarlo.",
+      "connection": "No se pudo establecer conexión con el servidor. Revisa tu conexión y vuelve a intentarlo.",
+      "session": "Tu sesión venció. Inicia sesión de nuevo.",
+      "permission": "No tienes permiso para realizar esta operación.",
+      "notFound": "El registro solicitado no está disponible. Actualiza la lista.",
+      "server": "El servidor no pudo completar la operación. Vuelve a intentarlo más tarde.",
+      "validation": "Revisa los datos ingresados e inténtalo de nuevo.",
+      "unexpected": "No se pudo completar la operación. Vuelve a intentarlo.",
+      "charge": "Selecciona un concepto y una cantidad entera mayor que cero."
+    }
   },
   "analysisMetadata": {
     "title": "Vigencia del análisis",
@@ -1280,13 +1303,13 @@
       "excluded": "Observaciones excluidas"
     },
     "labels": {
+      "0": "Libres",
+      "1": "Ocupadas",
       "ABIERTA": "Abiertas",
       "CERRADA": "Cerradas",
       "OTRO": "Otros estados",
       "UNKNOWN": "Sin especificar",
       "OTHER": "Otras categorías",
-      "0": "Libres",
-      "1": "Ocupadas",
       "PENDIENTE": "Pendientes",
       "REALIZADO": "Realizados",
       "CANCELADO": "Cancelados",

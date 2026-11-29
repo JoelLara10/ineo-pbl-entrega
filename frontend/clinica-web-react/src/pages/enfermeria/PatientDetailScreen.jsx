@@ -1,4 +1,5 @@
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -20,11 +21,7 @@ import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
 
 
-const CACHE_PREFIX = 'ineo_web_cache_patient_detail_';
-const CACHE_TTL = 2 * 60 * 1000;
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function calculateAge(fecnac) {
   if (!fecnac) return 'N/A';
@@ -70,48 +67,12 @@ export default function PatientDetailScreen() {
     setLoading(true);
   }, [routeIdAtencion, routeIdExp, selectPatient, setSelectedPatient]);
 
+  const requests = useMedicalRequests(`${routeIdAtencion}_${routeIdExp}`);
   useEffect(() => {
-    if (!routeIdExp || !routeIdAtencion) {
-      return;
-    }
-
-    let isCancelled = false;
-
-    const loadPatientData = async () => {
-      const cacheKey = `${routeIdAtencion}_${routeIdExp}`;
-      const cachedData = getCachedValue(cacheKey);
-
-      if (cachedData) {
-        if (!isCancelled) {
-          setPatient(cachedData);
-          setLoading(false);
-        }
-        return;
-      }
-
-      try {
-        const response = await api.get(`/paciente/${routeIdAtencion}/${routeIdExp}`);
-        setCachedValue(cacheKey, response.data);
-        if (!isCancelled) {
-          setPatient(response.data);
-        }
-      } catch (error) {
-        console.error('Error loading nursing patient detail:', error);
-        if (!isCancelled) {
-          setErrorMessage(t('nursingDetail.errorLoading'));
-        }
-      } finally {
-        if (!isCancelled) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadPatientData();
-
-    return () => {
-      isCancelled = true;
-    };
+    if (!routeIdExp || !routeIdAtencion) return;
+    setPatient(null);
+    requests.load(`/paciente/${routeIdAtencion}/${routeIdExp}`, data => { setPatient(data); setLoading(false); }, 'object')
+      .then(() => { if (requests.current()) setLoading(false); });
   }, [routeIdAtencion, routeIdExp]);
 
   const patientData = patient?.paciente || {};
@@ -176,6 +137,8 @@ export default function PatientDetailScreen() {
     },
   ];
 
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
+
   return (
     <div style={styles.page}>
       <div style={styles.header}>
@@ -189,6 +152,7 @@ export default function PatientDetailScreen() {
         <div style={styles.headerSpacer} />
       </div>
 
+      <MedicalConnectionStatus {...requests.connection} />
       {loading ? (
         <div style={styles.loadingCard}>{t('nursingDetail.loading')}</div>
       ) : errorMessage ? (

@@ -9,9 +9,10 @@ import { createAppI18n } from '../i18n/setup';
 import ServiciosConfigScreen from '../pages/config/ServiciosConfigScreen';
 import { normalizeServiceForm } from '../utils/serviceForm';
 import api from '../services/api';
+import { clearClinicalCache } from '../services/clinicalCache';
 
 vi.mock('../services/api', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() } }));
-beforeEach(() => { vi.clearAllMocks(); api.get.mockResolvedValue({ data: [] }); });
+beforeEach(() => { vi.clearAllMocks(); clearClinicalCache(); api.get.mockResolvedValue({ data: [] }); });
 afterEach(cleanup);
 
 async function mount() {
@@ -58,7 +59,8 @@ it('muestra un error seguro y permite reintentar cuando falla el servidor', asyn
   api.post.mockRejectedValue({ response: { status: 500, data: { error: 'MongoError password=secret' } } });
   const user = await mount();
   await user.click(screen.getByRole('button', { name: 'Guardar servicio' }));
-  expect(await screen.findByRole('status')).not.toHaveTextContent(/Mongo|secret/);
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Guardar servicio' })).toBeEnabled());
+  expect(document.body).not.toHaveTextContent(/Mongo|secret/);
   expect(screen.getByRole('button', { name: 'Guardar servicio' })).toBeEnabled();
   expect(screen.getByLabelText('Clave')).toHaveValue('WEB-QA');
 });

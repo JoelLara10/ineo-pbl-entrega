@@ -1,3 +1,5 @@
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
+import { adminErrorMessage } from '../../utils/medicalFeedback';
 import { usePageRevalidation } from '../../hooks/usePageRevalidation';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -32,7 +34,7 @@ async function fetchAllStudyResults(cacheKey, endpoint, params) {
   let request = inFlightStudyRequests.get(cacheKey);
   if (!request) {
     request = api.get(`/exams${endpoint}`, { params })
-      .then((response) => Array.isArray(response.data) ? response.data : []);
+      .then((response) => { if (!Array.isArray(response.data)) throw new Error('Invalid response'); return response.data; });
     inFlightStudyRequests.set(cacheKey, request);
   }
   try { return await request; }
@@ -151,11 +153,8 @@ export default function EstudiosScreen() {
         if (cachedEntry && Array.isArray(cachedEntry.data)) {
           cachedData = cachedEntry.data;
           showPage(cachedData);
-          if (cachedEntry.isFresh && !force) {
-            setLoading(false);
-            setLoadingMessage('');
-            return;
-          }
+          setLoading(false);
+          setLoadingMessage('');
         } else if (!force) {
           setHasCachedData(false);
           setAllItems([]);
@@ -171,10 +170,10 @@ export default function EstudiosScreen() {
         await setCache(cacheKey, allResults);
       } catch (err) {
         if (requestId !== loadRequestRef.current) return;
-        if (cachedData) {
+        if (cachedData && ![401, 403].includes(err.response?.status)) {
           setCacheNotice(isEnglish ? 'Showing saved results; refresh failed.' : 'Se muestran datos guardados; no se pudieron actualizar.');
         } else {
-          setError(err.response?.data?.error || t('studies.loadError'));
+          setError(adminErrorMessage(err, t('studies.loadError')));
           setAllItems([]);
           setTotalItems(0);
           setHasMore(false);
@@ -240,7 +239,7 @@ export default function EstudiosScreen() {
           const cachedEntry = await getCacheEntry(CacheKeys.counts);
           if (cachedEntry) {
             setCounts(cachedEntry.data);
-            if (cachedEntry.isFresh) return;
+
           }
         }
         const response = await api.get('/exams/counts');
@@ -309,7 +308,7 @@ export default function EstudiosScreen() {
   const handleUpload = (item) => {
     const tipo = selectedSection.includes('lab') ? 'LABORATORIO' : 'GABINETE';
     skipFocusRefresh.current = false;
-    
+
     const params = new URLSearchParams({
       id_examen: item.id_examen,
       tipo: tipo,
@@ -318,7 +317,7 @@ export default function EstudiosScreen() {
       estudios: item.estudios,
       returnSection: selectedSection,
     });
-    
+
     navigate(`/subir-resultado?${params.toString()}`);
   };
 
@@ -428,7 +427,7 @@ export default function EstudiosScreen() {
               <button style={styles.btnEdit} onClick={() => handleEdit(item.id_examen)}>
                 <FiEdit size={16} /> {t('studies.edit')}
               </button>
-              <button 
+              <button
                 style={{ ...styles.btnDelete, opacity: deleting ? 0.6 : 1 }}
                 onClick={() => handleDelete(item.id_examen)}
                 disabled={deleting}
@@ -474,7 +473,7 @@ export default function EstudiosScreen() {
         <strong style={styles.summaryNumber}>{counts.total}</strong>
       </div>
 
-      {error ? <div style={styles.alert}>{error}</div> : null}
+      <MedicalConnectionStatus status={error ? 'error' : cacheNotice ? 'cache' : 'loading'} message={error} />
 
       <div style={styles.tabsWrapper}>
         {SECTIONS.map((section) => {
@@ -562,7 +561,7 @@ export default function EstudiosScreen() {
           renderEmpty()
         ) : (
           <>
-            {cacheNotice && <div style={styles.cacheNotice} role="status">{cacheNotice}</div>}
+
             {loading && hasCachedData && <div style={styles.syncStatus} role="status"><FiRefreshCw className="spin" size={14} /> {isEnglish ? 'Updating saved results…' : 'Actualizando resultados guardados…'}</div>}
             <div style={styles.grid}>
               {allItems.map((item) => renderItem(item))}

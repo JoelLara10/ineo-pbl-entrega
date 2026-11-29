@@ -1,5 +1,6 @@
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { usePageRevalidation } from '../../hooks/usePageRevalidation';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -19,17 +20,8 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 
 
-const CACHE_PREFIX = 'ineo_web_cache_medico_';
-const CACHE_TTL = 5 * 60 * 1000;
 const ITEMS_PER_PAGE = 6;
-const CACHE_KEYS = {
-  consulta: 'consulta',
-  urgencias: 'urgencias',
-  hospitalizados: 'hospitalizados',
-};
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function getPatientName(item) {
   if (item.nom_pac && item.papell) {
@@ -52,6 +44,8 @@ export default function MedicoScreen() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [search, setSearch] = useState('');
+  const matches = row => !search.trim() || [row.nom_pac,row.papell,row.sapell,row.Id_exp,row.num_cama].some(value => String(value || '').toLowerCase().includes(search.trim().toLowerCase()));
   const { selectPatient } = usePatient();
   const [patientsByArea, setPatientsByArea] = useState({ consulta: [], urgencias: [], hospitalizados: [] });
   const [pages, setPages] = useState({ consulta: 1, urgencias: 1, hospitalizados: 1 });
@@ -60,68 +54,16 @@ export default function MedicoScreen() {
   const [errorMessage, setErrorMessage] = useState('');
 
 
-  const requestId = useRef(0);
-  const loadPatients = useCallback(async (forceRefresh = false) => {
-    const currentRequest = ++requestId.current;
+  const requests = useMedicalRequests('patient-list');
+  const loadPatients = useCallback(async () => {
     setLoading(true);
-    setErrorMessage('');
-
-    if (!forceRefresh) {
-      const cachedConsulta = getCachedValue(CACHE_KEYS.consulta);
-      const cachedUrgencias = getCachedValue(CACHE_KEYS.urgencias);
-      const cachedHospitalizados = getCachedValue(CACHE_KEYS.hospitalizados);
-
-      if (cachedConsulta && cachedUrgencias && cachedHospitalizados) {
-        setPatientsByArea({
-          consulta: cachedConsulta,
-          urgencias: cachedUrgencias,
-          hospitalizados: cachedHospitalizados,
-        });
-        setLoading(false);
-        return;
-      }
-    }
-
-    try {
-      const response = await api.get('/medico');
-      if (currentRequest !== requestId.current) return;
-      const nextState = {
-        consulta: response.data.beds_consulta || [],
-        urgencias: response.data.beds_preparacion || [],
-        hospitalizados: response.data.beds_recuperacion || [],
-      };
-
-      setCachedValue(CACHE_KEYS.consulta, nextState.consulta);
-      setCachedValue(CACHE_KEYS.urgencias, nextState.urgencias);
-      setCachedValue(CACHE_KEYS.hospitalizados, nextState.hospitalizados);
-      setPatientsByArea(nextState);
-    } catch (error) {
-      if (currentRequest !== requestId.current) return;
-      console.error('Error loading medico patients:', error);
-
-      const cachedConsulta = getCachedValue(CACHE_KEYS.consulta);
-      const cachedUrgencias = getCachedValue(CACHE_KEYS.urgencias);
-      const cachedHospitalizados = getCachedValue(CACHE_KEYS.hospitalizados);
-
-      if (cachedConsulta || cachedUrgencias || cachedHospitalizados) {
-        setPatientsByArea({
-          consulta: cachedConsulta || [],
-          urgencias: cachedUrgencias || [],
-          hospitalizados: cachedHospitalizados || [],
-        });
-        setErrorMessage(t('medical.offlineMessage'));
-      } else {
-        setErrorMessage(t('medical.errorMessage'));
-      }
-    } finally {
-      if (currentRequest === requestId.current) setLoading(false);
-    }
-  }, [t, i18n.language]);
-
-  useEffect(() => {
-    loadPatients(true);
-    return () => { requestId.current += 1; };
-  }, [loadPatients]);
+    await requests.load('/medico', data => {
+      setPatientsByArea({consulta: data.beds_consulta, urgencias: data.beds_preparacion, hospitalizados: data.beds_recuperacion});
+      setLoading(false);
+    }, data => ['beds_consulta', 'beds_preparacion', 'beds_recuperacion'].every(key => Array.isArray(data?.[key])));
+    if (requests.current()) setLoading(false);
+  }, []);
+  useEffect(() => { loadPatients(); }, [loadPatients]);
 
   const refreshPatients = useCallback(() => loadPatients(true), [loadPatients]);
   usePageRevalidation(refreshPatients);
@@ -134,7 +76,7 @@ export default function MedicoScreen() {
   }, [loadPatients]);
 
   const totalPatients = useMemo(() => (
-    patientsByArea.consulta.length + patientsByArea.urgencias.length + patientsByArea.hospitalizados.length
+    Object.values(patientsByArea).flat().filter(row => row.estatus === 'OCUPADA' && row.tiene_atencion && row.Id_exp).length
   ), [patientsByArea]);
 
   const handlePatientClick = (item) => {
@@ -153,6 +95,8 @@ export default function MedicoScreen() {
     { key: 'hospitalizados', title: t('medical.hospitalized'), color: '#48bb78', icon: MdOutlineBed, emptyLabel: t('medical.noHospitalized') },
   ];
 
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
+
   return (
     <div style={styles.page}>
       <div style={styles.header}>
@@ -168,6 +112,7 @@ export default function MedicoScreen() {
         </button>
       </div>
 
+      <MedicalConnectionStatus {...requests.connection} />
       <div style={styles.heroCard}>
         <div>
           <p style={styles.heroGreeting}>{t('medical.greeting', { name: user?.username || 'User' })}</p>
@@ -176,13 +121,14 @@ export default function MedicoScreen() {
         <div style={styles.heroPill}>{t('medical.totalPatients', { count: totalPatients })}</div>
       </div>
 
+      <input aria-label="Buscar paciente" placeholder="Buscar paciente, expediente o cama" value={search} onChange={event => {setSearch(event.target.value);setPages({consulta:1,urgencias:1,hospitalizados:1});}} style={{padding:12,marginTop:16,width:'100%',borderRadius:10,border:'1px solid #cbd5e0'}} />
       {errorMessage ? <div style={styles.alert}>{errorMessage}</div> : null}
 
       {loading ? (
         <div style={styles.loadingCard}>{t('medical.loading')}</div>
       ) : (
         sections.map((section) => {
-          const sectionData = patientsByArea[section.key];
+          const sectionData = patientsByArea[section.key].filter(matches);
           const totalPages = getTotalPages(sectionData);
           const page = Math.min(pages[section.key], Math.max(1, totalPages));
           const pagedData = getPagedData(sectionData, page);

@@ -1,6 +1,10 @@
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
+import { adminErrorMessage } from '../../utils/adminError';
+import { nursingContextError, validateNursingInput } from '../../utils/nursingValidation';
 import { NursingPatientCard, NursingFormCard, NursingHistoryCard } from '../../components/nursing/NursingSections';
 import { formatRegionalDate } from '../../i18n/regional';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiDroplet, FiRefreshCw, FiSave, FiShield } from 'react-icons/fi';
 import { usePatient } from '../../context/PatientContext';
@@ -14,11 +18,16 @@ export default function EnfermeriaFluidBalanceScreen() {
   const navigate = useNavigate();
   const location = useLocation();
   const { selectedPatient } = usePatient();
-  const idAtencion = selectedPatient?.id_atencion || location.state?.id_atencion;
-  const idExp = selectedPatient?.Id_exp || location.state?.Id_exp;
+  const idAtencion = location.state?.id_atencion || selectedPatient?.id_atencion;
+  const idExp = location.state?.Id_exp || selectedPatient?.Id_exp;
   const [loading, setLoading] = useState(false);
+  const [historyError] = useState('');
+  const sending = useRef(false);
+  const currentAttention = useRef(idAtencion);
+  currentAttention.current = idAtencion;
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [history, setHistory] = useState([]);
+  const requests = useMedicalRequests(`nursing:${idAtencion}:${idExp}`);
   const [formData, setFormData] = useState({
     ingresos_orales: '',
     ingresos_iv: '',
@@ -26,6 +35,14 @@ export default function EnfermeriaFluidBalanceScreen() {
     egresos_drenajes: '',
     observaciones: '',
   });
+
+  useEffect(() => { setHistory([]); setFormData({
+    ingresos_orales: '',
+    ingresos_iv: '',
+    egresos_orina: '',
+    egresos_drenajes: '',
+    observaciones: '',
+  }); }, [idAtencion]);
 
   const patientLabel = useMemo(
     () => `Exp: ${idExp || 'N/A'} | Atención: ${idAtencion || 'N/A'}`,
@@ -43,15 +60,10 @@ export default function EnfermeriaFluidBalanceScreen() {
   const loadHistory = useCallback(async () => {
     if (!idAtencion) return;
     setLoadingHistory(true);
-    try {
-      const response = await api.get(`/appointments/${idAtencion}/fluid-balance`);
-      setHistory(response.data || []);
-    } catch (error) {
-      console.error('Error loading fluid balance history:', error);
-    } finally {
-      setLoadingHistory(false);
-    }
-  }, [idAtencion]);
+    const records = await requests.load(`/appointments/${idAtencion}/fluid-balance`, data => { setHistory(data); setLoadingHistory(false); });
+    if (requests.current()) setLoadingHistory(false);
+    return records;
+  }, [idAtencion, t]);
 
   useEffect(() => {
     loadHistory();
@@ -60,10 +72,17 @@ export default function EnfermeriaFluidBalanceScreen() {
   const handleChange = (field, value) => setFormData((current) => ({ ...current, [field]: value }));
 
   const handleSubmit = async () => {
+    if (sending.current) return;
+    const contextError = nursingContextError(idAtencion, idExp);
+    const checked = validateNursingInput('balance', formData);
+    if (contextError || checked.error) { window.alert(contextError || checked.error); return; }
+
     if (!idAtencion) return;
+    sending.current = true;
     setLoading(true);
     try {
-      await api.post(`/appointments/${idAtencion}/fluid-balance`, formData);
+      await api.post(`/appointments/${idAtencion}/fluid-balance`, checked.data);
+      if (currentAttention.current !== idAtencion) return;
       setFormData({
         ingresos_orales: '',
         ingresos_iv: '',
@@ -74,12 +93,14 @@ export default function EnfermeriaFluidBalanceScreen() {
       await loadHistory();
       window.alert(t('nursingFluidBalance.saveSuccess'));
     } catch (error) {
-      console.error('Error saving fluid balance:', error);
-      window.alert(error.response?.data?.error || t('nursingFluidBalance.saveError'));
+      window.alert(adminErrorMessage(error, t));
     } finally {
+      sending.current = false;
       setLoading(false);
     }
   };
+
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} onRetry={loadHistory} />;
 
   return (
     <div style={styles.page}>
@@ -93,7 +114,9 @@ export default function EnfermeriaFluidBalanceScreen() {
         </div>
         <div style={styles.headerSpacer} />
       </div>
+      <MedicalConnectionStatus {...requests.connection} onRetry={loadHistory} />
 
+      {historyError && <div role="alert" style={{ margin: '16px 0', padding: 16, background: '#fff7ed', color: '#9b1c1c' }}><span>{historyError}</span> <button type="button" disabled={loadingHistory} onClick={() => loadHistory()}>{t('common.retry')}</button></div>}
       <NursingPatientCard theme="balance" title={t('nursingFluidBalance.selectedPatient')} label={patientLabel} />
 
       <NursingFormCard theme="balance" title={t('nursingFluidBalance.newRecord')} icon={<FiDroplet size={22} />}>

@@ -1,4 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import useMedicalRequests from '../hooks/useMedicalRequests';
+import ConnectionStatus from './MedicalConnectionStatus';
+import { adminErrorMessage } from '../utils/medicalFeedback';
+import MedicalRefreshButton from './MedicalRefreshButton';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FiArrowLeft, FiSave, FiFile } from 'react-icons/fi';
 import api from '../services/api';
@@ -11,6 +15,10 @@ const CACHE_KEYS = {
 };
 
 export default function EditResultForm() {
+  const location = useLocation();
+  return <StudyForm key={location.search} />;
+}
+function StudyForm() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -33,42 +41,17 @@ export default function EditResultForm() {
   const [archivosAEliminar, setArchivosAEliminar] = useState({});
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const loadInfo = async () => {
-      if (!id_examen) {
-        setError(t('studies.missingExamId'));
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        const response = await api.get(`/exams/${id_examen}/edit-info?type=${tipo}`);
-        const data = response.data;
-
-        setInfo({
-          paciente: data.paciente || '',
-          habitacion: data.habitacion || '',
-          archivos: data.archivos || [],
-          observaciones: data.observaciones || '',
-        });
-
-        const eliminarState = {};
-        (data.archivos || []).forEach((nombre) => {
-          eliminarState[nombre] = false;
-        });
-        setArchivosAEliminar(eliminarState);
-        setError('');
-      } catch (err) {
-        console.error('Error loading info:', err);
-        setError(t('studies.couldNotLoadInfo'));
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadInfo();
-  }, [id_examen, tipo, t]);
+  const requests = useMedicalRequests(`studies:${id_examen}:${tipo}`);
+  const initialized = useRef(false);
+  const dirty = useRef(false);
+  const reload = async () => {
+    if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
+      setError(t('studies.missingExamId')); setLoading(false); return;
+    }
+    await requests.load(`/exams/${id_examen}/edit-info?type=${tipo}`, data => { setLoading(false); if (!initialized.current) { setInfo({ paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [], observaciones: data.observaciones || '' }); setArchivosAEliminar({}); initialized.current = true; } else { setInfo(previous => ({ ...previous, observaciones: dirty.current ? previous.observaciones : data.observaciones || '', paciente: data.paciente || '', habitacion: data.habitacion || '', archivos: data.archivos || [] })); } }, value => value && typeof value.paciente === 'string' && Array.isArray(value.archivos));
+    if (requests.current()) setLoading(false);
+  };
+  useEffect(() => { reload(); }, [id_examen, tipo]);
 
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files);
@@ -114,6 +97,9 @@ export default function EditResultForm() {
   };
 
   const handleSubmit = async () => {
+    if (requests.sending.current) return;
+    if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) return;
+    if (!requests.current() || requests.connection.status === 'error') return;
     if (!id_examen) {
       setError(t('studies.missingExamId'));
       return;
@@ -127,6 +113,12 @@ export default function EditResultForm() {
       return;
     }
 
+    const message = nuevosArchivos.length > 10 ? 'Selecciona como máximo 10 archivos.'
+      : info.observaciones.length > 2000 ? 'Las observaciones deben tener como máximo 2000 caracteres.'
+      : nuevosArchivos.some(file => !/\.(pdf|png|jpe?g)$/i.test(file.name) || !file.size || file.size > 25 * 1024 * 1024)
+        ? 'Selecciona archivos PDF, PNG o JPEG con datos y de hasta 25 MB.' : '';
+    if (message) { window.alert(message); return; }
+    requests.sending.current = true;
     setSubmitting(true);
 
     try {
@@ -156,19 +148,16 @@ export default function EditResultForm() {
       await removeCache(CACHE_KEYS.counts);
       await removeCache(CACHE_KEYS.examenInfo(id_examen));
 
+      if (!requests.current()) return;
       alert(t('studies.changesSaved'));
       navigate(`/estudios?initialSection=${returnSection}`);
     } catch (err) {
-      console.error('Error updating:', err);
       let msg = t('studies.updateError');
-      if (err.response?.data?.error) {
-        msg = err.response.data.error;
-      } else if (err.message) {
-        msg = err.message;
-      }
+      msg = adminErrorMessage(err, msg);
       alert(msg);
     } finally {
-      setSubmitting(false);
+      requests.sending.current = false;
+      if (requests.current()) setSubmitting(false);
     }
   };
 
@@ -196,6 +185,8 @@ export default function EditResultForm() {
     );
   }
 
+  if (requests.connection.denied) return <ConnectionStatus {...requests.connection} />;
+
   return (
     <>
       <style>{`
@@ -214,8 +205,9 @@ export default function EditResultForm() {
             <div style={styles.headerEyebrow}>{t('studies.results')}</div>
             <h1 style={styles.headerTitle}>{t('studies.editResults')}</h1>
           </div>
-          <div style={{ width: 44 }}></div>
-        </div>
+          <MedicalRefreshButton onClick={reload} />
+          </div>
+        <ConnectionStatus {...requests.connection} />
 
         {/* Content */}
         <div style={styles.content}>
@@ -297,7 +289,7 @@ export default function EditResultForm() {
               rows="4"
               placeholder={t('studies.observationsPlaceholder')}
               value={info.observaciones}
-              onChange={(e) => setInfo({ ...info, observaciones: e.target.value })}
+              onChange={(e) => { dirty.current = true; setInfo({ ...info, observaciones: e.target.value }); }}
             />
           </div>
 

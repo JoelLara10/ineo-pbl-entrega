@@ -1,7 +1,9 @@
+import useConfigurationRequests from '../../hooks/useConfigurationRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { usePageRevalidation } from '../../hooks/usePageRevalidation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiChevronLeft, FiChevronRight, FiEdit2, FiSave, FiSearch, FiTrash2, FiX } from 'react-icons/fi';
+import { FiRefreshCw, FiChevronLeft, FiChevronRight, FiEdit2, FiSave, FiSearch, FiTrash2, FiX } from 'react-icons/fi';
 import ConfigHeader from './ConfigHeader';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
@@ -12,6 +14,7 @@ const ITEMS_PER_PAGE = 8;
 const emptyForm = { numero: '', area: 'Hospitalizado', tipo_habitacion: 'General', piso: '', seccion: '', ocupada: 0 };
 export default function CamasConfigScreen() {
   const { t } = useTranslation();
+  const requests = useConfigurationRequests('config:CamasConfigScreen');
   const { user } = useAuth();
   const canManage = user?.role === 'admin';
   const [camas, setCamas] = useState([]);
@@ -24,13 +27,10 @@ export default function CamasConfigScreen() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    try {
-      const response = await api.get('/beds');
-      setCamas(Array.isArray(response.data) ? response.data : []);
-    } catch (error) {
-      setMessage(error.response?.data?.error || t('config.bedLoadError'));
-    } finally { setLoading(false); }
-  }, [t]);
+    const result = await requests.load('/beds', data => { setCamas(data); setLoading(false); }, 'array');
+    if (requests.current()) setLoading(false);
+    return result;
+  }, []);
 
   useEffect(() => { load(); }, [load]);
   usePageRevalidation(load);
@@ -50,6 +50,7 @@ export default function CamasConfigScreen() {
 
   const save = async (event) => {
     event.preventDefault();
+    return requests.run(async () => {
     if (!form.numero.trim() || !form.area) return setMessage(t('config.bedRequired'));
     const duplicate = camas.some((cama) => cama.numero.toLowerCase() === form.numero.trim().toLowerCase() && cama.id_cama !== editingId);
     if (duplicate) return setMessage(t('config.bedDuplicate'));
@@ -60,9 +61,9 @@ export default function CamasConfigScreen() {
       else await api.post('/beds', payload);
       setMessage(editingId !== null ? t('config.bedUpdated') : t('config.bedSaved'));
       resetForm(); setPage(1); await load();
-    } catch (error) {
-      setMessage(error.response?.data?.error || t('config.bedSaveError'));
-    }
+    } catch (error) { requests.report(error, setMessage); }
+
+    });
   };
 
   const edit = (cama) => {
@@ -72,20 +73,24 @@ export default function CamasConfigScreen() {
   };
 
   const remove = async (cama) => {
+    return requests.run(async () => {
     if (cama.ocupada) return setMessage(t('config.bedOccupiedError'));
     if (!window.confirm(t('config.bedDeleteConfirm', { number: cama.numero }))) return;
     try {
       await api.delete(`/beds/${cama.id_cama}`);
       setMessage(t('config.bedDeleted'));
       await load();
-    } catch (error) {
-      setMessage(error.response?.data?.error || t('config.bedDeleteError'));
-    }
+    } catch (error) { requests.report(error, setMessage); }
+
+    });
   };
+
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
 
   return (
     <main className="config-page config-polished">
-      <ConfigHeader title={t('config.headerBeds')} />
+      <ConfigHeader title={t('config.headerBeds')} right={<button type="button" className="config-back-btn" aria-label={t('common.retry')} onClick={load} disabled={loading}><FiRefreshCw /></button>} />
+      <MedicalConnectionStatus {...requests.connection} onRetry={load} />
       <section className="config-content">
         {canManage && <form className="config-card config-main-card" onSubmit={save}>
           <div className="config-card-header"><h2>{editingId !== null ? t('config.editBed') : t('config.registerBed')}</h2></div>

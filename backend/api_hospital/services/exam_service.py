@@ -3,8 +3,17 @@ from datetime import datetime
 from bson import ObjectId
 import os
 import re
+from urllib.parse import quote
 from werkzeug.utils import secure_filename
 from utils.safe_files import confined_file
+from utils.study_uploads import validate_study_upload
+from services.study_files import store_study_file, delete_study_file
+from flask import current_app, has_app_context
+
+
+def study_directory(relative):
+    root = current_app.root_path if has_app_context() else os.getcwd()
+    return os.path.join(root, relative)
 
 class ExamService:
 
@@ -355,7 +364,7 @@ class ExamService:
 
     @staticmethod
     def upload_exam_file(id_examen, file):
-        upload_dir = 'uploads/exams'
+        upload_dir = study_directory('uploads/exams')
         os.makedirs(upload_dir, exist_ok=True)
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         safe_name = secure_filename(file.filename or '')
@@ -380,6 +389,7 @@ class ExamService:
 
     @staticmethod
     def upload_exam_results(id_examen, exam_type, files, observaciones=''):
+        validate_study_upload(files, observaciones)
         db = get_collection('examenes_det').database
         ids_catalogo = ExamService._get_catalog_ids_by_type(exam_type)
         if not ids_catalogo:
@@ -389,10 +399,18 @@ class ExamService:
         if not exam:
             return False
 
+        pending_query = {
+            'id_examen': id_examen,
+            'id_catalogo': {'$in': ids_catalogo},
+            'estado': {'$regex': '^PENDIENTE$', '$options': 'i'}
+        }
+        if not db['examenes_det'].find_one(pending_query):
+            return False
+
         if exam_type.upper() == 'LABORATORIO':
-            upload_folder = 'static/resultados/laboratorio'
+            upload_folder = study_directory('static/resultados/laboratorio')
         else:
-            upload_folder = 'static/resultados/gabinete'
+            upload_folder = study_directory('static/resultados/gabinete')
 
         os.makedirs(upload_folder, exist_ok=True)
 
@@ -410,10 +428,8 @@ class ExamService:
             filename_secure = secure_filename(file.filename)
             ts = datetime.now().strftime('%Y%m%d%H%M%S%f')
             nombre_guardado = f"{id_examen}_{ts}_{filename_secure}"
-            filepath = os.path.join(upload_folder, nombre_guardado)
-            file.save(filepath)
+            store_study_file(id_examen, nombre_guardado, file)
             nombres_guardados.append(nombre_guardado)
-            print(f"Archivo guardado: {filepath}")
 
         if not nombres_guardados:
             print("No se guardó ningún archivo válido.")
@@ -435,7 +451,7 @@ class ExamService:
             }}
         )
         print(f"Documentos actualizados: {result.modified_count}")
-        return True
+        return result.modified_count > 0
     
 
 
@@ -514,6 +530,7 @@ class ExamService:
 
     @staticmethod
     def update_edit(id_examen, exam_type, new_files, delete_files, observaciones):
+        validate_study_upload(new_files, observaciones)
         db = get_collection('examenes_det').database
         ids_catalogo = ExamService._get_catalog_ids_by_type(exam_type)
         if not ids_catalogo:
@@ -530,8 +547,12 @@ class ExamService:
         archivos_actuales = [a.strip() for a in archivo_str.split(',') if a.strip()]
         archivos_actuales = list(dict.fromkeys(archivos_actuales))
 
+        if not [name for name in archivos_actuales if name not in delete_files] and not new_files:
+            raise ValueError('Conserva o agrega al menos un archivo de resultados.')
+
         # Eliminar archivos marcados
-        upload_folder = 'static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete'
+        upload_folder = study_directory('static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete')
+        delete_after = []
         if delete_files:
             for nombre in delete_files:
                 # Only files registered on this exam can be removed.
@@ -542,11 +563,7 @@ class ExamService:
                 except ValueError:
                     continue
                 archivos_actuales.remove(nombre)
-                if ruta.is_file():
-                    try:
-                        os.remove(ruta)
-                    except:
-                        pass
+                delete_after.append((nombre, ruta))
 
         # Guardar nuevos archivos
         os.makedirs(upload_folder, exist_ok=True)
@@ -559,8 +576,7 @@ class ExamService:
                 filename_secure = secure_filename(file.filename)
                 ts = datetime.now().strftime('%Y%m%d%H%M%S%f')
                 nombre_guardado = f"{id_examen}_{ts}_{filename_secure}"
-                filepath = os.path.join(upload_folder, nombre_guardado)
-                file.save(filepath)
+                store_study_file(id_examen, nombre_guardado, file)
                 nuevos_guardados.append(nombre_guardado)
 
         archivos_finales = archivos_actuales + nuevos_guardados
@@ -576,6 +592,11 @@ class ExamService:
                 'estado': 'REALIZADO'
             }}
         )
+        if result.modified_count > 0:
+            for nombre, ruta in delete_after:
+                delete_study_file(id_examen, nombre)
+                if ruta.is_file():
+                    os.remove(ruta)
         return result.modified_count > 0
     
 
@@ -594,7 +615,6 @@ class ExamService:
             "estado": {"$regex": "^REALIZADO$", "$options": "i"}
         }, {"archivo_resultado": 1})
 
-        folder = 'laboratorio' if tipo == 'LABORATORIO' else 'gabinete'
         archivos_dict = {}
         for d in dets:
             ar = d.get('archivo_resultado')
@@ -605,7 +625,7 @@ class ExamService:
                         archivos_dict[nombre] = {
                             'nombre': nombre,
                             'tipo': nombre.split('.')[-1].lower(),
-                            'url': f'/static/resultados/{folder}/{nombre}'
+                            'url': f'/api/v1/exams/{id_examen}/results/file?filename={quote(nombre, safe="")}'
                         }
         return list(archivos_dict.values())
     
@@ -631,13 +651,14 @@ class ExamService:
         ))
 
         # 2. Eliminar archivos físicos
-        upload_folder = 'static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete'
+        upload_folder = study_directory('static/resultados/laboratorio' if exam_type.upper() == 'LABORATORIO' else 'static/resultados/gabinete')
         for row in rows:
             archivo = row.get('archivo_resultado')
             if archivo:
                 for nombre in archivo.split(','):
                     nombre = nombre.strip()
                     if nombre:
+                        delete_study_file(id_examen, nombre)
                         try:
                             ruta = confined_file(upload_folder, nombre)
                         except ValueError:

@@ -1,3 +1,4 @@
+import { clearClinicalCache } from '../../services/clinicalCache';
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -48,6 +49,7 @@ async function showState(status, data = emptyResults) {
 
 describe('SparkAnalysisScreen — PBL-04', () => {
   beforeEach(() => {
+  clearClinicalCache();
     vi.clearAllMocks();
   });
 

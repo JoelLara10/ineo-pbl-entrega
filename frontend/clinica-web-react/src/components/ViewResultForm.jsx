@@ -1,3 +1,6 @@
+import useMedicalRequests from '../hooks/useMedicalRequests';
+import ConnectionStatus from './MedicalConnectionStatus';
+import MedicalRefreshButton from './MedicalRefreshButton';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FiArrowLeft, FiEye, FiFolder, FiFile } from 'react-icons/fi';
@@ -5,6 +8,10 @@ import api from '../services/api';
 import { useTranslation } from 'react-i18next';
 
 export default function ViewResultForm() {
+  const location = useLocation();
+  return <StudyForm key={location.search} />;
+}
+function StudyForm() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -20,34 +27,17 @@ export default function ViewResultForm() {
   const [previewUrl, setPreviewUrl] = useState('');
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState('');
+  const [previewRevision, setPreviewRevision] = useState(0);
 
-  useEffect(() => {
-    const loadFiles = async () => {
-      if (!id_examen) {
-        setError(t('studies.missingExamId'));
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        const response = await api.get(`/exams/${id_examen}/files`, {
-          params: { type: tipo },
-        });
-        setArchivos(response.data);
-        if (response.data.length > 0) {
-          setSelectedFile(response.data[0]);
-        }
-        setError('');
-      } catch (err) {
-        console.error('Error loading files:', err);
-        setError(t('studies.couldNotLoadFiles'));
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadFiles();
-  }, [id_examen, tipo, t]);
+  const requests = useMedicalRequests(`studies:${id_examen}:${tipo}`);
+  const reload = async () => {
+    if (!/^[1-9]\d{0,14}$/.test(String(id_examen)) || !['LABORATORIO', 'GABINETE'].includes(tipo)) {
+      setError(t('studies.missingExamId')); setLoading(false); return;
+    }
+    await requests.load(`/exams/${id_examen}/files?type=${tipo}`, data => { setLoading(false); setArchivos(data); setSelectedFile(previous => data.find(file => file.nombre === previous?.nombre) || data[0] || null); }, 'array');
+    if (requests.current()) { setLoading(false); setPreviewRevision(value => value + 1); }
+  };
+  useEffect(() => { reload(); }, [id_examen, tipo]);
 
   const handleSelectFile = (file) => {
     setSelectedFile(file);
@@ -66,6 +56,9 @@ export default function ViewResultForm() {
       params: { filename: selectedFile.nombre },
       responseType: 'blob',
     }).then(({ data }) => {
+      if (!(data instanceof Blob) || !data.size || !/^(application\/pdf|image\/(png|jpeg))$/i.test(data.type)) {
+        throw new Error('Invalid attachment');
+      }
       objectUrl = URL.createObjectURL(data);
       if (cancelled) URL.revokeObjectURL(objectUrl);
       else setPreviewUrl(objectUrl);
@@ -84,7 +77,7 @@ export default function ViewResultForm() {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [id_examen, selectedFile?.nombre, t]);
+  }, [id_examen, selectedFile?.nombre, previewRevision, t]);
 
   // Render preview
   const renderPreview = () => {
@@ -112,7 +105,12 @@ export default function ViewResultForm() {
     }
 
     if (ext === 'pdf') {
-      return <iframe title={selectedFile.nombre} src={previewUrl} style={styles.pdfFrame} />;
+      return <div style={styles.previewPdf}>
+        <FiFile size={64} color="#667eea" />
+        <p style={styles.pdfName}>{selectedFile.nombre}</p>
+        <p style={styles.pdfInfo}>{t('studies.openPdfInViewer')}</p>
+        <a href={previewUrl} download={selectedFile.nombre} style={{ display: 'inline-block', padding: '12px 20px', borderRadius: 12, backgroundColor: '#4f46e5', color: '#fff', textDecoration: 'none' }}>{t('studies.downloadPdf')}</a>
+      </div>;
     } else if (['png', 'jpg', 'jpeg', 'gif'].includes(ext)) {
       return (
         <div style={styles.imageContainer}>
@@ -157,6 +155,8 @@ export default function ViewResultForm() {
     );
   }
 
+  if (requests.connection.denied) return <ConnectionStatus {...requests.connection} />;
+
   return (
     <div style={styles.page}>
       {/* Header */}
@@ -168,8 +168,9 @@ export default function ViewResultForm() {
           <div style={styles.headerEyebrow}>{t('studies.results')}</div>
           <h1 style={styles.headerTitle}>{t('studies.viewResults')}</h1>
         </div>
-        <div style={{ width: 44 }}></div>
+          <MedicalRefreshButton onClick={reload} />
       </div>
+      <ConnectionStatus {...requests.connection} />
 
       {/* Main content: two columns */}
       <div style={styles.main}>

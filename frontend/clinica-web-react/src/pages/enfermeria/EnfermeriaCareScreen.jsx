@@ -1,6 +1,10 @@
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
+import { adminErrorMessage } from '../../utils/adminError';
+import { nursingContextError, validateNursingInput } from '../../utils/nursingValidation';
 import { NursingPatientCard, NursingFormCard, NursingHistoryCard } from '../../components/nursing/NursingSections';
 import { formatRegionalDate } from '../../i18n/regional';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiClipboard, FiRefreshCw, FiSave, FiShield } from 'react-icons/fi';
 import { usePatient } from '../../context/PatientContext';
@@ -16,12 +20,16 @@ export default function EnfermeriaCareScreen() {
   const navigate = useNavigate();
   const location = useLocation();
   const { selectedPatient } = usePatient();
-  const idAtencion = selectedPatient?.id_atencion || location.state?.id_atencion;
-  const idExp = selectedPatient?.Id_exp || location.state?.Id_exp;
+  const idAtencion = location.state?.id_atencion || selectedPatient?.id_atencion;
+  const idExp = location.state?.Id_exp || selectedPatient?.Id_exp;
   const [loading, setLoading] = useState(false);
+  const sending = useRef(false);
+  const currentAttention = useRef(idAtencion);
+  currentAttention.current = idAtencion;
   const [loadingHistory, setLoadingHistory] = useState(false);
-  const [historyError, setHistoryError] = useState('');
+  const [historyError] = useState('');
   const [history, setHistory] = useState([]);
+  const requests = useMedicalRequests(`nursing:${idAtencion}:${idExp}`);
   const [formData, setFormData] = useState({
     diagnostico_enfermeria: '',
     objetivos: '',
@@ -31,6 +39,15 @@ export default function EnfermeriaCareScreen() {
     observaciones: '',
   });
 
+  useEffect(() => { setHistory([]); setFormData({
+    diagnostico_enfermeria: '',
+    objetivos: '',
+    intervenciones: '',
+    evaluacion: '',
+    estado: 'EN_PROCESO',
+    observaciones: '',
+  }); }, [idAtencion]);
+
   const patientLabel = useMemo(
     () => `Exp: ${idExp || 'N/A'} | Atención: ${idAtencion || 'N/A'}`,
     [idAtencion, idExp]
@@ -39,16 +56,9 @@ export default function EnfermeriaCareScreen() {
   const loadHistory = useCallback(async () => {
     if (!idAtencion) return;
     setLoadingHistory(true);
-    setHistoryError('');
-    try {
-      const response = await api.get(`/appointments/${idAtencion}/nursing-care`);
-      setHistory(response.data || []);
-    } catch (error) {
-      console.error('Error loading nursing care history:', error);
-      setHistoryError(t('nursingCare.historyError'));
-    } finally {
-      setLoadingHistory(false);
-    }
+    const records = await requests.load(`/appointments/${idAtencion}/nursing-care`, data => { setHistory(data); setLoadingHistory(false); });
+    if (requests.current()) setLoadingHistory(false);
+    return records;
   }, [idAtencion, t]);
 
   useEffect(() => {
@@ -58,10 +68,17 @@ export default function EnfermeriaCareScreen() {
   const handleChange = (field, value) => setFormData((current) => ({ ...current, [field]: value }));
 
   const handleSubmit = async () => {
+    if (sending.current) return;
+    const contextError = nursingContextError(idAtencion, idExp);
+    const checked = validateNursingInput('care', formData);
+    if (contextError || checked.error) { window.alert(contextError || checked.error); return; }
+
     if (!idAtencion) return;
+    sending.current = true;
     setLoading(true);
     try {
-      await api.post(`/appointments/${idAtencion}/nursing-care`, formData);
+      await api.post(`/appointments/${idAtencion}/nursing-care`, checked.data);
+      if (currentAttention.current !== idAtencion) return;
       setFormData({
         diagnostico_enfermeria: '',
         objetivos: '',
@@ -73,12 +90,14 @@ export default function EnfermeriaCareScreen() {
       await loadHistory();
       window.alert(t('nursingCare.saveSuccess'));
     } catch (error) {
-      console.error('Error saving nursing care:', error);
-      window.alert(error.response?.data?.error || t('nursingCare.saveError'));
+      window.alert(adminErrorMessage(error, t));
     } finally {
+      sending.current = false;
       setLoading(false);
     }
   };
+
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} onRetry={loadHistory} />;
 
   return (
     <main className="nursing-care-page">
@@ -92,6 +111,7 @@ export default function EnfermeriaCareScreen() {
         </div>
         <div className="nursing-care-header-spacer" />
       </header>
+      <MedicalConnectionStatus {...requests.connection} onRetry={loadHistory} />
 
       <NursingPatientCard theme="care" title={t('nursingCare.selectedPatient')} label={patientLabel} />
 

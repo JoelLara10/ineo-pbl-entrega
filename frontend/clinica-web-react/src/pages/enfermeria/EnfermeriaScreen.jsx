@@ -1,5 +1,6 @@
+import useMedicalRequests from '../../hooks/useMedicalRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { usePageRevalidation } from '../../hooks/usePageRevalidation';
-import { getClinicalCache, setClinicalCache } from '../../services/clinicalCache';
 import { formatRegionalDate } from '../../i18n/regional';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -11,17 +12,8 @@ import { usePatient } from '../../context/PatientContext';
 import api from '../../services/api';
 
 
-const CACHE_PREFIX = 'ineo_web_cache_';
-const CACHE_TTL = 5 * 60 * 1000;
 const ITEMS_PER_PAGE = 6;
-const CACHE_KEYS = {
-  consulta: 'enfermeria_consulta',
-  urgencias: 'enfermeria_urgencias',
-  hospitalizados: 'enfermeria_hospitalizados',
-};
 
-function getCachedValue(key) { return getClinicalCache(CACHE_PREFIX + key); }
-function setCachedValue(key, data, ttl = CACHE_TTL) { setClinicalCache(CACHE_PREFIX + key, data, ttl); }
 
 function getPatientName(item) {
   if (item.nom_pac && item.papell) {
@@ -50,6 +42,7 @@ export default function EnfermeriaScreen() {
     urgencias: [],
     hospitalizados: [],
   });
+  const [search, setSearch] = useState('');
   const [pages, setPages] = useState({
     consulta: 1,
     urgencias: 1,
@@ -60,68 +53,16 @@ export default function EnfermeriaScreen() {
   const [errorMessage, setErrorMessage] = useState('');
 
 
-  const requestId = useRef(0);
-  const loadPatients = useCallback(async (forceRefresh = false) => {
-    const currentRequest = ++requestId.current;
+  const requests = useMedicalRequests('patient-list');
+  const loadPatients = useCallback(async () => {
     setLoading(true);
-    setErrorMessage('');
-
-    if (!forceRefresh) {
-      const cachedConsulta = getCachedValue(CACHE_KEYS.consulta);
-      const cachedUrgencias = getCachedValue(CACHE_KEYS.urgencias);
-      const cachedHospitalizados = getCachedValue(CACHE_KEYS.hospitalizados);
-
-      if (cachedConsulta && cachedUrgencias && cachedHospitalizados) {
-        setPatientsByArea({
-          consulta: cachedConsulta,
-          urgencias: cachedUrgencias,
-          hospitalizados: cachedHospitalizados,
-        });
-        setLoading(false);
-        return;
-      }
-    }
-
-    try {
-      const response = await api.get('/medico');
-      if (currentRequest !== requestId.current) return;
-      const nextState = {
-        consulta: response.data.beds_consulta || [],
-        urgencias: response.data.beds_preparacion || [],
-        hospitalizados: response.data.beds_recuperacion || [],
-      };
-
-      setCachedValue(CACHE_KEYS.consulta, nextState.consulta);
-      setCachedValue(CACHE_KEYS.urgencias, nextState.urgencias);
-      setCachedValue(CACHE_KEYS.hospitalizados, nextState.hospitalizados);
-      setPatientsByArea(nextState);
-    } catch (error) {
-      if (currentRequest !== requestId.current) return;
-      console.error('Error loading nursing patients:', error);
-
-      const cachedConsulta = getCachedValue(CACHE_KEYS.consulta);
-      const cachedUrgencias = getCachedValue(CACHE_KEYS.urgencias);
-      const cachedHospitalizados = getCachedValue(CACHE_KEYS.hospitalizados);
-
-      if (cachedConsulta || cachedUrgencias || cachedHospitalizados) {
-        setPatientsByArea({
-          consulta: cachedConsulta || [],
-          urgencias: cachedUrgencias || [],
-          hospitalizados: cachedHospitalizados || [],
-        });
-        setErrorMessage(t('nursing.offlineMessage'));
-      } else {
-        setErrorMessage(t('nursing.errorMessage'));
-      }
-    } finally {
-      if (currentRequest === requestId.current) setLoading(false);
-    }
-  }, [t, i18n.language]);
-
-  useEffect(() => {
-    loadPatients(true);
-    return () => { requestId.current += 1; };
-  }, [loadPatients]);
+    await requests.load('/medico', data => {
+      setPatientsByArea({consulta: data.beds_consulta, urgencias: data.beds_preparacion, hospitalizados: data.beds_recuperacion});
+      setLoading(false);
+    }, data => ['beds_consulta', 'beds_preparacion', 'beds_recuperacion'].every(key => Array.isArray(data?.[key])));
+    if (requests.current()) setLoading(false);
+  }, []);
+  useEffect(() => { loadPatients(); }, [loadPatients]);
 
   const refreshPatients = useCallback(() => loadPatients(true), [loadPatients]);
   usePageRevalidation(refreshPatients);
@@ -134,9 +75,7 @@ export default function EnfermeriaScreen() {
   }, [loadPatients]);
 
   const totalPatients =
-    patientsByArea.consulta.length +
-    patientsByArea.urgencias.length +
-    patientsByArea.hospitalizados.length;
+    Object.values(patientsByArea).flat().filter(item => item.estatus === 'OCUPADA' && item.tiene_atencion).length;
 
   const handlePatientClick = (item) => {
     const isOccupied = item.estatus === 'OCUPADA' && item.tiene_atencion;
@@ -169,6 +108,8 @@ export default function EnfermeriaScreen() {
     { key: 'hospitalizados', title: t('nursing.hospitalized'), color: '#48bb78', icon: MdOutlineBed, emptyLabel: t('nursing.noHospitalized') },
   ];
 
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
+
   return (
     <div style={styles.page}>
       <div style={styles.header}>
@@ -184,6 +125,7 @@ export default function EnfermeriaScreen() {
         </button>
       </div>
 
+      <MedicalConnectionStatus {...requests.connection} />
       <div style={styles.heroCard}>
         <div>
           <p style={styles.heroGreeting}>{t('nursing.greeting', { name: user?.username || 'User' })}</p>
@@ -192,13 +134,14 @@ export default function EnfermeriaScreen() {
         <div style={styles.heroPill}>{t('nursing.totalPatients', { count: totalPatients })}</div>
       </div>
 
-      {errorMessage ? <div style={styles.alert}>{errorMessage}</div> : null}
+      <input aria-label={t('common.search')} placeholder={t('common.search')} value={search} onChange={event => { setSearch(event.target.value); setPages({ consulta: 1, urgencias: 1, hospitalizados: 1 }); }} style={{ marginTop: 16, width: '100%', boxSizing: 'border-box', padding: 12, border: '1px solid #cbd5e1', borderRadius: 12 }} />
+      {errorMessage ? <div role="alert" style={styles.alert}>{errorMessage}</div> : null}
 
       {loading ? (
         <div style={styles.loadingCard}>{t('nursing.loading')}</div>
       ) : (
         sectionConfig.map((section) => {
-          const sectionData = patientsByArea[section.key];
+          const sectionData = patientsByArea[section.key].filter(item => [item.nom_pac, item.papell, item.sapell, item.Id_exp, item.num_cama].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
           const totalPages = getTotalPages(sectionData);
           const page = Math.min(pages[section.key], Math.max(1, totalPages));
           const pagedData = getPagedData(sectionData, page);

@@ -58,6 +58,7 @@
   },
   "dashboard": {
     "greeting": "Hello, {{name}}!",
+    "loadError": "Some indicators could not be refreshed. Check your connection and try again; available values come from the last successful request.",
     "activePatients": "Active Patients",
     "occupiedBeds": "Occupied Beds",
     "pendingStudies": "Pending Studies",
@@ -121,6 +122,7 @@
     "footer": "OftalCore v2.0 - Hospital Management System"
   },
   "studies": {
+    "openPdfInViewer": "Download the PDF to open it in your viewer.",
     "module": "Studies",
     "management": "Study Management",
     "labRequests": "Lab Requests",
@@ -490,9 +492,15 @@
     "userUpdated": "User updated successfully.",
     "passwordOptionalPlaceholder": "Leave blank to keep the current password",
     "changeUserPassword": "Change password",
-    "cancelPasswordChange": "Keep current password"
+    "cancelPasswordChange": "Keep current password",
+    "automationInvalid": "Check the interval (5 to 525600 minutes), retention (1 to 50), and selected collections.",
+    "invalidDiagnostic": "Enter a code up to 20 characters and a diagnosis up to 250 characters.",
+    "userPasswordLength": "The password cannot exceed 72 bytes."
   },
   "common": {
+    "cachedDataRefreshing": "Showing a temporary copy while refreshing data.",
+    "screenLoadError": "This screen could not be opened. Check your connection and reload to get the current version.",
+    "reloadPage": "Reload application",
     "loading": "Loading...",
     "saving": "Saving...",
     "save": "Save",
@@ -510,7 +518,10 @@
     "view": "View",
     "select": "Select",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "remoteDataLoaded": "Data refreshed from the server.",
+    "cachedDataWarning": "Offline: showing a temporary copy.",
+    "reload": "Refresh"
   },
   "vitalSigns": {
     "eyebrow": "NURSING",
@@ -834,7 +845,7 @@
     "imagingExamsDesc": "Latest imaging request",
     "preparing": "Preparing...",
     "print": "Print",
-    "docsNote": "Documents will open in a new tab as PDFs ready for printing.",
+    "docsNote": "Documents will download as PDFs ready to open or print.",
     "footer": "OftalCore v2.0 - Document printing",
     "recentHistory": "Recently printed documents",
     "lastDocuments": "Last {{count}}",
@@ -1205,7 +1216,19 @@
     "confirmCloseAccount": "Do you want to close this account?",
     "searchPreviousPatients": "Find a previously treated patient",
     "reactivatePatient": "Reactivate in a new visit",
-    "patientAlreadyActive": "This patient already has an active visit"
+    "patientAlreadyActive": "This patient already has an active visit",
+    "errors": {
+      "offline": "There is no Internet connection. Connect and try again.",
+      "timeout": "The server took too long to respond. Please try again.",
+      "connection": "Could not connect to the server. Check your connection and try again.",
+      "session": "Your session expired. Please sign in again.",
+      "permission": "You do not have permission to perform this operation.",
+      "notFound": "The requested record is unavailable. Refresh the list.",
+      "server": "The server could not complete the operation. Please try again later.",
+      "validation": "Check the entered information and try again.",
+      "unexpected": "Could not complete the operation. Please try again.",
+      "charge": "Select an item and a whole quantity greater than zero."
+    }
   },
   "analysisMetadata": {
     "title": "Analysis freshness",
@@ -1280,13 +1303,13 @@
       "excluded": "Excluded observations"
     },
     "labels": {
+      "0": "Available",
+      "1": "Occupied",
       "ABIERTA": "Open",
       "CERRADA": "Closed",
       "OTRO": "Other statuses",
       "UNKNOWN": "Unspecified",
       "OTHER": "Other categories",
-      "0": "Available",
-      "1": "Occupied",
       "PENDIENTE": "Pending",
       "REALIZADO": "Completed",
       "CANCELADO": "Cancelled",

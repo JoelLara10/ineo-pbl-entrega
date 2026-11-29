@@ -5,6 +5,7 @@ from utils.database import get_db, serialize_doc, get_next_sequence
 from datetime import datetime, date
 from bson import ObjectId
 from services.exam_service import ExamService
+from services.study_files import read_study_file, study_file_response, store_study_file
 from werkzeug.utils import secure_filename
 from utils.safe_files import confined_file
 import os
@@ -36,16 +37,32 @@ def get_exam_catalog():
 def request_exams():
     try:
         db = get_db()
-        data = request.get_json()
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify({'error': 'Se requiere un objeto JSON válido.'}), 400
         id_atencion = data.get('id_atencion')
         exam_ids = data.get('exams', [])
         observations = data.get('observations', '')
         exam_type = data.get('type', 'LABORATORIO')
         
+        if type(id_atencion) is not int or id_atencion <= 0:
+            return jsonify({'error': 'La atención no es válida.'}), 400
+        if not isinstance(exam_ids, list) or not 1 <= len(exam_ids) <= 50:
+            return jsonify({'error': 'Selecciona entre 1 y 50 estudios.'}), 400
+        if any(type(value) is not int or value <= 0 for value in exam_ids) or len(set(exam_ids)) != len(exam_ids):
+            return jsonify({'error': 'Los estudios seleccionados no son válidos.'}), 400
+        if exam_type not in ('LABORATORIO', 'GABINETE') or not isinstance(observations, str) or len(observations.strip()) > 2000:
+            return jsonify({'error': 'El tipo o las observaciones no son válidos.'}), 400
         atencion = db['atencion'].find_one({'id_atencion': id_atencion})
         if not atencion:
             return jsonify({'error': 'Atención no encontrada'}), 404
         
+        if atencion.get('status') != 'ABIERTA':
+            return jsonify({'error': 'La atención está cerrada; no se pueden solicitar estudios.'}), 409
+        catalog_rows = list(db['catalogo_examenes'].find({'id_catalogo': {'$in': exam_ids}, 'tipo': exam_type}))
+        if len(catalog_rows) != len(exam_ids):
+            return jsonify({'error': 'Uno o más estudios no pertenecen al catálogo seleccionado.'}), 400
+
         if 'examenes' not in db.list_collection_names():
             db.create_collection('examenes')
         
@@ -212,9 +229,13 @@ def get_study_counts():
 @token_required
 @role_required('admin', 'estudios')
 def update_exam_results(id_examen):
-    data = request.get_json()
-    if 'results' not in data:
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get('results'), list) or not data['results']:
         return jsonify({'error': 'Se requieren los resultados'}), 400
+    if any(not isinstance(item, dict) or type(item.get('id_catalogo')) is not int
+           or not isinstance(item.get('resultado'), str) or not item['resultado'].strip()
+           for item in data['results']):
+        return jsonify({'error': 'Los resultados no son válidos'}), 400
     result = ExamService.update_exam_results(id_examen, data['results'])
     if not result:
         return jsonify({'error': 'Examen no encontrado'}), 404
@@ -271,7 +292,7 @@ def get_patient_exams(id_atencion):
 
 @exams_bp.route('/<int:id_examen>/results/file', methods=['GET'])
 @token_required
-@role_required('admin', 'medico')
+@role_required('admin', 'medico', 'estudios')
 def get_exam_result_file(id_examen):
     """Entrega un adjunto solo si está asociado al examen solicitado."""
     requested = request.args.get('filename', '').strip()
@@ -307,6 +328,10 @@ def get_exam_result_file(id_examen):
         if requested not in (stored_path, stored_basename) and requested_basename != stored_basename:
             continue
 
+        stored = read_study_file(id_examen, stored_basename)
+        if stored is not None:
+            return study_file_response(stored)
+
         candidates = []
         if os.path.isabs(stored_path):
             candidates.append(stored_path)
@@ -326,6 +351,9 @@ def get_exam_result_file(id_examen):
             except ValueError:
                 is_allowed = False
             if is_allowed and os.path.isfile(candidate):
+                # Preserve an available legacy attachment before a temporary disk is recycled.
+                with open(candidate, 'rb') as legacy:
+                    store_study_file(id_examen, stored_basename, legacy)
                 return send_from_directory(
                     os.path.dirname(candidate),
                     os.path.basename(candidate),
@@ -384,6 +412,8 @@ def upload_exam_results_multiple(id_examen):
         print("=== Subida exitosa ===")
         return jsonify({'message': 'Resultados subidos correctamente'}), 200
 
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 400
     except Exception as e:
         print(f"Error en upload_exam_results: {e}")
         import traceback
@@ -477,6 +507,8 @@ def update_exam_results_edit(id_examen):
         if not result:
             return jsonify({'error': 'Error al actualizar'}), 400
         return jsonify({'message': 'Actualizado correctamente'}), 200
+    except ValueError as error:
+        return jsonify({'error': str(error)}), 400
     except Exception as e:
         print(f"Error en update_exam_results_edit: {e}")
         import traceback
@@ -545,6 +577,12 @@ def download_exam_file(filename):
     tipo = request.args.get('tipo', '').upper()
     if tipo not in ('LABORATORIO', 'GABINETE'):
         abort(400, 'Tipo de examen no válido')
+
+    prefix = filename.split('_', 1)[0]
+    if prefix.isdigit():
+        stored = read_study_file(int(prefix), filename)
+        if stored is not None:
+            return study_file_response(stored)
 
     # Carpeta base donde se guardan los archivos
     base_dir = ('static/resultados/laboratorio' if tipo == 'LABORATORIO'
