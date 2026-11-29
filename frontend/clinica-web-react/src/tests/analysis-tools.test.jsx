@@ -1,3 +1,4 @@
+import { clearClinicalCache } from '../services/clinicalCache';
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -17,6 +18,7 @@ vi.mock('../services/sparkService', () => ({ sparkService: {
 } }));
 afterEach(cleanup);
 beforeEach(() => {
+  clearClinicalCache();
   vi.clearAllMocks();
   sparkService.getOptions.mockResolvedValue({ areas: ['CONSULTA', 'RECUPERACION'] });
   sparkService.getReview.mockResolvedValue({ review: null });
