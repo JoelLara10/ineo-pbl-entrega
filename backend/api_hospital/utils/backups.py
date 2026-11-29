@@ -1,3 +1,4 @@
+from utils.backup_store import (RESERVED_COLLECTIONS, archive_entries, delete_archive, materialize_archive, read_setting, save_archive, write_setting)
 import csv
 import io
 import json
@@ -41,21 +42,31 @@ def _safe_backup_path(filename):
     path = confined_file(BACKUP_DIR, filename)
     if path.suffix.lower() not in {'.json', '.zip', '.xlsx', '.pdf'}:
         raise ValueError('Formato de respaldo inválido')
-    if not path.is_file():
+    if not path.is_file() and not materialize_archive(path):
         raise FileNotFoundError('Respaldo no encontrado')
     return path
 
 
+def archived_backup_path(filename):
+    return _safe_backup_path(filename)
+
+
 def _read_json(path, fallback):
+    saved = read_setting(path.name)
+    if saved is not None:
+        return saved
     try:
-        return json.loads(path.read_text(encoding='utf-8')) if path.exists() else fallback
+        if path.exists():
+            saved = json.loads(path.read_text(encoding='utf-8'))
+            write_setting(path.name, saved)
+            return saved
     except (OSError, ValueError, TypeError):
-        return fallback
+        pass
+    return fallback
 
 
 def _write_json(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    write_setting(path.name, data)
 
 
 def _control():
@@ -132,7 +143,7 @@ def _excel_sheet_name(collection_name, used_names):
 
 
 def obtener_colecciones():
-    return sorted(get_db().list_collection_names())
+    return sorted(name for name in get_db().list_collection_names() if name not in RESERVED_COLLECTIONS and not name.startswith('system.'))
 
 
 def realizar_backup(tipo='completa', formato='json', colecciones=None, es_automatico=False):
@@ -145,8 +156,11 @@ def realizar_backup(tipo='completa', formato='json', colecciones=None, es_automa
 
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
     db = get_db()
-    available = set(db.list_collection_names())
-    requested = set(colecciones) if colecciones else available
+    available = set(obtener_colecciones())
+    if colecciones is not None and (not isinstance(colecciones, list) or not colecciones or
+            any(not isinstance(name, str) or name not in available for name in colecciones)):
+        raise ValueError('Selecciona colecciones disponibles')
+    requested = set(colecciones) if colecciones is not None else available
     selected = sorted(name for name in requested if isinstance(name, str) and name and not name.startswith('system.'))
     if not selected:
         raise ValueError('Selecciona al menos una colección válida')
@@ -162,7 +176,7 @@ def realizar_backup(tipo='completa', formato='json', colecciones=None, es_automa
     counts = {name: len(documents) for name, documents in collection_data.items()}
     metadata = _metadata(tipo, formato, es_automatico, selected, counts)
     label = 'automatico' if es_automatico else 'manual'
-    timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+    timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f')
     extension = 'zip' if formato == 'csv' else formato
     backup_path = confined_file(BACKUP_DIR, f'backup_{label}_{tipo}_{timestamp}.{extension}')
 
@@ -229,6 +243,7 @@ def realizar_backup(tipo='completa', formato='json', colecciones=None, es_automa
             story.append(Spacer(1, .15 * inch))
         document.build(story)
 
+    save_archive(backup_path, metadata)
     now = datetime.now().isoformat()
     control = _control()
     control['ultima_copia'] = now
@@ -338,16 +353,18 @@ def _restore_collection(db, collection_name, documents, complete):
 def restaurar_backup(filename):
     backup_path = _safe_backup_path(filename)
     metadata, pending = _load_backup(backup_path)
-    if not pending:
-        raise ValueError('El respaldo no contiene colecciones')
+    if not pending or any(name in RESERVED_COLLECTIONS or name.startswith('system.') for name in pending):
+        raise ValueError('El respaldo contiene colecciones no restaurables')
 
     db = get_db()
-    realizar_backup(
-        tipo='completa',
-        formato='json',
-        colecciones=list(pending),
-        es_automatico=True,
-    )
+    existing = [name for name in pending if name in obtener_colecciones()]
+    if existing:
+        realizar_backup(
+            tipo='completa',
+            formato='json',
+            colecciones=existing,
+            es_automatico=True,
+        )
 
     complete = metadata.get('type', 'completa') == 'completa'
     restored = []
@@ -384,10 +401,12 @@ def _file_metadata(path):
 
 def list_backups():
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
-    result = []
+    result = archive_entries()
+    stored_names = {entry['filename'] for entry in result}
     for path in BACKUP_DIR.iterdir():
         if (
-            path.is_symlink()
+            path.name in stored_names
+            or path.is_symlink()
             or not path.is_file()
             or not path.name.startswith('backup_')
             or path.suffix.lower() not in {'.json', '.zip', '.xlsx', '.pdf'}
@@ -395,6 +414,8 @@ def list_backups():
             continue
         metadata = _file_metadata(path)
         stat = path.stat()
+        metadata.setdefault('created_at', datetime.fromtimestamp(stat.st_mtime).isoformat())
+        save_archive(path, metadata)
         result.append({
             'filename': path.name,
             'size': stat.st_size,
@@ -409,7 +430,13 @@ def list_backups():
 
 
 def eliminar_backup(filename):
-    _safe_backup_path(filename).unlink()
+    path = confined_file(BACKUP_DIR, filename)
+    if path.suffix.lower() not in {'.json', '.zip', '.xlsx', '.pdf'}:
+        raise ValueError('Formato de respaldo inválido')
+    removed = delete_archive(filename)
+    if not path.is_file() and not removed:
+        raise FileNotFoundError('Respaldo no encontrado')
+    path.unlink(missing_ok=True)
 
 
 def limpiar_backups(keep=MAX_BACKUPS):
@@ -420,7 +447,7 @@ def limpiar_backups(keep=MAX_BACKUPS):
         groups.setdefault(group, []).append(backup)
     for backups in groups.values():
         for backup in backups[keep:]:
-            confined_file(BACKUP_DIR, backup['filename']).unlink(missing_ok=True)
+            eliminar_backup(backup['filename'])
 
 
 def cargar_config_automatizacion():

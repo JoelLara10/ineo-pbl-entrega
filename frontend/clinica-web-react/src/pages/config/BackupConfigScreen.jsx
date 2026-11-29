@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import useConfigurationRequests from '../../hooks/useConfigurationRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiDatabase, FiDownload, FiRefreshCw, FiRotateCcw, FiTrash2 } from 'react-icons/fi';
 import ConfigHeader from './ConfigHeader';
@@ -15,9 +17,11 @@ const formatBytes = (bytes) => {
 
 export default function BackupConfigScreen() {
   const { t, i18n } = useTranslation();
+  const requests = useConfigurationRequests('config:BackupConfigScreen');
   const [backups, setBackups] = useState([]);
   const [collections, setCollections] = useState([]);
   const [selected, setSelected] = useState([]);
+  const selectionInitialized = useRef(false);
   const [type, setType] = useState('completa');
   const [format, setFormat] = useState('json');
   const [loading, setLoading] = useState(true);
@@ -27,20 +31,20 @@ export default function BackupConfigScreen() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    try {
-      const [backupList, collectionList, dbHealth] = await Promise.all([
-        backupService.list(), backupService.collections(), backupService.health(),
-      ]);
-      setBackups(backupList);
-      setCollections(collectionList);
-      setSelected(collectionList);
-      setHealth(dbHealth);
-    } catch (error) {
-      setMessage(error.response?.data?.error || t('config.backupLoadError'));
-    } finally {
-      setLoading(false);
-    }
-  }, [t]);
+    const available = new Set();
+    const ready = key => { available.add(key); if (available.size === 3) setLoading(false); };
+    await Promise.all([
+      requests.load('/backup', data => { setBackups(data); ready('list'); }),
+      requests.load('/backup/collections', data => {
+        setCollections(data);
+        const initialized = selectionInitialized.current;
+        setSelected(previous => initialized ? previous.filter(name => data.includes(name)) : data);
+        selectionInitialized.current = true; ready('collections');
+      }),
+      requests.load('/backup/health', data => { setHealth(data); ready('health'); }, 'object'),
+    ]);
+    if (requests.current()) setLoading(false);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 
@@ -49,6 +53,7 @@ export default function BackupConfigScreen() {
   );
 
   const create = async () => {
+    return requests.run(async () => {
     if (!selected.length) return setMessage(t('config.backupSelectCollection'));
     setWorking(true);
     try {
@@ -59,12 +64,13 @@ export default function BackupConfigScreen() {
       });
       setMessage(result.message);
       setBackups(await backupService.list());
-    } catch (error) {
-      setMessage(error.response?.data?.error || t('config.backupCreateError'));
-    } finally { setWorking(false); }
+    } catch (error) { requests.report(error, setMessage); } finally { setWorking(false); }
+
+    });
   };
 
   const restore = async (backup) => {
+    return requests.run(async () => {
     if (!window.confirm(t('config.backupRestoreConfirm', { filename: backup.filename }))) return;
     setWorking(true);
     try {
@@ -73,33 +79,26 @@ export default function BackupConfigScreen() {
         message: result.message,
         collections: result.collections.join(', '),
       }));
-    } catch (error) {
-      const data = error.response?.data;
-      const failed = data?.failed_collections
-        ?.map((item) => `${item.collection}: ${item.error}`)
-        .join(' | ');
-      setMessage(failed
-        ? t('config.backupRestorePartial', {
-            error: data.error,
-            collections: data.collections?.join(', ') || t('config.none'),
-            detail: failed,
-          })
-        : data?.error || t('config.backupRestoreError'));
-    } finally { setWorking(false); }
+    } catch (error) { requests.report(error, setMessage); } finally { setWorking(false); }
+
+    });
   };
 
   const remove = async (backup) => {
+    return requests.run(async () => {
     if (!window.confirm(t('config.backupDeleteConfirm', { filename: backup.filename }))) return;
     try {
       const result = await backupService.remove(backup.filename);
       setMessage(result.message);
       setBackups(await backupService.list());
-    } catch (error) {
-      setMessage(error.response?.data?.error || t('config.backupDeleteError'));
-    }
+    } catch (error) { requests.report(error, setMessage); }
+
+    });
   };
 
-  return <main className="config-page"><ConfigHeader title={t('config.headerBackup')} right={<button className="config-refresh-btn" type="button" onClick={load}><FiRefreshCw /></button>} /><section className="config-content">
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
+
+  return <main className="config-page"><ConfigHeader title={t('config.headerBackup')} right={<button className="config-refresh-btn" type="button" onClick={load}><FiRefreshCw /></button>} /><MedicalConnectionStatus {...requests.connection} onRetry={load} /><section className="config-content">
     <div className="config-card config-main-card"><div className="config-card-header"><FiDatabase size={26} /><h2>{t('config.createBackup')}</h2></div><div className="config-card-body">
       <div className="config-section-box"><div className="config-grid-3"><div><label className="config-label">{t('config.backupType')}</label><select className="config-select" value={type} onChange={(e) => setType(e.target.value)}><option value="completa">{t('config.backupComplete')}</option><option value="incremental">{t('config.backupIncremental')}</option><option value="diferencial">{t('config.backupDifferential')}</option></select></div><div><label className="config-label">{t('config.backupFormat')}</label><select className="config-select" value={format} onChange={(e) => setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV (ZIP)</option><option value="xlsx">Excel (.xlsx)</option><option value="pdf">PDF</option></select></div><div><label className="config-label">{t('config.mongoStatus')}</label><span className={`config-badge ${health?.status === 'ok' ? 'success' : 'danger'}`}>{health?.message || t('config.backupChecking')}</span></div></div>
         <p className="config-help">{type === 'completa' ? t('config.backupCompleteHelp') : type === 'incremental' ? t('config.backupIncrementalHelp') : t('config.backupDifferentialHelp')} {format === 'pdf' ? t('config.backupPdfHelp') : ''}</p>

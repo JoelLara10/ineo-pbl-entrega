@@ -1,11 +1,12 @@
+from utils.config_validation import automation_payload, bounded_integer
 import os
 
 from flask import Blueprint, jsonify, request, send_file
 from middleware.auth_middleware import role_required, token_required
 from scheduler.jobs import configure_backup_job
-from utils.safe_files import confined_file
 from utils.backups import (
     BACKUP_DIR,
+    archived_backup_path,
     VALID_FORMATS,
     VALID_TYPES,
     RestoreError,
@@ -41,10 +42,12 @@ def get_collections():
 @token_required
 @role_required('admin')
 def create_backup():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Solicitud de respaldo inválida'}), 400
     tipo = data.get('tipo', 'completa')
     formato = data.get('formato', 'json')
-    collections = data.get('colecciones') or None
+    collections = data.get('colecciones')
     try:
         backup_file = realizar_backup(tipo=tipo, formato=formato, colecciones=collections)
         if not backup_file:
@@ -64,9 +67,11 @@ def create_backup():
 @token_required
 @role_required('admin')
 def restore_backup():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Solicitud de respaldo inválida'}), 400
     filename = data.get('filename')
-    if not filename:
+    if not isinstance(filename, str) or not filename:
         return jsonify({'error': 'Selecciona un respaldo'}), 400
     try:
         restored = restaurar_backup(filename)
@@ -91,7 +96,7 @@ def restore_backup():
 @role_required('admin')
 def download_backup(filename):
     try:
-        backup_path = confined_file(BACKUP_DIR, filename)
+        backup_path = archived_backup_path(filename)
         if not backup_path.is_file():
             return jsonify({'error': 'Archivo no encontrado'}), 404
         return send_file(backup_path, as_attachment=True, download_name=backup_path.name)
@@ -116,8 +121,14 @@ def delete_backup(filename):
 @token_required
 @role_required('admin')
 def clean_backups():
-    data = request.get_json(silent=True) or {}
-    limpiar_backups(data.get('keep', 4))
+    data = request.get_json(silent=True)
+    try:
+        if not isinstance(data, dict):
+            raise ValueError('Invalid request')
+        keep = bounded_integer(data.get('keep', 4), 1, 50)
+    except ValueError:
+        return jsonify({'error': 'Retención de respaldos inválida'}), 400
+    limpiar_backups(keep)
     return jsonify({'message': 'Respaldos antiguos eliminados'}), 200
 
 
@@ -132,30 +143,8 @@ def get_automation():
 @token_required
 @role_required('admin')
 def update_automation():
-    data = request.get_json(silent=True) or {}
     try:
-        interval = int(data.get('intervalo', 1440))
-        if interval < 5 or interval > 525600:
-            raise ValueError('El intervalo debe estar entre 5 y 525600 minutos')
-        backup_type = data.get('tipo', 'completa')
-        backup_format = data.get('formato', 'json')
-        if backup_type not in VALID_TYPES:
-            raise ValueError('Tipo de respaldo inválido')
-        if backup_format == 'excel':
-            backup_format = 'xlsx'
-        if backup_format not in VALID_FORMATS:
-            raise ValueError('Formato de respaldo inválido')
-        selected_collections = data.get('colecciones') or []
-        if backup_type == 'selectiva' and not selected_collections:
-            raise ValueError('Selecciona al menos una colección para el respaldo selectivo')
-        config = {
-            'activo': bool(data.get('activo', False)),
-            'tipo': backup_type,
-            'formato': backup_format,
-            'intervalo': interval,
-            'colecciones': selected_collections,
-            'max_backups': max(1, min(int(data.get('max_backups', 4)), 50)),
-        }
+        config = automation_payload(request.get_json(silent=True), obtener_colecciones())
         guardar_config_automatizacion(config)
         configure_backup_job(config)
         return jsonify(config), 200

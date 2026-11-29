@@ -1,12 +1,13 @@
+import useConfigurationRequests from '../../hooks/useConfigurationRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiChevronLeft, FiChevronRight, FiEdit2, FiRefreshCw, FiSave, FiSearch, FiTrash2, FiUserPlus, FiX } from 'react-icons/fi';
 import ConfigHeader from './ConfigHeader';
 import api from '../../services/api';
-import { getCache, setCache, paginate, pages } from './configCache';
+import { paginate, pages } from './configCache';
 import './ConfigStyles.css';
 
-const CACHE_KEY = 'usuarios_v2';
 const ITEMS_PER_PAGE = 6;
 const canonicalRole = (role) => role === 'enfermeria' ? 'enfermero' : role;
 const dateForInput = (value) => {
@@ -21,6 +22,7 @@ const emptyForm = {
 
 export default function UsuariosConfigScreen() {
   const { t } = useTranslation();
+  const requests = useConfigurationRequests('config:UsuariosConfigScreen');
   const [usuarios, setUsuarios] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [editingUser, setEditingUser] = useState(null);
@@ -31,35 +33,12 @@ export default function UsuariosConfigScreen() {
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  const load = useCallback(async (force = false) => {
+  const load = useCallback(async () => {
     setLoading(true);
-    setMsg('');
-    if (!force) {
-      const cached = getCache(CACHE_KEY);
-      if (cached) {
-        setUsuarios(cached);
-        setLoading(false);
-        return;
-      }
-    }
-    try {
-      const response = await api.get('/auth/users');
-      const data = response.data?.data || response.data || [];
-      const canonicalUsers = (Array.isArray(data) ? data : []).map((user) => ({ ...user, role: canonicalRole(user.role) }));
-      setUsuarios(canonicalUsers);
-      setCache(CACHE_KEY, canonicalUsers);
-    } catch (error) {
-      const cached = getCache(CACHE_KEY);
-      if (cached) {
-        setUsuarios(cached);
-        setMsg(t('config.userOffline'));
-      } else {
-        setMsg(error.response?.data?.error || t('config.userLoadError'));
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [t]);
+    const result = await requests.load('/auth/users', data => { const rows = Array.isArray(data) ? data : data.data; setUsuarios(rows.map(user => ({...user, role: canonicalRole(user.role || user.rol)}))); setLoading(false); }, value => Array.isArray(value) || Array.isArray(value?.data));
+    if (requests.current()) setLoading(false);
+    return result;
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 
@@ -109,6 +88,7 @@ export default function UsuariosConfigScreen() {
 
   const save = async (event) => {
     event.preventDefault();
+    return requests.run(async () => {
     const username = form.username.trim();
     const nombre = form.nombre.trim();
     if (!username || !nombre || !form.role || (!editingUser && !form.password)) {
@@ -153,29 +133,31 @@ export default function UsuariosConfigScreen() {
         delete created.password;
         const nextUsers = [created, ...usuarios.filter((user) => user.username !== created.username)];
         setUsuarios(nextUsers);
-        setCache(CACHE_KEY, nextUsers);
+
         resetForm();
         setSearch('');
         setPage(1);
         setMsg(t('config.userSaved'));
       }
-    } catch (error) {
-      setMsg(error.response?.data?.error || (editingUser ? t('config.userUpdateError') : t('config.userSaveError')));
-    }
+    } catch (error) { requests.report(error, setMsg); }
+
+    });
   };
 
   const toggle = async (u) => {
+    return requests.run(async () => {
     const id = u.id || u._id;
     if (!id) return setMsg(t('config.userIdNotFound'));
     try {
       await api.put(`/auth/users/${id}`, { activo: !u.activo });
       await load(true);
-    } catch (error) {
-      setMsg(error.response?.data?.error || t('config.userUpdateError'));
-    }
+    } catch (error) { requests.report(error, setMsg); }
+
+    });
   };
 
   const remove = async (u) => {
+    return requests.run(async () => {
     const id = u.id || u._id;
     if (!id) return setMsg(t('config.userIdNotFound'));
     if (!window.confirm(t('config.userDeleteConfirm'))) return;
@@ -183,14 +165,17 @@ export default function UsuariosConfigScreen() {
       await api.delete(`/auth/users/${id}`);
       await load(true);
       setMsg(t('config.userDeleted'));
-    } catch (error) {
-      setMsg(error.response?.data?.error || t('config.userDeleteError'));
-    }
+    } catch (error) { requests.report(error, setMsg); }
+
+    });
   };
+
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
 
   return (
     <main className="config-page config-polished">
       <ConfigHeader title={t('config.headerUsers')} right={<button className="config-refresh-btn" type="button" onClick={onRefresh}><FiRefreshCw className={refreshing ? 'spin' : ''} /></button>} />
+      <MedicalConnectionStatus {...requests.connection} onRetry={load} />
       <section className="config-content">
         <form className="config-card config-main-card" onSubmit={save}>
           <div className="config-card-header"><FiUserPlus size={28} /><h2>{editingUser ? t('config.editUser') : t('config.registerUser')}</h2></div>
