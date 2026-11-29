@@ -64,5 +64,5 @@ export default function useMedicalRequests(context) {
       return null;
     }
   };
-  return { connection, load, current, sending, sourceFor: url => sources.current[url]?.status, fail: message => { if (current()) setConnection({status: 'error', message}); } };
+  return { connection, load, current, sending, sourceFor: url => sources.current[url]?.status, fail: (message, denied = false) => { if (current()) setConnection({status: 'error', message, denied}); } };
 }

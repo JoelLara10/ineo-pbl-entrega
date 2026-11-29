@@ -1,9 +1,11 @@
+import useConfigurationRequests from '../../hooks/useConfigurationRequests';
+import MedicalConnectionStatus from '../../components/MedicalConnectionStatus';
 import { cloneElement, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiChevronLeft, FiChevronRight, FiEdit2, FiSave, FiSearch, FiTrash2, FiX } from 'react-icons/fi';
+import { FiRefreshCw, FiChevronLeft, FiChevronRight, FiEdit2, FiSave, FiSearch, FiTrash2, FiX } from 'react-icons/fi';
 import ConfigHeader from './ConfigHeader';
 import api from '../../services/api';
-import { normalizeServiceForm, serviceErrorKey } from '../../utils/serviceForm';
+import { normalizeServiceForm } from '../../utils/serviceForm';
 import { paginate, pages } from './configCache';
 import './ConfigStyles.css';
 
@@ -17,6 +19,7 @@ const emptyForm = {
 };
 export default function ServiciosConfigScreen() {
   const { t } = useTranslation();
+  const requests = useConfigurationRequests('config:ServiciosConfigScreen');
   const [servicios, setServicios] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [editId, setEditId] = useState(null);
@@ -29,13 +32,10 @@ export default function ServiciosConfigScreen() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    try {
-      const response = await api.get('/catalog/services');
-      setServicios(Array.isArray(response.data) ? response.data : []);
-    } catch (error) {
-      setMsg(t(`config.${serviceErrorKey(error, 'serviceLoadError')}`));
-    } finally { setLoading(false); }
-  }, [t]);
+    const result = await requests.load('/catalog/services', data => { setServicios(data); setLoading(false); }, 'array');
+    if (requests.current()) setLoading(false);
+    return result;
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 
@@ -54,6 +54,7 @@ export default function ServiciosConfigScreen() {
 
   const save = async (event) => {
     event.preventDefault();
+    return requests.run(async () => {
     if (saveLock.current) return;
     const validated = normalizeServiceForm(form);
     if (validated.error) return setMsg(t(`config.${validated.error}`));
@@ -69,9 +70,9 @@ export default function ServiciosConfigScreen() {
       const success = editId === null ? t('config.serviceSaved') : t('config.serviceUpdated');
       reset(); setPage(1); await load();
       setMsg((current) => current ? `${success} ${current}` : success);
-    } catch (error) {
-      setMsg(t(`config.${serviceErrorKey(error, 'serviceSaveError')}`));
-    } finally { saveLock.current = false; setSaving(false); }
+    } catch (error) { requests.report(error, setMsg); } finally { saveLock.current = false; setSaving(false); }
+
+    });
   };
 
   const edit = (service) => {
@@ -81,19 +82,23 @@ export default function ServiciosConfigScreen() {
   };
 
   const remove = async (service) => {
+    return requests.run(async () => {
     if (!window.confirm(t('config.serviceDeleteConfirm', { code: service.serv_cve }))) return;
     try {
       await api.delete(`/catalog/services/${service.id_serv}`);
       setMsg(t('config.serviceDeleted'));
       await load();
-    } catch (error) {
-      setMsg(t(`config.${serviceErrorKey(error, 'serviceDeleteError')}`));
-    }
+    } catch (error) { requests.report(error, setMsg); }
+
+    });
   };
+
+  if (requests.connection.denied) return <MedicalConnectionStatus {...requests.connection} />;
 
   return (
     <main className="config-page config-polished">
-      <ConfigHeader title={t('config.headerServices')} />
+      <ConfigHeader title={t('config.headerServices')} right={<button type="button" className="config-back-btn" aria-label={t('common.retry')} onClick={load} disabled={loading}><FiRefreshCw /></button>} />
+      <MedicalConnectionStatus {...requests.connection} onRetry={load} />
       <section className="config-content">
         <form className="config-card config-main-card" onSubmit={save} aria-busy={saving}>
           <div className="config-card-header"><h2>{editId === null ? t('config.registerService') : t('config.editService')}</h2></div>

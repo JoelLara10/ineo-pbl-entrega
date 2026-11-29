@@ -1,3 +1,4 @@
+from utils.config_validation import diagnostic_payload, service_update_payload
 from flask import Blueprint, request, jsonify, g
 import math
 from middleware.auth_middleware import token_required, role_required
@@ -52,10 +53,10 @@ def create_service():
         return jsonify({'error': 'Costo, IVA o tipo de servicio inválido'}), 400
 
     result, error = CatalogService.create_service(data)
-    
+
     if error:
         return jsonify({'error': error}), 400
-    
+
     return jsonify(result), 201
 
 @catalog_bp.route('/services/<int:id_serv>', methods=['PUT'])
@@ -63,13 +64,16 @@ def create_service():
 @role_required('admin')
 def update_service(id_serv):
     """Actualiza un servicio"""
-    data = request.get_json()
-    
+    try:
+        data = service_update_payload(request.get_json(silent=True))
+    except (ValueError, TypeError, OverflowError):
+        return jsonify({'error': 'Datos de servicio inválidos'}), 400
+
     result = CatalogService.update_service(id_serv, data)
-    
+
     if not result:
         return jsonify({'error': 'Servicio no encontrado'}), 404
-    
+
     return jsonify(result), 200
 
 @catalog_bp.route('/services/<int:id_serv>', methods=['DELETE'])
@@ -78,10 +82,10 @@ def update_service(id_serv):
 def delete_service(id_serv):
     """Elimina un servicio"""
     result = CatalogService.delete_service(id_serv)
-    
+
     if not result:
         return jsonify({'error': 'Servicio no encontrado'}), 404
-    
+
     return jsonify({'message': 'Servicio eliminado correctamente'}), 200
 
 # ==================== DIAGNÓSTICOS ====================
@@ -97,16 +101,16 @@ def get_diagnostics():
 @role_required('admin', 'medico')
 def create_diagnostic():
     """Crea un nuevo diagnóstico"""
-    data = request.get_json()
-    
-    if not data.get('diag') or not data.get('id_cie10'):
-        return jsonify({'error': 'Diagnóstico y código CIE-10 son requeridos'}), 400
-    
+    try:
+        data = diagnostic_payload(request.get_json(silent=True))
+    except ValueError:
+        return jsonify({'error': 'Diagnóstico y código CIE-10 son requeridos y deben ser válidos'}), 400
+
     result, error = CatalogService.create_diagnostic(data)
-    
+
     if error:
         return jsonify({'error': error}), 400
-    
+
     return jsonify(result), 201
 
 @catalog_bp.route('/diagnostics/<int:id_diag>', methods=['PUT'])
@@ -114,13 +118,16 @@ def create_diagnostic():
 @role_required('admin', 'medico')
 def update_diagnostic(id_diag):
     """Actualiza un diagnóstico"""
-    data = request.get_json()
-    
+    try:
+        data = diagnostic_payload(request.get_json(silent=True), partial=True)
+    except ValueError:
+        return jsonify({'error': 'Datos de diagnóstico inválidos'}), 400
+
     result = CatalogService.update_diagnostic(id_diag, data)
-    
+
     if not result:
         return jsonify({'error': 'Diagnóstico no encontrado'}), 404
-    
+
     return jsonify(result), 200
 
 @catalog_bp.route('/diagnostics/<int:id_diag>', methods=['DELETE'])
@@ -129,8 +136,8 @@ def update_diagnostic(id_diag):
 def delete_diagnostic(id_diag):
     """Elimina un diagnóstico"""
     result = CatalogService.delete_diagnostic(id_diag)
-    
+
     if not result:
         return jsonify({'error': 'Diagnóstico no encontrado'}), 404
-    
+
     return jsonify({'message': 'Diagnóstico eliminado correctamente'}), 200

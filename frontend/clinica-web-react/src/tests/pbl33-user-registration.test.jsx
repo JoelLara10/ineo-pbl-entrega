@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
@@ -73,7 +73,7 @@ describe('Alta de usuarios', () => {
 
     await user.type(screen.getByPlaceholderText('Ingrese nombre(s)'), 'Usuario QA');
     await user.type(screen.getByPlaceholderText('Usuario'), 'qa.medico');
-    await user.type(screen.getByPlaceholderText('Contraseña'), 'x'.repeat(73));
+    fireEvent.change(screen.getByPlaceholderText('Contraseña'), { target: { value: 'x'.repeat(73) } });
     await user.selectOptions(screen.getByRole('combobox'), 'medico');
     await user.click(screen.getByRole('button', { name: 'Guardar usuario' }));
 
