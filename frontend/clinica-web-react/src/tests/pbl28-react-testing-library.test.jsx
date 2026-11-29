@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createAppI18n } from '../i18n/setup';
 import SparkAnalysisScreen from '../pages/spark/SparkAnalysisScreen';
 import { sparkService } from '../services/sparkService';
+import { clearClinicalCache } from '../services/clinicalCache';
 
 vi.mock('../services/sparkService', () => ({ sparkService: {
   getResults: vi.fn(), getStatus: vi.fn(), run: vi.fn(), getImage: vi.fn(),
@@ -20,7 +21,7 @@ const mount = async (language = 'es') => {
   return i18n;
 };
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => { vi.clearAllMocks(); clearClinicalCache(); });
 afterEach(cleanup);
 
 describe('PBL-28 — componentes, eventos, servicios simulados e i18n con RTL', () => {
