@@ -492,7 +492,10 @@
     "userUpdated": "User updated successfully.",
     "passwordOptionalPlaceholder": "Leave blank to keep the current password",
     "changeUserPassword": "Change password",
-    "cancelPasswordChange": "Keep current password"
+    "cancelPasswordChange": "Keep current password",
+    "automationInvalid": "Check the interval (5 to 525600 minutes), retention (1 to 50), and selected collections.",
+    "invalidDiagnostic": "Enter a code up to 20 characters and a diagnosis up to 250 characters.",
+    "userPasswordLength": "The password cannot exceed 72 bytes."
   },
   "common": {
     "cachedDataRefreshing": "Showing a temporary copy while refreshing data.",
