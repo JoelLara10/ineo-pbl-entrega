@@ -1,3 +1,4 @@
+import { clearClinicalCache } from '../services/clinicalCache';
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -36,6 +37,7 @@ async function click(label) {
 }
 
 beforeEach(() => {
+  clearClinicalCache();
   vi.clearAllMocks();
   URL.revokeObjectURL = vi.fn();
 });
@@ -82,7 +84,7 @@ describe('PBL-04-T3 — estados y acciones visibles de Spark', () => {
 
   it('un trabajo en ejecución muestra progreso y botón para actualizar', async () => {
     await mount({ available: false }, { state: 'running', running: true });
-    expect(host.querySelector('[role="status"]').textContent).toContain(i18n.t('spark.states.processing.title'));
+    expect([...host.querySelectorAll('[role="status"]')].some(item => item.textContent.includes(i18n.t('spark.states.processing.title')))).toBe(true);
     const previous = sparkService.getStatus.mock.calls.length;
     await click(i18n.t('spark.refresh'));
     expect(sparkService.getStatus.mock.calls.length).toBe(previous + 1);
