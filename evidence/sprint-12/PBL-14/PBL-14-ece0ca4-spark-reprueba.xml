@@ -1,0 +1,1791 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="103.164" timestamp="2026-11-28T21:52:18.312690-06:00" hostname="DESKTOP-N6EERLJ"><testcase classname="tests.test_spark_engine" name="test_real_spark_outputs[analytics]" time="23.747"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o48.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:27: in test_real_spark_outputs
+    result = analyze(spark, kind, service.collect_source(kind))
+services\spark_engine.py:18: in analyze
+    result['summary'] = {'total': frame.count()}
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o48.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_real_spark_outputs[met]" time="2.713"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o75.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 1.0 failed 1 times, most recent failure: Lost task 0.0 in stage 1.0 (TID 1) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:27: in test_real_spark_outputs
+    result = analyze(spark, kind, service.collect_source(kind))
+services\spark_engine.py:23: in analyze
+    used = valid.count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o75.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 1.0 failed 1 times, most recent failure: Lost task 0.0 in stage 1.0 (TID 1) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_real_spark_outputs[clinical]" time="1.700"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o99.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 2.0 failed 1 times, most recent failure: Lost task 0.0 in stage 2.0 (TID 2) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:27: in test_real_spark_outputs
+    result = analyze(spark, kind, service.collect_source(kind))
+services\spark_engine.py:34: in analyze
+    used = frame.na.drop(how='all', subset=features).count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o99.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 2.0 failed 1 times, most recent failure: Lost task 0.0 in stage 2.0 (TID 2) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_real_spark_outputs[unsupervised]" time="1.939"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o135.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 3.0 failed 1 times, most recent failure: Lost task 0.0 in stage 3.0 (TID 3) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:27: in test_real_spark_outputs
+    result = analyze(spark, kind, service.collect_source(kind))
+services\spark_engine.py:58: in analyze
+    used = complete.count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o135.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 3.0 failed 1 times, most recent failure: Lost task 0.0 in stage 3.0 (TID 3) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_real_spark_empty_partial_constant" time="1.586"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o159.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 4.0 failed 1 times, most recent failure: Lost task 0.0 in stage 4.0 (TID 4) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:49: in test_real_spark_empty_partial_constant
+    assert not analyze(spark, 'clinical', rows)['available']
+services\spark_engine.py:34: in analyze
+    used = frame.na.drop(how='all', subset=features).count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o159.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 4.0 failed 1 times, most recent failure: Lost task 0.0 in stage 4.0 (TID 4) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_real_subprocess" time="23.999"><failure message="services.spark_service.SparkRuntimeError: El motor de análisis terminó inesperadamente. Revisa los logs del servicio.">tests\test_spark_engine.py:55: in test_real_subprocess
+    result = service.run_engine('analytics', service.collect_source('analytics'))
+services\spark_service.py:243: in run_engine
+    raise SparkRuntimeError('El motor de análisis terminó inesperadamente. Revisa los logs del servicio.')
+E   services.spark_service.SparkRuntimeError: El motor de análisis terminó inesperadamente. Revisa los logs del servicio.</failure></testcase><testcase classname="tests.test_spark_engine" name="test_http_to_background_worker_to_real_spark" time="31.895"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'El motor de análisis terminó inesperadamente. Revisa los logs del servicio.', 'filters': {}, 'finished_at': '2026-11-29T03:53:49.762000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">tests\test_spark_engine.py:71: in test_http_to_background_worker_to_real_spark
+    assert state['state'] == 'completed', state
+E   AssertionError: {'contract_version': '1.0', 'error': 'El motor de análisis terminó inesperadamente. Revisa los logs del servicio.', 'filters': {}, 'finished_at': '2026-11-29T03:53:49.762000+00:00', ...}
+E   assert 'failed' == 'completed'
+E     
+E     - completed
+E     + failed</failure></testcase><testcase classname="tests.test_spark_engine" name="test_pbl09_clinical_dated_trends_use_real_daily_aggregates" time="1.999"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o183.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 5.0 failed 1 times, most recent failure: Lost task 0.0 in stage 5.0 (TID 5) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:87: in test_pbl09_clinical_dated_trends_use_real_daily_aggregates
+    result = analyze(spark, 'clinical', rows)
+services\spark_engine.py:34: in analyze
+    used = frame.na.drop(how='all', subset=features).count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o183.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 5.0 failed 1 times, most recent failure: Lost task 0.0 in stage 5.0 (TID 5) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_dated_rows_without_any_vital_sign_are_excluded" time="1.965"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o207.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 6.0 failed 1 times, most recent failure: Lost task 0.0 in stage 6.0 (TID 6) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:98: in test_dated_rows_without_any_vital_sign_are_excluded
+    result = analyze(spark, 'clinical', [{'day': '2026-10-01', 'fc': None, 'fr': None, 'temp': None, 'spo2': None}])
+services\spark_engine.py:34: in analyze
+    used = frame.na.drop(how='all', subset=features).count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o207.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 6.0 failed 1 times, most recent failure: Lost task 0.0 in stage 6.0 (TID 6) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_lightweight_aggregates_match_real_spark[analytics]" time="2.028"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o227.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 7.0 failed 1 times, most recent failure: Lost task 0.0 in stage 7.0 (TID 7) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:108: in test_lightweight_aggregates_match_real_spark
+    actual, expected = lightweight(kind, rows), analyze(spark, kind, rows)
+services\spark_engine.py:18: in analyze
+    result['summary'] = {'total': frame.count()}
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o227.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 7.0 failed 1 times, most recent failure: Lost task 0.0 in stage 7.0 (TID 7) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_lightweight_aggregates_match_real_spark[met]" time="2.360"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o252.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 8.0 failed 1 times, most recent failure: Lost task 0.0 in stage 8.0 (TID 8) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:108: in test_lightweight_aggregates_match_real_spark
+    actual, expected = lightweight(kind, rows), analyze(spark, kind, rows)
+services\spark_engine.py:23: in analyze
+    used = valid.count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o252.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 8.0 failed 1 times, most recent failure: Lost task 0.0 in stage 8.0 (TID 8) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase><testcase classname="tests.test_spark_engine" name="test_lightweight_aggregates_match_real_spark[clinical]" time="2.691"><failure message="py4j.protocol.Py4JJavaError: An error occurred while calling o276.count.&#10;: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 9.0 failed 1 times, most recent failure: Lost task 0.0 in stage 9.0 (TID 9) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more&#13;&#10;&#10;Driver stacktrace:&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)&#13;&#10;&#09;at scala.Option.getOrElse(Option.scala:201)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)&#13;&#10;&#09;at scala.collection.immutable.List.foreach(List.scala:323)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)&#13;&#10;&#09;at scala.Option.foreach(Option.scala:437)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)&#13;&#10;&#09;at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)&#13;&#10;&#09;at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)&#13;&#10;Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)&#13;&#10;&#09;at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)&#13;&#10;&#09;at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)&#13;&#10;&#09;at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)&#13;&#10;&#09;at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)&#13;&#10;&#09;at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)&#13;&#10;&#09;at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)&#13;&#10;&#09;at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)&#13;&#10;&#09;at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)&#13;&#10;&#09;at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)&#13;&#10;&#09;at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)&#13;&#10;&#09;at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)&#13;&#10;&#09;at org.apache.spark.scheduler.Task.run(Task.scala:147)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)&#13;&#10;&#09;at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)&#13;&#10;&#09;at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)&#13;&#10;&#09;at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)&#13;&#10;&#09;at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)&#13;&#10;&#09;at java.base/java.lang.Thread.run(Thread.java:833)&#13;&#10;Caused by: java.io.EOFException&#13;&#10;&#09;at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)&#13;&#10;&#09;at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)&#13;&#10;&#09;... 25 more">tests\test_spark_engine.py:108: in test_lightweight_aggregates_match_real_spark
+    actual, expected = lightweight(kind, rows), analyze(spark, kind, rows)
+services\spark_engine.py:34: in analyze
+    used = frame.na.drop(how='all', subset=features).count()
+[perfil-local]\Lib\site-packages\pyspark\sql\classic\dataframe.py:439: in count
+    return int(self._jdf.count())
+[perfil-local]\Lib\site-packages\py4j\java_gateway.py:1322: in __call__
+    return_value = get_return_value(
+[perfil-local]\Lib\site-packages\pyspark\errors\exceptions\captured.py:263: in deco
+    return f(*a, **kw)
+[perfil-local]\Lib\site-packages\py4j\protocol.py:326: in get_return_value
+    raise Py4JJavaError(
+E   py4j.protocol.Py4JJavaError: An error occurred while calling o276.count.
+E   : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 9.0 failed 1 times, most recent failure: Lost task 0.0 in stage 9.0 (TID 9) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more
+
+E   
+E   Driver stacktrace:
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+
+E   	at scala.Option.getOrElse(Option.scala:201)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+
+E   	at scala.collection.immutable.List.foreach(List.scala:323)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+
+E   	at scala.Option.foreach(Option.scala:437)
+
+E   	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+
+E   	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+
+E   	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+
+E   Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:678)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:663)
+
+E   	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1034)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1014)
+
+E   	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+
+E   	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+
+E   	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+
+E   	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+
+E   	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+E   	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+
+E   	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+
+E   	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+
+E   	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+
+E   	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+
+E   	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+
+E   	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+
+E   	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+
+E   	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+
+E   	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+E   	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+E   	at java.base/java.lang.Thread.run(Thread.java:833)
+
+E   Caused by: java.io.EOFException
+
+E   	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:398)
+
+E   	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1022)
+
+E   	... 25 more</failure></testcase></testsuite></testsuites>
