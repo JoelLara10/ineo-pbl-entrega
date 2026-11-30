@@ -199,7 +199,7 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
             """, focused)
             assert browser.execute_script("""
                 const group = getComputedStyle(arguments[0].parentElement);
-                return arguments[0].matches(':focus-visible') &&
+                return document.activeElement === arguments[0] &&
                     group.outlineStyle === 'solid' && parseFloat(group.outlineWidth) >= 2;
             """, focused)
         ActionChains(browser).send_keys(Keys.TAB).perform()

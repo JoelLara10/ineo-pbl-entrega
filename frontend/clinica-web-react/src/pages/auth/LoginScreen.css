@@ -61,7 +61,7 @@
   border: 1.5px solid #e2e8f0; border-radius: 14px;
   margin-bottom: 18px; padding: 0 16px; background: #fafafa;
 }
-.input-group:has(.input:focus-visible) {
+.input-group:focus-within {
   outline: 2px solid #3730a3;
   outline-offset: 2px;
 }
