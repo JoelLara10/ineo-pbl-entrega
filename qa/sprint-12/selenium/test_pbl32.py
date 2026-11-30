@@ -190,7 +190,7 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
     assert browser.find_element(*LOGIN).get_attribute('placeholder') == (
         'Usuario' if language == 'es' else 'Username')
     wait = WebDriverWait(browser, 8)
-    language_button = browser.find_element(*toggle)
+    language_button = browser.find_elements(By.CSS_SELECTOR, '.lang-btn')[-1]
     language_button.send_keys(Keys.TAB)
     for name in ('ineo-login-username', 'ineo-login-password'):
         field = wait.until(lambda driver: driver.execute_script(
