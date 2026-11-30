@@ -1,0 +1,62 @@
+{
+  "sha": "ece0ca45171ed6d588380c197e7c7754d1d63186",
+  "environment": "Flask local, MongoDB real, fixture sintético, Chromium",
+  "modules": {
+    "analytics": {
+      "CSV": {
+        "name": "OftalCore-analytics-data.csv",
+        "bytes": 571
+      },
+      "SVG": {
+        "name": "OftalCore-attentionStatus.svg",
+        "bytes": 1642
+      },
+      "PNG": {
+        "name": "OftalCore-attentionStatus.png",
+        "bytes": 35680
+      }
+    },
+    "met": {
+      "CSV": {
+        "name": "OftalCore-met-data.csv",
+        "bytes": 682
+      },
+      "SVG": {
+        "name": "OftalCore-daily.svg",
+        "bytes": 2013
+      },
+      "PNG": {
+        "name": "OftalCore-daily.png",
+        "bytes": 40154
+      }
+    },
+    "clinical": {
+      "CSV": {
+        "name": "OftalCore-clinical-data.csv",
+        "bytes": 678
+      },
+      "SVG": {
+        "name": "OftalCore-clinicalCoverage.svg",
+        "bytes": 2146
+      },
+      "PNG": {
+        "name": "OftalCore-clinicalCoverage.png",
+        "bytes": 44742
+      }
+    },
+    "unsupervised": {
+      "CSV": {
+        "name": "OftalCore-unsupervised-data.csv",
+        "bytes": 1038
+      },
+      "SVG": {
+        "name": "OftalCore-groups.svg",
+        "bytes": 1726
+      },
+      "PNG": {
+        "name": "OftalCore-groups.png",
+        "bytes": 38259
+      }
+    }
+  }
+}
