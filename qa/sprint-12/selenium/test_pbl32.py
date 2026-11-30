@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 import pytest
 from reportlab.pdfgen import canvas
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
@@ -104,7 +105,7 @@ def login(browser, role):
 @pytest.mark.parametrize('role,allowed,api_path', [
     ('admin', '/admin/spark', '/spark/overview'),
     ('medico', '/medico', '/appointments/1/diagnosis'),
-    ('enfermeria', '/enfermeria', '/appointments/1'),
+    ('enfermeria', '/enfermeria', '/appointments/1/nursing-assessment'),
     ('estudios', '/estudios', '/studies/counts'),
 ])
 def test_cp_s12_ui_01_roles(browser, role, allowed, api_path):
@@ -131,15 +132,18 @@ def test_cp_s12_ui_01_roles(browser, role, allowed, api_path):
 
 def test_cp_s12_ui_02_persistence(browser):
     admin = login(browser, 'admin')
-    status, turn = request('/appointments', admin, method='POST',
-                           body={'Id_exp': 2, 'area': 'PRUEBA'})
-    assert status == 201
-    assert request('/appointments/' + str(turn['id_atencion']), admin)[1]['Id_exp'] == 2
+    status, _ = request('/gestion-pacientes/2', admin, method='PUT',
+                              body={'area': 'PRUEBA', 'motivo': 'Consulta sintética',
+                                    'especialidad': 'Oftalmologia'})
+    assert status == 200
+    status, stored_patient = request('/gestion-pacientes/2', admin)
+    assert status == 200
+    assert stored_patient['activeAppointment']['status'] == 'ABIERTA'
     browser.execute_script('localStorage.clear(); sessionStorage.clear();')
     medical = login(browser, 'medico')
     path = '/appointments/1/diagnosis'
     assert request(path, medical, method='POST', body={})[0] == 400
-    assert request(path, medical, method='POST', body={'diagnostico_principal': 'PBL32 SINTETICO'})[0] == 201
+    assert request(path, medical, method='POST', body={'diagnostico_principal': 'PBL32 SINTETICO'})[0] == 200
     browser.get(WEB + '/medico/paciente/1/1')
     browser.refresh()
     assert request(path, medical)[1]['diagnostico_principal'] == 'PBL32 SINTETICO'
@@ -149,7 +153,7 @@ def test_cp_s12_ui_02_persistence(browser):
     browser.get(WEB + '/estudios')
     browser.refresh()
     assert request('/studies/counts', studies)[1]['total'] == 1
-    assert request('/studies/1', studies)[1]['detalles'][0]['estado'] == 'PENDIENTE'
+    assert request('/exams/1/info', studies)[0] == 200
     marker = 'pbl32-synthetic-boundary'
     stream = BytesIO()
     pdf = canvas.Canvas(stream)
@@ -157,16 +161,20 @@ def test_cp_s12_ui_02_persistence(browser):
     pdf.save()
     file_data = stream.getvalue()
     body = (
-        f'--{marker}\r\nContent-Disposition: form-data; name="files"; filename="pbl32.pdf"\r\n'
+        f'--{marker}\r\nContent-Disposition: form-data; name="archivos"; filename="pbl32.pdf"\r\n'
         'Content-Type: application/pdf\r\n\r\n'
-    ).encode() + file_data + f'\r\n--{marker}--\r\n'.encode()
-    status, _ = request('/studies/1/upload', studies, method='POST', body=body,
+    ).encode() + file_data + (
+        f'\r\n--{marker}\r\nContent-Disposition: form-data; name="type"\r\n\r\n'
+        f'LABORATORIO\r\n--{marker}--\r\n'
+    ).encode()
+    status, _ = request('/exams/1/results/upload', studies, method='POST', body=body,
                         content_type=f'multipart/form-data; boundary={marker}')
     assert status == 200
     browser.refresh()
     assert request('/studies/counts', studies)[1]['total'] == 0
-    assert request('/studies/1', studies)[1]['detalles'][0]['estado'] == 'REALIZADO'
-    assert request('/studies/file/1_pbl32.pdf', studies) == (200, file_data)
+    status, files = request('/exams/1/files?type=LABORATORIO', studies)
+    assert status == 200 and len(files) == 1
+    assert request(files[0]['url'].removeprefix('/api/v1'), studies) == (200, file_data)
 
 
 def test_cp_s12_ui_03_04_keyboard_and_language(browser):
@@ -179,7 +187,7 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
         lambda driver: driver.find_element(*LOGIN).get_attribute('placeholder') == placeholder)
     assert browser.find_element(*LOGIN).get_attribute('placeholder') == (
         'Usuario' if language == 'es' else 'Username')
-    browser.find_element(By.TAG_NAME, 'body').send_keys(Keys.TAB)
+    ActionChains(browser).send_keys(Keys.TAB).perform()
     observed = set()
     for _ in range(10):
         focused = browser.switch_to.active_element
@@ -189,8 +197,12 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
                 const r = arguments[0].getBoundingClientRect();
                 return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
             """, focused)
-            assert browser.execute_script("return arguments[0].matches(':focus-visible')", focused)
-        focused.send_keys(Keys.TAB)
+            assert browser.execute_script("""
+                const group = getComputedStyle(arguments[0].parentElement);
+                return arguments[0].matches(':focus-visible') &&
+                    group.outlineStyle === 'solid' && parseFloat(group.outlineWidth) >= 2;
+            """, focused)
+        ActionChains(browser).send_keys(Keys.TAB).perform()
     assert {'ineo-login-username', 'ineo-login-password'} <= observed
 
 
@@ -214,19 +226,18 @@ def test_cp_s12_uat_01_nursing(browser, endpoint, route, payload):
         'en': {'valoracion': 'Assessment', 'balance-hidrico': 'Balance', 'cuidados': 'Care'},
     }
     word = labels[os.getenv('PBL32_LANGUAGE', 'es')][route]
-    WebDriverWait(browser, 20).until(
-        lambda driver: next((x for x in driver.find_elements(By.TAG_NAME, 'button')
-                             if word.casefold() in x.text.casefold()), None)
-    ).click()
+    target = (By.XPATH, f"//section//button[strong[contains(normalize-space(.), '{word}')]]")
+    WebDriverWait(browser, 20).until(EC.element_to_be_clickable(target)).click()
     WebDriverWait(browser, 20).until(lambda driver: urlsplit(driver.current_url).path.endswith('/' + route))
     path = '/appointments/1/' + endpoint
-    assert request('/appointments/2/' + endpoint, token, method='POST', body=payload)[0] == 409
+    assert request('/appointments/4/' + endpoint, token, method='POST', body=payload)[0] == 409
     before = request(path, token)[1]
     assert request(path, token, method='POST', body=payload)[0] == 201
     browser.refresh()
     status, history = request(path, token)
     assert status == 200 and len(history) == len(before) + 1
-    assert any(all(record.get(key) == value for key, value in payload.items()) for record in history)
+    records = [record['valoracion'] for record in history] if route == 'valoracion' else history
+    assert any(all(record.get(key) == value for key, value in payload.items()) for record in records)
 
 
 def test_cp_s12_uat_02_analytics(browser):
@@ -245,6 +256,9 @@ def test_cp_s12_uat_02_analytics(browser):
     assert (comparison['current'], comparison['previous'], comparison['change_percent']) == (4, 4, 0)
     WebDriverWait(browser, 20).until(
         lambda driver: driver.find_elements(By.CSS_SELECTOR, '.analysis-export-actions button'))
+
+
+
 
 
 
