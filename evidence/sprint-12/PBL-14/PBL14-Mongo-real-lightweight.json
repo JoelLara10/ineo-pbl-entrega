@@ -1,0 +1,47 @@
+{
+  "sha": "ece0ca45171ed6d588380c197e7c7754d1d63186",
+  "mongodb": "8.2.3",
+  "fixture": {
+    "patients": 8,
+    "attentions": 8,
+    "open": 4,
+    "closed": 4,
+    "vitals": 8,
+    "mean_hr": 82.5
+  },
+  "http": {
+    "anonymous": 401,
+    "nurse": 403,
+    "admin": 200
+  },
+  "analyses": {
+    "analytics": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    },
+    "met": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    },
+    "clinical": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    },
+    "unsupervised": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    }
+  }
+}
