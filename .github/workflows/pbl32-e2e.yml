@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p reports/pbl32
           export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-          (cd backend/api_hospital && python -m testing.seed && exec python -m flask --app 'app:create_app()' run --port 5029) > reports/pbl32/api.log 2>&1 &
+          (cd backend/api_hospital && PYTHONPATH=. python ../../qa/sprint-12/selenium/seed_s12.py && exec python -m flask --app 'app:create_app()' run --port 5029) > reports/pbl32/api.log 2>&1 &
           api_pid=$!
           (cd frontend/clinica-web-react && exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort) > reports/pbl32/web.log 2>&1 &
           web_pid=$!
@@ -72,4 +72,5 @@ jobs:
         env:
           RESULT: ${{ needs.e2e.result }}
         run: test "$RESULT" = success
+
 
