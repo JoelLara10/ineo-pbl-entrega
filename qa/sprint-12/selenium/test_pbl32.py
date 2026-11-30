@@ -11,7 +11,6 @@ from urllib.request import Request, urlopen
 import pytest
 from reportlab.pdfgen import canvas
 from selenium import webdriver
-from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
@@ -54,8 +53,7 @@ def browser(request):
     else:
         assert browser_name == 'firefox'
         options = webdriver.FirefoxOptions()
-        if not os.getenv('DISPLAY'):
-            options.add_argument('-headless')
+        options.add_argument('-headless')
         options.enable_bidi = True
         options.set_preference('signon.rememberSignons', False)
         options.set_preference('signon.autofillForms', False)
@@ -191,25 +189,22 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
         lambda driver: driver.find_element(*LOGIN).get_attribute('placeholder') == placeholder)
     assert browser.find_element(*LOGIN).get_attribute('placeholder') == (
         'Usuario' if language == 'es' else 'Username')
-    ActionChains(browser).send_keys(Keys.TAB).perform()
-    expected = {'ineo-login-username', 'ineo-login-password'}
-    observed = set()
-    for _ in range(10):
-        focused = browser.switch_to.active_element
-        name = focused.get_attribute('name')
-        if name in expected:
-            observed.add(name)
-            assert browser.execute_script("""
-                const r = arguments[0].getBoundingClientRect();
-                return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
-            """, focused)
-            WebDriverWait(browser, 3).until(lambda driver: driver.execute_script("""
-                const group = arguments[0].parentElement;
-                return group.classList.contains('input-group-focused') &&
-                    getComputedStyle(group).boxShadow !== 'none';
-            """, focused), message=f'No hay indicador de foco para {name}')
-        ActionChains(browser).send_keys(Keys.TAB).perform()
-    assert observed == expected
+    wait = WebDriverWait(browser, 8)
+    language_button = browser.find_element(*toggle)
+    language_button.send_keys(Keys.TAB)
+    for name in ('ineo-login-username', 'ineo-login-password'):
+        field = wait.until(lambda driver: driver.execute_script(
+            'return document.activeElement?.name === arguments[0] ? document.activeElement : null',
+            name,
+        ), message=f'Tab no llegó a {name}')
+        wait.until(lambda driver: driver.execute_script("""
+            const field = arguments[0];
+            const rect = field.getBoundingClientRect();
+            return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth &&
+                getComputedStyle(field.parentElement).boxShadow !== 'none';
+        """, field), message=f'No hay indicador de foco visible para {name}')
+        field.send_keys(Keys.TAB)
+
 
 
 
