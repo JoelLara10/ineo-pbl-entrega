@@ -227,7 +227,9 @@ def test_cp_s12_uat_01_nursing(browser, endpoint, route, payload):
     }
     word = labels[os.getenv('PBL32_LANGUAGE', 'es')][route]
     target = (By.XPATH, f"//section//button[strong[contains(normalize-space(.), '{word}')]]")
-    WebDriverWait(browser, 20).until(EC.element_to_be_clickable(target)).click()
+    action = WebDriverWait(browser, 20).until(EC.element_to_be_clickable(target))
+    browser.execute_script("arguments[0].scrollIntoView({block: 'center'})", action)
+    action.click()
     WebDriverWait(browser, 20).until(lambda driver: urlsplit(driver.current_url).path.endswith('/' + route))
     path = '/appointments/1/' + endpoint
     assert request('/appointments/4/' + endpoint, token, method='POST', body=payload)[0] == 409
