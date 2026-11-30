@@ -188,22 +188,24 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
     assert browser.find_element(*LOGIN).get_attribute('placeholder') == (
         'Usuario' if language == 'es' else 'Username')
     ActionChains(browser).send_keys(Keys.TAB).perform()
+    expected = {'ineo-login-username', 'ineo-login-password'}
     observed = set()
     for _ in range(10):
         focused = browser.switch_to.active_element
-        if focused.tag_name == 'input':
-            observed.add(focused.get_attribute('name'))
+        name = focused.get_attribute('name')
+        if name in expected:
+            observed.add(name)
             assert browser.execute_script("""
                 const r = arguments[0].getBoundingClientRect();
                 return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
             """, focused)
-            assert browser.execute_script("""
-                const group = getComputedStyle(arguments[0].parentElement);
-                return document.activeElement === arguments[0] &&
-                    group.outlineStyle === 'solid' && parseFloat(group.outlineWidth) >= 2;
+            focus_style = browser.execute_script("""
+                const style = getComputedStyle(arguments[0]);
+                return [style.outlineStyle, parseFloat(style.outlineWidth)];
             """, focused)
+            assert focus_style[0] == 'solid' and focus_style[1] >= 2, (name, focus_style)
         ActionChains(browser).send_keys(Keys.TAB).perform()
-    assert {'ineo-login-username', 'ineo-login-password'} <= observed
+    assert observed == expected
 
 
 

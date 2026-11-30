@@ -61,13 +61,14 @@
   border: 1.5px solid #e2e8f0; border-radius: 14px;
   margin-bottom: 18px; padding: 0 16px; background: #fafafa;
 }
-.input-group:focus-within {
-  outline: 2px solid #3730a3;
-  outline-offset: 2px;
-}
 .input {
   flex: 1; min-width: 0; border: none; outline: none;
   padding: 16px 0; font-size: 16px; color: #2d3748; background: transparent;
+}
+.login-container .input:focus {
+  outline: 3px solid #3730a3;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 .eye-btn { border: none; background: none; cursor: pointer; padding: 6px; display: flex; }
 .error-text { color: #e53e3e; font-size: 14px; text-align: center; margin: 0 0 12px; }
