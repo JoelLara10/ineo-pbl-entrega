@@ -1,0 +1,151 @@
+"""PBL-32 browser campaign against a disposable React, Flask and MongoDB stack."""
+import json
+import os
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+import pytest
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+
+WEB = os.getenv('PBL32_WEB', 'http://127.0.0.1:5173')
+API = os.getenv('PBL32_API', 'http://127.0.0.1:5029/api/v1')
+PASSWORD = 'Prueba-Sprint7!'
+LOGIN = (By.NAME, 'ineo-login-username')
+
+
+def request(path, token=None, *, method='GET', body=None, content_type='application/json'):
+    headers = {'Accept': 'application/json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    if body is not None:
+        headers['Content-Type'] = content_type
+    data = json.dumps(body).encode() if isinstance(body, dict) else body
+    req = Request(API + path, data=data, headers=headers, method=method)
+    try:
+        with urlopen(req, timeout=15) as response:
+            payload = response.read()
+            if response.headers.get_content_type() == 'application/json':
+                payload = json.loads(payload)
+            return response.status, payload
+    except HTTPError as exc:
+        return exc.code, None
+
+
+@pytest.fixture
+def browser(request):
+    for address in (WEB, API):
+        target = urlsplit(address)
+        assert target.scheme == 'http' and target.hostname in {'localhost', '127.0.0.1'}
+    browser_name = os.getenv('PBL32_BROWSER', 'chrome')
+    if browser_name == 'chrome':
+        options = webdriver.ChromeOptions()
+        options.add_argument('--headless=new')
+        driver = webdriver.Chrome(options=options)
+    else:
+        assert browser_name == 'firefox'
+        options = webdriver.FirefoxOptions()
+        options.add_argument('-headless')
+        driver = webdriver.Firefox(options=options)
+    driver.set_window_size(int(os.environ.get('PBL32_WIDTH', '1366')), 950)
+    driver.set_page_load_timeout(30)
+    folder = Path(os.getenv('PBL32_EVIDENCE', 'reports/pbl32'))
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        yield driver
+    finally:
+        name = request.node.name
+        driver.save_screenshot(str(folder / f'{name}.png'))
+        (folder / f'{name}.json').write_text(json.dumps({
+            'case': name,
+            'sha': os.getenv('GITHUB_SHA'),
+            'browser': browser_name,
+            'version': driver.capabilities.get('browserVersion'),
+            'viewport': driver.execute_script('return [innerWidth, innerHeight]'),
+            'language': os.getenv('PBL32_LANGUAGE', 'es'),
+        }), encoding='utf-8')
+        driver.quit()
+
+
+def login(browser, role):
+    browser.get(WEB + '/login')
+    wait = WebDriverWait(browser, 20)
+    language = os.getenv('PBL32_LANGUAGE', 'es')
+    browser.find_element(By.XPATH, f"//button[normalize-space(.)='{language.upper()}']").click()
+    username = wait.until(lambda driver: driver.find_element(*LOGIN))
+    assert username.get_attribute('placeholder') == {'es': 'Usuario', 'en': 'Username'}[language]
+    username.send_keys(role + '.test')
+    browser.find_element(By.CSS_SELECTOR, 'input[type=password]').send_keys(PASSWORD, Keys.ENTER)
+    return wait.until(lambda driver: driver.execute_script("return localStorage.getItem('@ineo_token')"))
+
+
+@pytest.mark.parametrize('role,allowed,api_path', [
+    ('admin', '/admin/spark', '/spark/overview'),
+    ('medico', '/medico', '/appointments/1/diagnosis'),
+    ('enfermeria', '/enfermeria', '/appointments/1'),
+    ('estudios', '/estudios', '/studies/counts'),
+])
+def test_cp_s12_ui_01_roles(browser, role, allowed, api_path):
+    token = login(browser, role)
+    browser.get(WEB + allowed)
+    WebDriverWait(browser, 20).until(lambda driver: driver.find_elements(By.CSS_SELECTOR, 'main h1, main h2, h1, h2'))
+    assert urlsplit(browser.current_url).path == allowed
+    folder = Path(os.getenv('PBL32_EVIDENCE', 'reports/pbl32'))
+    assert browser.save_screenshot(str(folder / f'role-{role}-allowed.png'))
+    assert request(api_path, token)[0] == 200
+    assert request(api_path)[0] == 401
+    if role != 'admin':
+        browser.get(WEB + '/admin/spark')
+        WebDriverWait(browser, 20).until(lambda driver: urlsplit(driver.current_url).path == '/')
+        assert request('/spark/overview', token)[0] == 403
+    else:
+        assert request('/spark/overview', token)[0] == 200
+    browser.delete_all_cookies()
+    browser.execute_script('localStorage.clear(); sessionStorage.clear();')
+    browser.get(WEB + allowed)
+    WebDriverWait(browser, 20).until(lambda driver: driver.find_elements(*LOGIN))
+    assert urlsplit(browser.current_url).path == '/login'
+
+
+def test_cp_s12_ui_02_persistence(browser):
+    medical = login(browser, 'medico')
+    path = '/appointments/1/diagnosis'
+    assert request(path, medical, method='POST', body={})[0] == 400
+    assert request(path, medical, method='POST', body={'diagnostico_principal': 'PBL32 SINTETICO'})[0] == 201
+    browser.get(WEB + '/medico/paciente/1/1')
+    browser.refresh()
+    assert request(path, medical)[1]['diagnostico_principal'] == 'PBL32 SINTETICO'
+    browser.execute_script('localStorage.clear(); sessionStorage.clear();')
+    studies = login(browser, 'estudios')
+    assert request(path, studies, method='POST', body={'diagnostico_principal': 'DENEGADO'})[0] == 403
+    browser.get(WEB + '/estudios')
+    browser.refresh()
+    assert request('/studies/counts', studies)[1]['total'] == 1
+    assert request('/studies/1', studies)[1]['estado'] == 'PENDIENTE'
+
+
+def test_cp_s12_ui_03_04_keyboard_and_language(browser):
+    browser.get(WEB + '/login')
+    language = os.getenv('PBL32_LANGUAGE', 'es')
+    browser.find_element(By.XPATH, f"//button[normalize-space(.)='{language.upper()}']").click()
+    assert browser.find_element(*LOGIN).get_attribute('placeholder') == (
+        'Usuario' if language == 'es' else 'Username')
+    browser.find_element(By.TAG_NAME, 'body').send_keys(Keys.TAB)
+    observed = set()
+    for _ in range(10):
+        focused = browser.switch_to.active_element
+        if focused.tag_name == 'input':
+            observed.add(focused.get_attribute('name'))
+            assert browser.execute_script("""
+                const r = arguments[0].getBoundingClientRect();
+                return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
+            """, focused)
+            assert browser.execute_script("return arguments[0].matches(':focus-visible')", focused)
+        focused.send_keys(Keys.TAB)
+    assert {'ineo-login-username', 'ineo-login-password'} <= observed
+
+
