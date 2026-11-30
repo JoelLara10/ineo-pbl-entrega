@@ -2,6 +2,7 @@
 from io import BytesIO
 import json
 import os
+import re
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -12,6 +13,7 @@ from reportlab.pdfgen import canvas
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 WEB = os.getenv('PBL32_WEB', 'http://127.0.0.1:5173')
@@ -52,15 +54,25 @@ def browser(request):
         assert browser_name == 'firefox'
         options = webdriver.FirefoxOptions()
         options.add_argument('-headless')
+        options.enable_bidi = True
         driver = webdriver.Firefox(options=options)
-    driver.set_window_size(int(os.environ.get('PBL32_WIDTH', '1366')), 950)
+    width = int(os.getenv('PBL32_WIDTH', '1366'))
+    driver.set_window_size(max(width, 800), 1000)
+    if browser_name == 'chrome':
+        driver.execute_cdp_cmd('Emulation.setDeviceMetricsOverride', {
+            'width': width, 'height': 950, 'deviceScaleFactor': 1, 'mobile': False,
+        })
+    else:
+        context = driver.browsing_context.get_tree(max_depth=0)[0].context
+        driver.browsing_context.set_viewport(context=context, viewport={'width': width, 'height': 950})
+    assert driver.execute_script('return innerWidth') == width
     driver.set_page_load_timeout(30)
     folder = Path(os.getenv('PBL32_EVIDENCE', 'reports/pbl32'))
     folder.mkdir(parents=True, exist_ok=True)
     try:
         yield driver
     finally:
-        name = request.node.name
+        name = re.sub(r'[^a-zA-Z0-9_.-]+', '_', request.node.name)
         driver.save_screenshot(str(folder / f'{name}.png'))
         (folder / f'{name}.json').write_text(json.dumps({
             'case': name,
@@ -77,7 +89,11 @@ def login(browser, role):
     browser.get(WEB + '/login')
     wait = WebDriverWait(browser, 20)
     language = os.getenv('PBL32_LANGUAGE', 'es')
-    browser.find_element(By.XPATH, f"//button[normalize-space(.)='{language.upper()}']").click()
+    toggle = (By.XPATH, f"//button[normalize-space(.)='{language.upper()}']")
+    WebDriverWait(browser, 30).until(EC.element_to_be_clickable(toggle)).click()
+    placeholder = {'es': 'Usuario', 'en': 'Username'}[language]
+    WebDriverWait(browser, 15).until(
+        lambda driver: driver.find_element(*LOGIN).get_attribute('placeholder') == placeholder)
     username = wait.until(lambda driver: driver.find_element(*LOGIN))
     assert username.get_attribute('placeholder') == {'es': 'Usuario', 'en': 'Username'}[language]
     username.send_keys(role + '.test')
@@ -156,7 +172,11 @@ def test_cp_s12_ui_02_persistence(browser):
 def test_cp_s12_ui_03_04_keyboard_and_language(browser):
     browser.get(WEB + '/login')
     language = os.getenv('PBL32_LANGUAGE', 'es')
-    browser.find_element(By.XPATH, f"//button[normalize-space(.)='{language.upper()}']").click()
+    toggle = (By.XPATH, f"//button[normalize-space(.)='{language.upper()}']")
+    WebDriverWait(browser, 30).until(EC.element_to_be_clickable(toggle)).click()
+    placeholder = {'es': 'Usuario', 'en': 'Username'}[language]
+    WebDriverWait(browser, 15).until(
+        lambda driver: driver.find_element(*LOGIN).get_attribute('placeholder') == placeholder)
     assert browser.find_element(*LOGIN).get_attribute('placeholder') == (
         'Usuario' if language == 'es' else 'Username')
     browser.find_element(By.TAG_NAME, 'body').send_keys(Keys.TAB)
@@ -225,6 +245,7 @@ def test_cp_s12_uat_02_analytics(browser):
     assert (comparison['current'], comparison['previous'], comparison['change_percent']) == (4, 4, 0)
     WebDriverWait(browser, 20).until(
         lambda driver: driver.find_elements(By.CSS_SELECTOR, '.analysis-export-actions button'))
+
 
 
 
