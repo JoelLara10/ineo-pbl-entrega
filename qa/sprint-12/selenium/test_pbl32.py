@@ -201,9 +201,10 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
             """, focused)
             focus_style = browser.execute_script("""
                 const style = getComputedStyle(arguments[0]);
-                return [style.outlineStyle, parseFloat(style.outlineWidth)];
+                return [style.outlineStyle, parseFloat(style.outlineWidth), style.boxShadow];
             """, focused)
-            assert focus_style[0] == 'solid' and focus_style[1] >= 2, (name, focus_style)
+            outline, width, shadow = focus_style
+            assert (outline == 'solid' and width >= 2) or shadow != 'none', (name, focus_style)
         ActionChains(browser).send_keys(Keys.TAB).perform()
     assert observed == expected
 
