@@ -65,11 +65,9 @@
   flex: 1; min-width: 0; border: none; outline: none;
   padding: 16px 0; font-size: 16px; color: #2d3748; background: transparent;
 }
-.login-container .input:focus {
-  outline: 3px solid #3730a3;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px #3730a3;
-  border-radius: 4px;
+.login-container .input-group-focused {
+  border-color: #3730a3;
+  box-shadow: 0 0 0 2px #3730a3;
 }
 .eye-btn { border: none; background: none; cursor: pointer; padding: 6px; display: flex; }
 .error-text { color: #e53e3e; font-size: 14px; text-align: center; margin: 0 0 12px; }

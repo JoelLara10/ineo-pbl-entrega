@@ -10,6 +10,7 @@ const LoginScreen = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const { login } = useAuth();
@@ -63,7 +64,7 @@ const LoginScreen = () => {
 
       {/* Form */}
       <div className="form-container">
-        <div className="input-group">
+        <div className={`input-group${focusedField === 'username' ? ' input-group-focused' : ''}`}>
           <FiUser size={22} color="#667eea" />
           <input
             className="input"
@@ -72,6 +73,8 @@ const LoginScreen = () => {
             onChange={(e) => setUsername(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
             name="ineo-login-username"
+            onFocus={() => setFocusedField('username')}
+            onBlur={() => setFocusedField(null)}
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
@@ -79,7 +82,7 @@ const LoginScreen = () => {
           />
         </div>
 
-        <div className="input-group">
+        <div className={`input-group${focusedField === 'password' ? ' input-group-focused' : ''}`}>
           <FiLock size={22} color="#667eea" />
           <input
             className="input"
@@ -89,6 +92,8 @@ const LoginScreen = () => {
             onChange={(e) => setPassword(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
             name="ineo-login-password"
+            onFocus={() => setFocusedField('password')}
+            onBlur={() => setFocusedField(null)}
             autoComplete="new-password"
             spellCheck={false}
             disabled={loading}

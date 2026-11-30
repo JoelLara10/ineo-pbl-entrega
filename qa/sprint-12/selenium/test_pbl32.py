@@ -199,12 +199,11 @@ def test_cp_s12_ui_03_04_keyboard_and_language(browser):
                 const r = arguments[0].getBoundingClientRect();
                 return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
             """, focused)
-            focus_style = browser.execute_script("""
-                const style = getComputedStyle(arguments[0]);
-                return [style.outlineStyle, parseFloat(style.outlineWidth), style.boxShadow];
-            """, focused)
-            outline, width, shadow = focus_style
-            assert (outline == 'solid' and width >= 2) or shadow != 'none', (name, focus_style)
+            WebDriverWait(browser, 3).until(lambda driver: driver.execute_script("""
+                const group = arguments[0].parentElement;
+                return group.classList.contains('input-group-focused') &&
+                    getComputedStyle(group).boxShadow !== 'none';
+            """, focused), message=f'No hay indicador de foco para {name}')
         ActionChains(browser).send_keys(Keys.TAB).perform()
     assert observed == expected
 
