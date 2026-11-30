@@ -1,0 +1,128 @@
+pipeline {
+    agent { label 'ineo-docker' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 45, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+    parameters {
+        string(name: 'PROJECT_DIR', defaultValue: '', description: 'Ruta de checkout local; vacía usa el workspace SCM')
+        string(name: 'PYTHON_EXE', defaultValue: '.venv\\Scripts\\python.exe', description: 'Python con pytest y dependencias backend')
+        booleanParam(name: 'RUN_REAL_OAT', defaultValue: true, description: 'Ejecuta MongoDB/API sintéticos aislados con Docker')
+    }
+    environment {
+        PYTHONUTF8 = '1'
+        NODE_USE_SYSTEM_CA = '1'
+        // The Jenkins service inherited a partial Git config env pair; ignore indexed overrides.
+        GIT_CONFIG_COUNT = '0'
+    }
+    stages {
+        stage('Identificar fuente y build') {
+            steps {
+                script {
+                    env.S12_ROOT = params.PROJECT_DIR?.trim() ?: pwd()
+                    env.S12_REPORT = 'evidence/sprint-12/jenkins/build-' + env.BUILD_NUMBER
+                    env.S12_PYTHON = params.PYTHON_EXE?.trim() ?: 'python'
+                    env.S12_NPM_CACHE = env.S12_ROOT + '\\..\\outputs\\jenkins-runtime\\npm-cache'
+                    env.S12_TEMP = env.S12_ROOT + '\\..\\outputs\\jenkins-runtime\\sprint12-temp'
+                    env.S12_TF_PLUGIN_CACHE = env.S12_ROOT + '\\..\\outputs\\jenkins-runtime\\terraform-plugin-cache'
+                    env.S12_DOCKER_CONFIG = env.S12_ROOT + '\\..\\outputs\\jenkins-runtime\\docker-config'
+                }
+                ws(env.S12_ROOT) {
+                    bat 'if not exist "%S12_REPORT%" mkdir "%S12_REPORT%"'
+                    bat 'if not exist "%S12_TEMP%" mkdir "%S12_TEMP%"'
+                    bat 'git rev-parse HEAD > "%S12_REPORT%\\source-sha.txt"'
+                    bat 'git status --short > "%S12_REPORT%\\working-tree.txt"'
+                }
+            }
+        }
+        stage('CP-S12-SIT-04 aislamiento de estudios') {
+            steps {
+                ws(env.S12_ROOT) {
+                    bat '"%S12_PYTHON%" -m pytest backend/api_hospital/tests/test_sprint12_sit_joel.py -q -p no:cacheprovider --basetemp="%S12_TEMP%\\pytest-sit" --junitxml="%S12_REPORT%\\sit-04.xml"'
+                }
+            }
+        }
+        stage('CP-S12-CI-01 regresión backend completa') {
+            steps {
+                ws(env.S12_ROOT) {
+                    bat '"%S12_PYTHON%" -m pytest backend/api_hospital/tests -q -p no:cacheprovider --basetemp="%S12_TEMP%\\pytest-backend" --junitxml="%S12_REPORT%\\backend-regression.xml"'
+                }
+            }
+        }
+        stage('CP-S12-CI-01 a CI-04 puertas y escenarios negativos') {
+            steps {
+                ws(env.S12_ROOT) {
+                    bat '"%S12_PYTHON%" -m pytest ci/test_sprint12_gate.py -q -p no:cacheprovider --basetemp="%S12_TEMP%\\pytest-gates" --junitxml="%S12_REPORT%\\ci-gates.xml"'
+                    bat '"%S12_PYTHON%" ci/sprint12_gate.py fixture-hash qa/sprint-12/fixtures/synthetic-s12.json > "%S12_REPORT%\\fixture-hash.txt"'
+                }
+            }
+        }
+        stage('Terraform formato y validación') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    ws(env.S12_ROOT) {
+                        // Run Terraform in HashiCorp's pinned Linux image. The Windows
+                        // agent's local provider RPC handshake fails under its non-admin
+                        // token; container isolation fixes that without elevating Jenkins.
+                        bat 'docker run --rm --mount "type=bind,source=%S12_ROOT%,target=/workspace" -w /workspace/qa/sprint-12/infrastructure hashicorp/terraform:1.17.2 fmt -check -recursive'
+                        bat 'docker run --rm --mount "type=bind,source=%S12_ROOT%,target=/workspace" -w /workspace/qa/sprint-12/infrastructure hashicorp/terraform:1.17.2 init -backend=false -input=false'
+                        bat 'docker run --rm --mount "type=bind,source=%S12_ROOT%,target=/workspace" -w /workspace/qa/sprint-12/infrastructure hashicorp/terraform:1.17.2 validate'
+                        bat 'docker run --rm --mount "type=bind,source=%S12_ROOT%,target=/workspace" -w /workspace/qa/sprint-12/infrastructure hashicorp/terraform:1.17.2 test'
+                    }
+                }
+            }
+        }
+        stage('Build web candidato') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    ws(env.S12_ROOT) {
+                        dir('frontend/clinica-web-react') {
+                            bat 'set "npm_config_cache=%S12_NPM_CACHE%" && call npm ci'
+                            bat 'call npm test -- --reporter=junit --outputFile="../../%S12_REPORT%/frontend-junit.xml"'
+                            bat 'call npm run lint'
+                            bat 'call npm run check:i18n'
+                            bat 'call npm run build'
+                            bat 'call npm run check:bundle'
+                        }
+                        bat '"%S12_PYTHON%" ci/sprint11_artifact.py manifest frontend/clinica-web-react/dist "%S12_REPORT%\\web-manifest.json"'
+                        bat '"%S12_PYTHON%" ci/sprint11_artifact.py copy-verify frontend/clinica-web-react/dist "%S12_REPORT%\\web-candidate-verified" "%S12_REPORT%\\web-manifest.json"'
+                    }
+                }
+            }
+        }
+        stage('CP-S12-OAT-01 y OAT-03 campaña real local') {
+            when { expression { return params.RUN_REAL_OAT } }
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    ws(env.S12_ROOT) {
+                        // Keep Docker CLI plugin discovery from the interactive Windows profile.
+                        // An empty DOCKER_CONFIG hides Docker Desktop's compose plugin and makes
+                        // `docker compose -p ...` be parsed as a legacy docker command.
+                        bat '"%S12_PYTHON%" qa/sprint-12/oat/run_oat.py'
+                    }
+                }
+            }
+        }
+        stage('Puerta de promoción') {
+            steps {
+                ws(env.S12_ROOT) {
+                    writeFile file: env.S12_REPORT + '/promotion-status.txt', text: 'DEPLOY=NO\nCP-S12-OAT-04=Pendiente de responsable de operaciones\nUAT=Pendiente de prueba real y aceptación del profesor\nEl build no promueve a QA ni producción.\n'
+                }
+            }
+        }
+    }
+    post {
+        always {
+            script {
+                if (env.S12_ROOT && env.S12_REPORT) {
+                    ws(env.S12_ROOT) {
+                        junit testResults: env.S12_REPORT + '/*.xml', allowEmptyResults: true
+                        archiveArtifacts artifacts: env.S12_REPORT + '/**', allowEmptyArchive: true
+                    }
+                }
+            }
+        }
+    }
+}
+
