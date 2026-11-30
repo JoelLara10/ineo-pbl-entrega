@@ -56,6 +56,9 @@ def browser(request):
         options = webdriver.FirefoxOptions()
         options.add_argument('-headless')
         options.enable_bidi = True
+        options.set_preference('signon.rememberSignons', False)
+        options.set_preference('signon.autofillForms', False)
+        options.set_preference('signon.generation.enabled', False)
         driver = webdriver.Firefox(options=options)
     width = int(os.getenv('PBL32_WIDTH', '1366'))
     driver.set_window_size(max(width, 800), 1000)
