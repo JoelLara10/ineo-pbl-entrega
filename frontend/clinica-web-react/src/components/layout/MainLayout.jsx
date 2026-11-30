@@ -3,7 +3,7 @@ import Sidebar from './Sidebar';
 import './MainLayout.css';
 
 export default function MainLayout({ children }) {
-  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia('(max-width: 768px)').matches);
+  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.('(max-width: 768px)')?.matches);
 
   return (
     <div className="main-layout">
