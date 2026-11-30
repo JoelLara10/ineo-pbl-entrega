@@ -1,0 +1,24 @@
+# Evidencia y seguimiento de PBL 32
+
+Historia Azure #433. Tareas #472, #473, #474, #475, #476, #601 y #602. Sprint académico 6 / Azure 12.
+
+| Tarea | Evidencia |
+|---|---|
+| #472 Análisis y diseño | Matriz rol, idioma, navegador y resolución en qa/sprint-12/selenium/README.md y en el workflow. |
+| #473 Automatización | Selenium y pytest sobre React, Flask y MongoDB 7 con contenedor dedicado por combinación. |
+| #474 Casos y datos | Fixture sintético exclusivamente local, pruebas de autenticación, permiso negativo, persistencia, PDF y límite de atención cerrada. |
+| #475 Integración | Workflow PBL-32 E2E por roles y control final que falla cuando falla la matriz. La configuración como requisito de promoción del repositorio está por confirmar. |
+| #476 Validación | Reportes JUnit, capturas y metadatos del build enlazados en campana.json. |
+| #601 Ampliación | CP-S12-UI-01 a 04 y recorridos técnicos CP-S12-UAT-01 y 02. Comparación de Analítica 4 contra 4 con fixture sintético. |
+| #602 Aceptación | Informe y registros Word. Faltan identificar y reejecutar los defectos condicionados de S10/S11 del inventario funcional, registrar revisión independiente y ejecutar el acta de aceptación con el usuario y Joel. |
+
+## Incidencias y reprueba
+
+- Carga de React y nombres de archivos de capturas. En la primera campaña el navegador buscaba el control de idioma antes de que estuviera listo y algunas rutas contenían separadores inválidos para nombres de archivo. Se agregaron esperas e identificadores de evidencia seguros.
+- Persistencia. Se ajustó la campaña para usar las rutas vigentes que consume el frontend. Se verificaron atención, diagnóstico y recuperación del PDF en una instancia local de MongoDB real.
+- Resolución móvil. Inicialmente la barra lateral podía cubrir acciones de Enfermería. El menú se inicia cerrado en resoluciones móviles; escritorio conserva el menú visible al iniciar.
+- Teclado. Se agregó un indicador visible en los campos de acceso. Firefox requirió un tratamiento adicional para el campo de contraseña. Los resultados efectivos constan en la última campaña referenciada.
+
+El entorno usa el motor ligero para Analítica. La validación de Spark real de PBL-14 está en la rama independiente test/sprint-12-jaime-pbl-14.
+
+Campaña a576640: 76 de 80 ejecuciones aprobadas, 4 fallidas, 0 omitidas. El fallo reproducible es el indicador de foco de contraseña en Firefox. CP-S12-UI-03 y 04 requieren corrección y reprueba. La comprobación final de la matriz bloqueó la campaña.
