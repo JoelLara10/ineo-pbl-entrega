@@ -54,7 +54,8 @@ def browser(request):
     else:
         assert browser_name == 'firefox'
         options = webdriver.FirefoxOptions()
-        options.add_argument('-headless')
+        if not os.getenv('DISPLAY'):
+            options.add_argument('-headless')
         options.enable_bidi = True
         options.set_preference('signon.rememberSignons', False)
         options.set_preference('signon.autofillForms', False)
