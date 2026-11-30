@@ -1,101 +1,101 @@
 {
   "status": "completed",
-  "conclusion": "failure",
-  "sha": "a576640633452c841cb3601875570cfba39be4f8",
-  "date": "2026-11-30T03:04:21Z",
-  "url": "https://github.com/JoelLara10/ineo-pbl-entrega/actions/runs/46344364816",
+  "conclusion": "success",
+  "sha": "150cfecd9fc9bfe134ef73e768d0385e07d9b583",
+  "date": "2026-11-30T03:18:48Z",
+  "url": "https://github.com/JoelLara10/ineo-pbl-entrega/actions/runs/46345917510",
   "artifacts": [
     [
-      "pbl32-firefox-en-390",
-      15343776585
+      "pbl32-firefox-en-1366",
+      15344815128
     ],
     [
       "pbl32-firefox-es-390",
-      15343592725
-    ],
-    [
-      "pbl32-chrome-es-1366",
-      15343248294
-    ],
-    [
-      "pbl32-chrome-en-390",
-      15343098861
-    ],
-    [
-      "pbl32-chrome-es-390",
-      15343008200
-    ],
-    [
-      "pbl32-firefox-es-1366",
-      15342993243
-    ],
-    [
-      "pbl32-firefox-en-1366",
-      15342949298
+      15344585620
     ],
     [
       "pbl32-chrome-en-1366",
-      15342924094
+      15344540760
+    ],
+    [
+      "pbl32-chrome-en-390",
+      15343907910
+    ],
+    [
+      "pbl32-chrome-es-390",
+      15343848216
+    ],
+    [
+      "pbl32-firefox-en-390",
+      15343703948
+    ],
+    [
+      "pbl32-firefox-es-1366",
+      15343683931
+    ],
+    [
+      "pbl32-chrome-es-1366",
+      15343394466
     ]
   ],
   "total": 80,
-  "passed": 76,
-  "failed": 4,
+  "passed": 80,
+  "failed": 0,
   "skipped": 0,
   "complete_matrix": true,
   "matrix": [
     {
-      "name": "pbl32-firefox-en-390",
-      "artifact": 15343776585,
+      "name": "pbl32-firefox-en-1366",
+      "artifact": 15344815128,
       "total": 10,
-      "failed": 1,
+      "failed": 0,
       "skipped": 0
     },
     {
       "name": "pbl32-firefox-es-390",
-      "artifact": 15343592725,
+      "artifact": 15344585620,
       "total": 10,
-      "failed": 1,
+      "failed": 0,
       "skipped": 0
     },
     {
-      "name": "pbl32-chrome-es-1366",
-      "artifact": 15343248294,
+      "name": "pbl32-chrome-en-1366",
+      "artifact": 15344540760,
       "total": 10,
       "failed": 0,
       "skipped": 0
     },
     {
       "name": "pbl32-chrome-en-390",
-      "artifact": 15343098861,
+      "artifact": 15343907910,
       "total": 10,
       "failed": 0,
       "skipped": 0
     },
     {
       "name": "pbl32-chrome-es-390",
-      "artifact": 15343008200,
+      "artifact": 15343848216,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-firefox-en-390",
+      "artifact": 15343703948,
       "total": 10,
       "failed": 0,
       "skipped": 0
     },
     {
       "name": "pbl32-firefox-es-1366",
-      "artifact": 15342993243,
+      "artifact": 15343683931,
       "total": 10,
-      "failed": 1,
+      "failed": 0,
       "skipped": 0
     },
     {
-      "name": "pbl32-firefox-en-1366",
-      "artifact": 15342949298,
-      "total": 10,
-      "failed": 1,
-      "skipped": 0
-    },
-    {
-      "name": "pbl32-chrome-en-1366",
-      "artifact": 15342924094,
+      "name": "pbl32-chrome-es-1366",
+      "artifact": 15343394466,
       "total": 10,
       "failed": 0,
       "skipped": 0
@@ -116,7 +116,7 @@
     },
     "ui_03_04": {
       "total": 8,
-      "failures": 4,
+      "failures": 0,
       "errors": 0,
       "skipped": 0
     },
@@ -131,6 +131,14 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0
+    },
+    "uat_03": {
+      "total": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     }
-  }
+  },
+  "regression_url": "https://github.com/JoelLara10/ineo-pbl-entrega/actions/runs/46345917510/job/141608041529",
+  "regression_database": "mongomock"
 }

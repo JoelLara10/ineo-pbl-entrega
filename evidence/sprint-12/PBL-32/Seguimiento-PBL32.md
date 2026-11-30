@@ -10,7 +10,7 @@ Historia Azure #433. Tareas #472, #473, #474, #475, #476, #601 y #602. Sprint ac
 | #475 Integración | Workflow PBL-32 E2E por roles y control final que falla cuando falla la matriz. La configuración como requisito de promoción del repositorio está por confirmar. |
 | #476 Validación | Reportes JUnit, capturas y metadatos del build enlazados en campana.json. |
 | #601 Ampliación | CP-S12-UI-01 a 04 y recorridos técnicos CP-S12-UAT-01 y 02. Comparación de Analítica 4 contra 4 con fixture sintético. |
-| #602 Aceptación | Informe y registros Word. Faltan identificar y reejecutar los defectos condicionados de S10/S11 del inventario funcional, registrar revisión independiente y ejecutar el acta de aceptación con el usuario y Joel. |
+| #602 Aceptación | Informe y registros Word. Pasaron las 13 repruebas documentadas de UAT en el entorno de demostración con mongomock. Falta registrar la revisión independiente y el acta de aceptación con el usuario y Joel. |
 
 ## Incidencias y reprueba
 
@@ -21,4 +21,10 @@ Historia Azure #433. Tareas #472, #473, #474, #475, #476, #601 y #602. Sprint ac
 
 El entorno usa el motor ligero para Analítica. La validación de Spark real de PBL-14 está en la rama independiente test/sprint-12-jaime-pbl-14.
 
-Campaña a576640: 76 de 80 ejecuciones aprobadas, 4 fallidas, 0 omitidas. El fallo reproducible es el indicador de foco de contraseña en Firefox. CP-S12-UI-03 y 04 requieren corrección y reprueba. La comprobación final de la matriz bloqueó la campaña.
+
+## Resultado final y trazabilidad
+
+- Candidato 150cfecd9fc9bfe134ef73e768d0385e07d9b583. La matriz con MongoDB real aprobó las 80 ejecuciones. Cero fallos y cero omisiones.
+- Las 13 repruebas históricas aprobaron en el mismo workflow, en el entorno de demostración con mongomock. Se adjunta el XML específico.
+- Las cuatro fallas previas quedaron en GitHub Actions, ejecución 46344364816. La reprueba transitó por los dos campos en orden mediante Tab, verificó el foco documentado y su indicador visible. Ejecución final 46345917510.
+- La comprobación técnica de aceptación fue automatizada. El acta real de aceptación funcional, la revisión independiente y la vinculación del control a la promoción quedan pendientes.
