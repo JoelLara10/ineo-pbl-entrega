@@ -57,6 +57,13 @@ jobs:
           curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-all-errors --retry-delay 1 http://127.0.0.1:5029/health
           curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-all-errors --retry-delay 1 http://127.0.0.1:5173/login >/dev/null
           xvfb-run -a python -m pytest qa/sprint-12/selenium -q --junitxml=reports/pbl32/junit.xml
+      - name: Repetir regresiones documentadas de UAT
+        if: ${{ always() && matrix.browser == 'chrome' && matrix.language == 'es' && matrix.width == 1366 }}
+        env:
+          INEO_SCREENSHOT_DIR: reports/pbl32/uat-regressions
+        run: |
+          mkdir -p reports/pbl32
+          python -m pytest ci/selenium/test_uat_display_regressions.py -q --junitxml=reports/pbl32/uat-regressions.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
