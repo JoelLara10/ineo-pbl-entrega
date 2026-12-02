@@ -1,0 +1,5 @@
+2026-12-02T13:21:19-06:00
+ineo-test-s12-qa-a: sin contenedor ni volúmenes nombrados.
+ineo-test-s12-qa-b: sin contenedor ni volúmenes nombrados.
+Volumen de /data/configdb retirado.
+Volumen de /data/db retirado.

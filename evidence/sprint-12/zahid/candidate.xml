@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="127.492" timestamp="2026-12-02T12:43:32.623793-06:00" hostname="311f644e4019"><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[analytics-8]" time="21.504" /><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[met-8]" time="28.947" /><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[clinical-8]" time="23.105" /><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[unsupervised-8]" time="27.994" /><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_pbl10_contract_permissions" time="0.019" /><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_duplicate" time="25.412"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'El análisis se detuvo para proteger la memoria de la API. Se conserva el último resultado; vuelve a intentarlo cuando haya recursos disponibles.', 'filters': {}, 'finished_at': '2026-12-02T18:45:39.670000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">def test_spark_duplicate():
+        headers = login('admin')
+        start = Barrier(2)
+    
+        def submit():
+            start.wait(timeout=5)
+            return requests.post(f'{API}/spark/run/unsupervised', headers=headers, timeout=10)
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            responses = list(pool.map(lambda _: submit(), range(2)))
+        assert sorted(r.status_code for r in responses) == [200, 202]
+        jobs = {response.json()['status']['job_id'] for response in responses}
+        assert len(jobs) == 1
+&gt;       wait_result('unsupervised', headers, jobs.pop())
+
+qa/sprint-12/zahid/test_candidate.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'unsupervised'
+headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidXN...m5iZiI6MTc5NjIzNzExNCwiaXNzIjoiaW5lby1hcGkiLCJhdWQiOiJpbmVvLWNsaWVudHMifQ.0NP12jr-Wj8rL5ABuhtKSLFOKYJEFXv9XHod5Zpclt4'}
+job_id = 'c7d249b3-a1d1-4081-a011-c7a2ae1ba54a'
+
+    def wait_result(kind, headers, job_id):
+        started = monotonic()
+        while monotonic() - started &lt; 180:
+            response = requests.get(f'{API}/spark/status/{kind}', headers=headers, timeout=10)
+            response.raise_for_status()
+            state = response.json()
+            if not state['running']:
+                break
+            sleep(0.5)
+&gt;       assert state['state'] == 'completed', state
+E       AssertionError: {'contract_version': '1.0', 'error': 'El análisis se detuvo para proteger la memoria de la API. Se conserva el último resultado; vuelve a intentarlo cuando haya recursos disponibles.', 'filters': {}, 'finished_at': '2026-12-02T18:45:39.670000+00:00', ...}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+qa/sprint-12/zahid/test_candidate.py:35: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_qa_smoke" time="0.045" /></testsuite></testsuites>

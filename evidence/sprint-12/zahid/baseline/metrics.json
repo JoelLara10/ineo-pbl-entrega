@@ -1,0 +1,14 @@
+{
+  "samples": 3196,
+  "errors": 0,
+  "error_rate": 0.0,
+  "p95_ms": 71.0,
+  "observed_threads": 10,
+  "application_seconds": 356.928,
+  "users": 10,
+  "ramp_seconds": 60,
+  "scheduled_seconds": 360,
+  "requests_per_second": 8.95,
+  "max_api_rss_mib": 123.71,
+  "proposed_thresholds_met": true
+}

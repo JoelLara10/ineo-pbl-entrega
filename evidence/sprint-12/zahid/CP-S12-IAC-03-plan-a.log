@@ -1,0 +1,13 @@
+
+Warning: Deprecated flag: -state
+
+Use `path` attribute within the `local` backend instead:
+https://developer.hashicorp.com/terraform/language/v1.10.x/settings/backends/local#path
+module.test_database.docker_volume.synthetic: Refreshing state... [id=ineo-test-s12-qa-a-synthetic]
+module.test_database.docker_image.mongo: Refreshing state... [id=sha256:dba5780f2781c48a7d8229550a8f77d57d67cecdc6b5859ad1cc6d8a0abc4a3bmongo:7.0.16]
+module.test_database.docker_container.mongo: Refreshing state... [id=6ba6a58585cb67e86865db185307ba11b2b5dc6a97a0e530cabf2a1e06f731d1]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

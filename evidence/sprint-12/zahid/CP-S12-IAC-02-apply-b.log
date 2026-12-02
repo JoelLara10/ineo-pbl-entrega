@@ -1,0 +1,18 @@
+
+Warning: Deprecated flag: -state
+
+Use `path` attribute within the `local` backend instead:
+https://developer.hashicorp.com/terraform/language/v1.10.x/settings/backends/local#path
+module.test_database.docker_volume.synthetic: Creating...
+module.test_database.docker_image.mongo: Creating...
+module.test_database.docker_image.mongo: Creation complete after 0s [id=sha256:dba5780f2781c48a7d8229550a8f77d57d67cecdc6b5859ad1cc6d8a0abc4a3bmongo:7.0.16]
+module.test_database.docker_volume.synthetic: Creation complete after 0s [id=ineo-test-s12-qa-b-synthetic]
+module.test_database.docker_container.mongo: Creating...
+module.test_database.docker_container.mongo: Still creating... [10s elapsed]
+module.test_database.docker_container.mongo: Creation complete after 19s [id=99522fd6fe19d09e8cb6395432291afbb0f3d9d1a1ded9388e36d091c79859d9]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+mongo_uri = "mongodb://127.0.0.1:27122/"
