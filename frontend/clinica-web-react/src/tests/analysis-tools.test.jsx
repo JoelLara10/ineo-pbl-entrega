@@ -106,12 +106,12 @@ it('exports a standalone chart with labels, unit, period and weighted reference 
 
 it('names Spark groups with a weighted comparison and keeps a neutral profile for ties', () => {
   const data = { ...snapshot(), clusters: [
-    { cluster: 0, count: 1, means: { fc: 100, temp: null } },
-    { cluster: 1, count: 3, means: { fc: 80 } },
+    { cluster: 0, count: 1, means: { fc: 100, fr: 24, temp: null } },
+    { cluster: 1, count: 3, means: { fc: 80, fr: 16 } },
   ] };
   const { unmount } = show(<AnalysisInsights type="unsupervised" data={data} />);
-  expect(screen.getByRole('heading', { name: /Grupo 1.*Mayor promedio/i })).toBeVisible();
-  expect(screen.getByRole('heading', { name: /Grupo 2.*Menor promedio/i })).toBeVisible();
+  expect(screen.getByRole('heading', { name: /Grupo 1.*Mayor promedio de Frecuencia cardiaca/i })).toBeVisible();
+  expect(screen.getByRole('heading', { name: /Grupo 2.*Menor promedio de Frecuencia cardiaca/i })).toBeVisible();
   expect(screen.getByText(/100.*85.*comparación es descriptiva/i)).toBeVisible();
   expect(screen.queryByText(/temperatura/i)).not.toBeInTheDocument();
   unmount();

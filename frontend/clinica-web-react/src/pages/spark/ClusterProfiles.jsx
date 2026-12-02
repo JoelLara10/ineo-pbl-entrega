@@ -33,7 +33,7 @@ export function ClusterProfiles({ data }) {
           relativeDistance: reference.spread ? Math.abs(difference) / reference.spread : 0 }];
       });
       const distinctive = profiles.reduce((best, current) =>
-        current.relativeDistance > (best?.relativeDistance ?? 1e-9) ? current : best, null);
+        current.relativeDistance > (best?.relativeDistance ?? 0) + 1e-9 ? current : best, null);
       const direction = distinctive?.difference > 0 ? 'above' : 'below';
       const title = distinctive
         ? t(`analysisTools.insights.profileTitle_${direction}`, { measure: label(distinctive.measure) })
