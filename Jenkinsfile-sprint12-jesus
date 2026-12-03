@@ -14,11 +14,11 @@ pipeline {
                     "%PYTHON_EXE%" --version
                     if errorlevel 1 exit /b 1
                     if not exist .venv-sprint12 "%PYTHON_EXE%" -m venv .venv-sprint12
-                    .venv-sprint12\Scripts\python.exe -m pip install --upgrade pip
-                    .venv-sprint12\Scripts\python.exe -m pip install -r qa\sprint-12-jesus\requirements.txt
-                    if not exist qa\sprint-12-jesus\reports mkdir qa\sprint-12-jesus\reports
-                    if not exist qa\sprint-12-jesus\screenshots mkdir qa\sprint-12-jesus\screenshots
-                    if not exist qa\sprint-12-jesus\logs mkdir qa\sprint-12-jesus\logs
+                    .venv-sprint12\\Scripts\\python.exe -m pip install --upgrade pip
+                    .venv-sprint12\\Scripts\\python.exe -m pip install -r qa\\sprint-12-jesus\\requirements.txt
+                    if not exist qa\\sprint-12-jesus\\reports mkdir qa\\sprint-12-jesus\\reports
+                    if not exist qa\\sprint-12-jesus\\screenshots mkdir qa\\sprint-12-jesus\\screenshots
+                    if not exist qa\\sprint-12-jesus\\logs mkdir qa\\sprint-12-jesus\\logs
                 '''
             }
         }
@@ -26,11 +26,9 @@ pipeline {
         stage('SAST') {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                        bat '''
-                            .venv-sprint12\Scripts\python.exe -m pytest qa\sprint-12-jesus\security -v -m sast --junitxml=qa\sprint-12-jesus\reports\SAST.xml
-                        '''
-                    }
+                    bat '''
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\security -v -m sast --junitxml=qa\\sprint-12-jesus\\reports\\SAST.xml
+                    '''
                 }
             }
         }
@@ -38,11 +36,9 @@ pipeline {
         stage('SIT real') {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    withCredentials([string(credentialsId: 'mongo-qa-uri', variable: 'MONGO_URI')]) {
-                        bat '''
-                            .venv-sprint12\Scripts\python.exe -m pytest qa\sprint-12-jesus\integration -v -m sit --junitxml=qa\sprint-12-jesus\reports\SIT.xml
-                        '''
-                    }
+                    bat '''
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\integration -v -m sit --junitxml=qa\\sprint-12-jesus\\reports\\SIT.xml
+                    '''
                 }
             }
         }
@@ -51,7 +47,7 @@ pipeline {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
                     bat '''
-                        .venv-sprint12\Scripts\python.exe -m pytest qa\sprint-12-jesus\selenium -v -m ui --junitxml=qa\sprint-12-jesus\reports\UI.xml
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\selenium -v -m ui --junitxml=qa\\sprint-12-jesus\\reports\\UI.xml
                     '''
                 }
             }
@@ -62,7 +58,7 @@ pipeline {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
                     bat '''
-                        .venv-sprint12\Scripts\python.exe -m pytest qa\sprint-12-jesus\operational -v -m oat --junitxml=qa\sprint-12-jesus\reports\OAT.xml
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\operational -v -m oat --junitxml=qa\\sprint-12-jesus\\reports\\OAT.xml
                     '''
                 }
             }
