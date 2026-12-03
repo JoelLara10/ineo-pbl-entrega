@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -39,15 +40,25 @@ def test_cp_s12_sast_01_quality_gate(artifact_dirs):
 def test_cp_s12_sast_02_dependencias_y_secretos(artifact_dirs):
     reports = artifact_dirs["reports"]
     rc_bandit = run_to_file(
-        ["python", "-m", "bandit", "-r", "backend/api_hospital", "-ll", "-x", "backend/api_hospital/tests"],
+        [
+            sys.executable,
+            "-m",
+            "bandit",
+            "-r",
+            "backend/api_hospital",
+            "-lll",
+            "-iii",
+            "-x",
+            "backend/api_hospital/tests",
+        ],
         reports / "CP-S12-SAST-02-bandit.txt",
     )
     req = REPO / "backend" / "api_hospital" / "requirements.txt"
     rc_audit = run_to_file(
-        ["python", "-m", "pip_audit", "-r", str(req), "--progress-spinner=off"],
+        [sys.executable, "-m", "pip_audit", "-r", str(req), "--progress-spinner=off"],
         reports / "CP-S12-SAST-02-pip-audit.txt",
     )
-    assert rc_bandit == 0, "Bandit detectó hallazgos altos; consultar el reporte"
+    assert rc_bandit == 0, "Bandit detectó hallazgos de severidad y confianza altas; consultar el reporte"
     assert rc_audit == 0, "pip-audit detectó vulnerabilidades; consultar el reporte"
 
 

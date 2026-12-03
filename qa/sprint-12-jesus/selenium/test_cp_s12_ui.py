@@ -58,9 +58,35 @@ def test_cp_s12_ui_05_errores_anunciables(artifact_dirs):
             EC.element_to_be_clickable((By.XPATH, "//button[@type='submit' or contains(., 'Iniciar')]") )
         )
         button.click()
-        WebDriverWait(driver, 10).until(
-            lambda d: d.find_elements(By.CSS_SELECTOR, "[role='alert'], [aria-live], .error, [data-error]")
+        invalid_fields = WebDriverWait(driver, 10).until(
+            lambda d: d.find_elements(
+                By.CSS_SELECTOR,
+                "input:invalid, select:invalid, textarea:invalid, [aria-invalid='true']",
+            )
         )
+        assert invalid_fields, "El formulario incompleto no identificó campos inválidos"
+
+        for field in invalid_fields:
+            field_id = field.get_attribute("id")
+            has_label = bool(
+                field.get_attribute("aria-label")
+                or field.get_attribute("placeholder")
+                or field.get_attribute("name")
+                or (field_id and driver.find_elements(By.CSS_SELECTOR, f"label[for='{field_id}']"))
+            )
+            assert has_label, "Un campo inválido no tiene nombre accesible"
+
+            described_by = field.get_attribute("aria-describedby")
+            native_message = driver.execute_script(
+                "return arguments[0].validationMessage || '';", field
+            )
+            related_message = bool(
+                described_by
+                and driver.find_elements(By.CSS_SELECTOR, "#" + described_by.replace(" ", ", #"))
+            )
+            assert native_message or related_message, (
+                "El campo inválido no expone mensaje nativo ni aria-describedby"
+            )
         axe = Axe(driver)
         axe.inject()
         results = axe.run()
