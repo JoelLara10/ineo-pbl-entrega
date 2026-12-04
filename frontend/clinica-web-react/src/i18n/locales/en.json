@@ -7,8 +7,8 @@
     "footer": "OftalCore v2.0 - Hospital Management System",
     "errorEmptyFields": "Please enter username and password",
     "errorCredentials": "Invalid credentials",
-    "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "showCredential": "Show password",
+    "hideCredential": "Hide password"
   },
   "sidebar": {
     "spark": "Data analysis",
