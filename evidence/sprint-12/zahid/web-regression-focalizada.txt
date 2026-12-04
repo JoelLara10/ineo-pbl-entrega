@@ -1,0 +1,10 @@
+v22.23.5
+
+ RUN  v5.0.5 /workspace/ineo-pbl-entrega/frontend/clinica-web-react
+
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  12:56:14
+   Duration  3.75s (environment 42%, tests 27%, import 19%, transform 12%)
+

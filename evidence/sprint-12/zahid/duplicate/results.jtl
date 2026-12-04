@@ -1,0 +1,5 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796238764803,36,login,200,OK,Usuarios autenticados 1-1,text,true,,947,273,1,1,http://127.0.0.1:5110/api/v1/auth/login,31,0,19
+1796238765067,44,login,200,OK,Usuarios autenticados 1-2,text,true,,947,273,2,2,http://127.0.0.1:5110/api/v1/auth/login,44,0,1
+1796238765779,29,spark_duplicate,202,ACCEPTED,Usuarios autenticados 1-2,text,true,,653,585,2,2,http://127.0.0.1:5110/api/v1/spark/run/unsupervised,29,0,2
+1796238765779,49,spark_duplicate,200,OK,Usuarios autenticados 1-1,text,true,,677,585,2,2,http://127.0.0.1:5110/api/v1/spark/run/unsupervised,49,0,1

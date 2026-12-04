@@ -1,0 +1,21 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Dec 02, 2026 1:13:16 PM java.util.prefs.FileSystemPreferences$1 run
+WARNING: Couldn't create user preferences directory. User preferences are unusable.
+Dec 02, 2026 1:13:16 PM java.util.prefs.FileSystemPreferences$1 run
+WARNING: java.io.IOException: No such file or directory
+Creating summariser <summary>
+Created the tree successfully using /workspace/sprint12-tools/frequent.jmx
+Starting standalone test @ 2026 Dec 2 13:13:17 CST (1796238797667)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     45 in 00:00:12 =    3.7/s Avg:    27 Min:     8 Max:   174 Err:     0 (0.00%) Active: 5 Started: 5 Finished: 0
+Dec 02, 2026 1:13:48 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:13:48 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    111 in 00:00:23 =    4.9/s Avg:    25 Min:     6 Max:   101 Err:     0 (0.00%) Active: 0 Started: 5 Finished: 5
+summary =    156 in 00:00:35 =    4.5/s Avg:    26 Min:     6 Max:   174 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 13:13:52 CST (1796238832985)
+... end of run

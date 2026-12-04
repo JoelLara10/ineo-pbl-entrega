@@ -1,0 +1,22 @@
+{
+  "patients": {
+    "samples": 40,
+    "p95_ms": 87,
+    "errors": 0
+  },
+  "analytics": {
+    "samples": 38,
+    "p95_ms": 79,
+    "errors": 0
+  },
+  "spark_overview": {
+    "samples": 38,
+    "p95_ms": 97,
+    "errors": 0
+  },
+  "studies_counts": {
+    "samples": 35,
+    "p95_ms": 30,
+    "errors": 0
+  }
+}

@@ -1,0 +1,20 @@
+2026-12-02T12:50:47-06:00
+Zona: America/Mexico_City
+SHA de base develop: f3a2b68862754499938a2f1cadd8a2fa4c6e9ba9
+SHA de base qa: c49d5eece3ae495903b307c9a6f77c82d0902e3f
+SHA del candidato API: 19303aa658c15a6c60036f6608e9403a6a3babf3
+SHA candidato web: 3c03266bbd8be17b57f0862dd5084c2721935059
+Python 3.12.14
+PySpark 4.2.1; PyMongo 4.18.3
+v22.23.5
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Terraform v1.10.5
+on linux_amd64
+Docker 29.9.2
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+JMeter 5.6.3
+CPUs visibles: 3
+Límite memoria del entorno (bytes): 8589934592
+SHA-256 del plan nominal: ce2e97d622f0d277d0d4d4db0f78dc058c88eb2c74c508e4317805e48464852a  qa/sprint-11/jmeter/read.jmx

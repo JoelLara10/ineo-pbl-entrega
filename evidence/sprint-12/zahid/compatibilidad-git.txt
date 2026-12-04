@@ -1,0 +1,16 @@
+Revisión del árbol candidato
+19303aa658c15a6c60036f6608e9403a6a3babf3
+f3a2b68862754499938a2f1cadd8a2fa4c6e9ba9
+c49d5eece3ae495903b307c9a6f77c82d0902e3f
+develop es ancestro del candidato
+14f57335ab0297a791bc7850bad6f72fb8cf8692
+14f57335ab0297a791bc7850bad6f72fb8cf8692
+Simulación de integración con origin/qa sin conflictos
+2026-12-02T13:21:20-06:00
+HEAD antes del commit documental: 47f154bde306ace8614849f20495ed9af4869629
+develop: f3a2b68862754499938a2f1cadd8a2fa4c6e9ba9
+qa: c49d5eece3ae495903b307c9a6f77c82d0902e3f
+5411cf52f4580a4bb5cfa672ac99ce1c9b9a1747
+5411cf52f4580a4bb5cfa672ac99ce1c9b9a1747
+Integración simulada sin conflictos. Backend del candidato intacto.
+Manifiestos de dependencias y workflows iguales a develop.

@@ -1,0 +1,5 @@
+Mismo host, Java, versión JMeter, plan de lectura y carga nominal.
+Referencia S11 reconstruida de d8cc58b6705a4133522f06336ac6e84f0873c164. Solo cambia el puerto local del launcher.
+Reproducción S11: p95 71.0 ms | errores 0/3196 | 8.95 solicitudes/s.
+Candidato S12: p95 57.0 ms | errores 0/3222 | 9.03 solicitudes/s.
+Dato histórico S11 (otro ambiente): p95 228 ms y 0/2922 errores.
