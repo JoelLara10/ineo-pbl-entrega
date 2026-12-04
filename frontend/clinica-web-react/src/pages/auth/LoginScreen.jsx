@@ -12,6 +12,7 @@ const LoginScreen = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [validationError, setValidationError] = useState(false);
   const { login } = useAuth();
 
   const changeLanguage = (lng) => {
@@ -20,10 +21,12 @@ const LoginScreen = () => {
 
   const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
+      setValidationError(true);
       setErrorMsg(t('login.errorEmptyFields'));
       return;
     }
     setLoading(true);
+    setValidationError(false);
     setErrorMsg('');
     const result = await login(username, password);
     setLoading(false);
@@ -31,6 +34,9 @@ const LoginScreen = () => {
   };
 
   const currentLang = i18n.language;
+  const usernameInvalid = validationError && !username.trim();
+  const passwordInvalid = validationError && !password.trim();
+  const errorDescription = errorMsg ? 'login-error' : undefined;
 
   return (
     <div className="login-container">
@@ -68,8 +74,11 @@ const LoginScreen = () => {
           <input
             className="input"
             placeholder={t('login.username')}
+            aria-label={t('login.username')}
+            aria-invalid={usernameInvalid}
+            aria-describedby={usernameInvalid ? errorDescription : undefined}
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => { setUsername(e.target.value); if (validationError) { setValidationError(false); setErrorMsg(''); } }}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
             name="ineo-login-username"
             autoComplete="off"
@@ -84,21 +93,26 @@ const LoginScreen = () => {
           <input
             className="input"
             placeholder={t('login.password')}
+            aria-label={t('login.password')}
+            aria-invalid={passwordInvalid}
+            aria-describedby={passwordInvalid ? errorDescription : undefined}
             type={showPassword ? 'text' : 'password'}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => { setPassword(e.target.value); if (validationError) { setValidationError(false); setErrorMsg(''); } }}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
             name="ineo-login-password"
             autoComplete="new-password"
             spellCheck={false}
             disabled={loading}
           />
-          <button className="eye-btn" onClick={() => setShowPassword(!showPassword)} type="button">
+          <button className="eye-btn" onClick={() => setShowPassword(!showPassword)} type="button"
+            aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')}
+            aria-pressed={showPassword}>
             {showPassword ? <FiEyeOff size={22} color="#a0aec0" /> : <FiEye size={22} color="#a0aec0" />}
           </button>
         </div>
 
-        {errorMsg && <p className="error-text">{errorMsg}</p>}
+        {errorMsg && <p id="login-error" className="error-text" role="alert" aria-live="assertive" aria-atomic="true">{errorMsg}</p>}
 
         <button className={`login-btn ${loading ? 'disabled' : ''}`} onClick={handleLogin} disabled={loading}>
           {loading ? (
