@@ -106,7 +106,7 @@ const LoginScreen = () => {
             disabled={loading}
           />
           <button className="eye-btn" onClick={() => setShowPassword(!showPassword)} type="button"
-            aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')}
+            aria-label={showPassword ? t('login.hideCredential') : t('login.showCredential')}
             aria-pressed={showPassword}>
             {showPassword ? <FiEyeOff size={22} color="#a0aec0" /> : <FiEye size={22} color="#a0aec0" />}
           </button>
