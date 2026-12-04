@@ -24,7 +24,7 @@ def chrome(width, height):
 
 
 def login_url():
-    return os.getenv("QA_URL", "https://ineo-web-qa.vercel.app/login")
+    return os.getenv("QA_URL", "http://127.0.0.1:4173/login")
 
 
 @pytest.mark.ui
