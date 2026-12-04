@@ -69,7 +69,7 @@ const LoginScreen = () => {
 
       {/* Form */}
       <div className="form-container">
-        <div className="input-group">
+        <div className={`input-group ${usernameInvalid ? 'input-group-invalid' : ''}`}>
           <FiUser size={22} color="#667eea" />
           <input
             className="input"
@@ -88,7 +88,7 @@ const LoginScreen = () => {
           />
         </div>
 
-        <div className="input-group">
+        <div className={`input-group ${passwordInvalid ? 'input-group-invalid' : ''}`}>
           <FiLock size={22} color="#667eea" />
           <input
             className="input"
