@@ -18,7 +18,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 WEB = os.getenv('PBL32_WEB', 'http://127.0.0.1:5173')
 API = os.getenv('PBL32_API', 'http://127.0.0.1:5029/api/v1')
-PASSWORD = 'Prueba-Sprint7!'
+PASSWORD = os.environ.get('INEO_TEST_USER_PASSWORD', '')
+if not PASSWORD:
+    raise RuntimeError('Configura INEO_TEST_USER_PASSWORD para las pruebas Selenium.')
 LOGIN = (By.NAME, 'ineo-login-username')
 
 
