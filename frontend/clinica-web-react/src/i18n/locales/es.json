@@ -7,8 +7,8 @@
     "footer": "OftalCore v2.0 - Sistema de Gestión Hospitalaria",
     "errorEmptyFields": "Por favor ingresa usuario y contraseña",
     "errorCredentials": "Credenciales incorrectas",
-    "showPassword": "Mostrar contraseña",
-    "hidePassword": "Ocultar contraseña"
+    "showCredential": "Mostrar contraseña",
+    "hideCredential": "Ocultar contraseña"
   },
   "sidebar": {
     "spark": "Análisis de datos",
