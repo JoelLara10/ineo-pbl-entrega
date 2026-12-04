@@ -1,8 +1,12 @@
 pipeline {
-    agent any
+    agent { label 'ineo-windows-qa' }
+
+    parameters {
+        string(name: 'PYTHON_EXE', defaultValue: 'python', description: 'Comando o ruta a Python 3.11+ disponible en el agente Windows')
+        booleanParam(name: 'RUN_ISOLATED_OAT', defaultValue: false, description: 'Habilita OAT solo con Docker/servicios aislados de QA')
+    }
 
     environment {
-        PYTHON_EXE = 'C:\\Users\\al222\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
         QA_URL = 'https://ineo-web-qa.vercel.app/login'
         API_URL = 'https://api-clinica-jx4m.onrender.com'
     }
@@ -64,7 +68,7 @@ pipeline {
         }
 
         stage('OAT aislada') {
-            when { expression { return env.ALLOW_OAT_RESTART == 'true' } }
+            when { expression { return params.RUN_ISOLATED_OAT } }
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
                     bat '''
