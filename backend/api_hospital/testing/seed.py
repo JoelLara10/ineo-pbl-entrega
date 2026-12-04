@@ -12,6 +12,9 @@ COLLECTIONS = ('users', 'pacientes', 'atencion', 'signos_vitales', 'catalogo_exa
 
 
 def reset(db):
+    test_password = os.environ.get('INEO_TEST_USER_PASSWORD')
+    if not test_password:
+        raise ValueError('Configura INEO_TEST_USER_PASSWORD para la cuenta sintética.')
     if not db.name.startswith('ineo_test_'):
         raise ValueError('La base debe comenzar con ineo_test_.')
     for name in COLLECTIONS:
@@ -20,7 +23,7 @@ def reset(db):
         db.users.insert_one({'_id': ObjectId(f'{index:024x}'), 'id': index,
                              'username': role + '.test', 'role': role, 'activo': True,
                              'nombre': 'Usuario sintético', 'papell': role,
-                             'password': bcrypt.hashpw(b'Prueba-Sprint7!', bcrypt.gensalt(rounds=4))})
+                             'password': bcrypt.hashpw(test_password.encode('utf-8'), bcrypt.gensalt(rounds=4))})
     for index in range(1, 9):
         db.pacientes.insert_one({'Id_exp': index, 'nom_pac': f'SINTETICO {index}',
                                   'papell': 'PRUEBA', 'curp': f'SINTETICO-{index:08d}',
