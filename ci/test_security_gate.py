@@ -34,6 +34,25 @@ def test_exception_catalog_rejects_plaintext_or_additional_fields():
                                   'hashed_secret': '0' * 40, 'reason': 'fixture', 'secret': 'not allowed'}])
 
 
+
+def test_jenkins_manifest_hashes_are_scoped_to_exact_path_and_detector():
+    name = 'evidence/sprint-12/jenkins/build-12/web-manifest.json'
+    scan = {'results': {
+        name: [
+            {'type': 'Hex High Entropy String', 'hashed_secret': DIGEST_A, 'line_number': 1},
+            {'type': 'Secret Keyword', 'hashed_secret': DIGEST_A, 'line_number': 2},
+        ],
+        'source.py': [
+            {'type': 'Hex High Entropy String', 'hashed_secret': DIGEST_A, 'line_number': 3},
+        ],
+    }}
+    locations = module.finding_locations(scan, [])
+    assert [(item['file'], item['type'], item['line']) for item in locations] == [
+        (name, 'Secret Keyword', 2),
+        ('source.py', 'Hex High Entropy String', 3),
+    ]
+
+
 def test_reviewed_docker_metadata_does_not_exempt_a_new_value_or_detector():
     name = 'evidence/sprint-11/zahid/logs/inspect-a.txt'
     reviewed = [{'file': name, 'type': 'Base64 High Entropy String',
