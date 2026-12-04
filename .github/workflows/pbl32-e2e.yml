@@ -1,5 +1,7 @@
 name: PBL-32 E2E por roles
 on:
+  pull_request:
+    branches: [develop]
   push:
     branches: [test/sprint-12-jaime-pbl-32]
 permissions:
