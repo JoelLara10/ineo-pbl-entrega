@@ -1,0 +1,5 @@
+19303aa658c15a6c60036f6608e9403a6a3babf3
+455d2a2a0619d1085b933e65248c6b2faf1d550468413fed07b7c599bdc70098  candidate.tar
+Comparación de las dos extracciones: iguales
+{"status":"ok","timestamp":"2026-12-02T12:42:08.825057","version":"v1"}
+

@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- /workspace/sprint12-tools/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ineo-pbl-entrega
+plugins: cov-7.1.0
+collecting ... collected 7 items / 6 deselected / 1 selected
+
+qa/sprint-12/zahid/test_candidate.py::test_spark_duplicate unsupervised: estado=completed, resultado disponible, tiempo del job=29.35 s
+Dos solicitudes simultáneas: HTTP 200 y 202, un solo identificador de trabajo.
+PASSED
+
+- generated xml file: /workspace/ineo-pbl-entrega/evidence/sprint-12/zahid/duplicate-retry.xml -
+======================= 1 passed, 6 deselected in 29.70s =======================

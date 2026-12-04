@@ -1457,6 +1457,10 @@
       "action_clinical": "Review the quantity and quality of observations with the clinical team before interpreting a change or proposing an action.",
       "action_unsupervised": "Compare group means against the overall mean of the observations used. Review exclusions before deciding whether data capture needs improvement or a pattern needs investigation.",
       "referenceMean": "Overall mean of the observations used",
+      "profileTitle_above": "Higher mean {{measure}}",
+      "profileTitle_below": "Lower mean {{measure}}",
+      "profileTitle_neutral": "Profile with no standout difference",
+      "profileComparison": "{{measure}}: {{group}} {{unit}} in the group compared with {{overall}} {{unit}} overall. The comparison is descriptive.",
       "groupMeaning": "These means describe the group observations. The dashed line in each profile chart marks the overall mean as a reference."
     },
     "export": {

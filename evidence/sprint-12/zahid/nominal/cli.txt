@@ -1,0 +1,87 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Dec 02, 2026 1:05:58 PM java.util.prefs.FileSystemPreferences$1 run
+WARNING: Couldn't create user preferences directory. User preferences are unusable.
+Dec 02, 2026 1:05:58 PM java.util.prefs.FileSystemPreferences$1 run
+WARNING: java.io.IOException: No such file or directory
+Creating summariser <summary>
+Created the tree successfully using /workspace/ineo-pbl-entrega/qa/sprint-11/jmeter/read.jmx
+Starting standalone test @ 2026 Dec 2 13:05:58 CST (1796238358878)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:02 =    0.5/s Avg:    42 Min:    42 Max:    42 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+Dec 02, 2026 1:06:29 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:06:29 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +     88 in 00:00:29 =    3.1/s Avg:    19 Min:     6 Max:    96 Err:     0 (0.00%) Active: 6 Started: 6 Finished: 0
+summary =     89 in 00:00:31 =    2.9/s Avg:    19 Min:     6 Max:    96 Err:     0 (0.00%)
+Dec 02, 2026 1:06:59 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:06:59 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    231 in 00:00:30 =    7.7/s Avg:    28 Min:     6 Max:   129 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    320 in 00:01:01 =    5.3/s Avg:    26 Min:     6 Max:   129 Err:     0 (0.00%)
+Dec 02, 2026 1:07:29 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:07:29 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    25 Min:     7 Max:    61 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    610 in 00:01:31 =    6.7/s Avg:    25 Min:     6 Max:   129 Err:     0 (0.00%)
+Dec 02, 2026 1:07:59 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:07:59 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    33 Min:     9 Max:   107 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    900 in 00:02:01 =    7.5/s Avg:    28 Min:     6 Max:   129 Err:     0 (0.00%)
+Dec 02, 2026 1:08:29 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:08:29 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    300 in 00:00:31 =    9.7/s Avg:    26 Min:     7 Max:    80 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1200 in 00:02:32 =    7.9/s Avg:    27 Min:     6 Max:   129 Err:     0 (0.00%)
+Dec 02, 2026 1:08:59 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:08:59 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    27 Min:     7 Max:    63 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1490 in 00:03:01 =    8.2/s Avg:    27 Min:     6 Max:   129 Err:     0 (0.00%)
+Dec 02, 2026 1:09:29 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:09:29 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    27 Min:     7 Max:    78 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1780 in 00:03:31 =    8.4/s Avg:    27 Min:     6 Max:   129 Err:     0 (0.00%)
+Dec 02, 2026 1:09:59 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:09:59 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    30 Min:     7 Max:   141 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2070 in 00:04:01 =    8.6/s Avg:    28 Min:     6 Max:   141 Err:     0 (0.00%)
+Dec 02, 2026 1:10:29 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:10:29 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    30 Min:     6 Max:    93 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2360 in 00:04:31 =    8.7/s Avg:    28 Min:     6 Max:   141 Err:     0 (0.00%)
+Dec 02, 2026 1:10:59 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:10:59 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    293 in 00:00:30 =    9.7/s Avg:    29 Min:     9 Max:    88 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2653 in 00:05:01 =    8.8/s Avg:    28 Min:     6 Max:   141 Err:     0 (0.00%)
+Dec 02, 2026 1:11:29 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:11:29 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    290 in 00:00:30 =    9.7/s Avg:    24 Min:     7 Max:    80 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2943 in 00:05:31 =    8.9/s Avg:    28 Min:     6 Max:   141 Err:     0 (0.00%)
+summary +    289 in 00:00:29 =   10.0/s Avg:    27 Min:     7 Max:   119 Err:     0 (0.00%) Active: 0 Started: 10 Finished: 10
+summary =   3232 in 00:06:00 =    9.0/s Avg:    28 Min:     6 Max:   141 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 13:11:59 CST (1796238719254)
+Dec 02, 2026 1:11:59 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 1:11:59 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+... end of run
