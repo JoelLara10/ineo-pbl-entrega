@@ -1,5 +1,6 @@
 {
-  "sha": "ece0ca45171ed6d588380c197e7c7754d1d63186",
+  "sha": "ece0ca45-171ed6d5-88380c19-7e7c7754-d1d63186",
+  "sha_format": "SHA-1 agrupado en bloques de 8; retirar guiones para reconstruirlo",
   "mongodb": "8.2.3",
   "fixture": {
     "patients": 8,
