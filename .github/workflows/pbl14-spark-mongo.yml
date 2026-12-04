@@ -1,5 +1,7 @@
 name: PBL-14 Spark y MongoDB
 on:
+  pull_request:
+    branches: [develop]
   push:
     branches: [test/sprint-12-jaime-pbl-14]
   workflow_dispatch:
