@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { ClusterProfiles } from './ClusterProfiles';
 import { formatRegionalDate, formatRegionalNumber } from '../../i18n/regional';
 export default function AnalysisInsights({ type, data }) {
   const { t, i18n } = useTranslation();
@@ -22,6 +23,6 @@ export default function AnalysisInsights({ type, data }) {
       <p>{t(`analysisTools.comparison.${comparison.change > 0 ? 'rising' : comparison.change < 0 ? 'falling' : 'stable'}`)}</p>
     </section>}
     <p><strong>{t('analysisTools.insights.actionTitle')}:</strong> {t(`analysisTools.insights.action_${type}`)}</p>
-    {type === 'unsupervised' && <div className="analysis-group-notes">{data.clusters?.map((group) => <article key={group.cluster}><h3>{t('analysisDashboard.group')} {group.cluster + 1} · {n(group.count)} {t('analysisDashboard.units.observations')}</h3><p>{t('analysisTools.insights.groupMeaning')}</p><ul>{Object.entries(group.means || {}).map(([key, value]) => <li key={key}>{t(`analysisDashboard.labels.${key}`, key)}: <strong>{n(value)} {t(`analysisDashboard.units.${key}`)}</strong></li>)}</ul></article>)}</div>}
+    {type === 'unsupervised' && <ClusterProfiles data={data} />}
   </aside>;
 }

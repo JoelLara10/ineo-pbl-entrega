@@ -1,0 +1,68 @@
+{
+  "sha": "ece0ca45-171ed6d5-88380c19-7e7c7754-d1d63186",
+  "sha_format": "SHA-1 agrupado en bloques de 8; retirar guiones para reconstruirlo",
+  "mongodb": "8.2.3",
+  "fixture": {
+    "patients": 8,
+    "attentions": 8,
+    "open": 4,
+    "closed": 4,
+    "vitals": 8,
+    "mean_hr": 82.5
+  },
+  "http": {
+    "anonymous": 401,
+    "nurse": 403,
+    "admin": 200
+  },
+  "analyses": {
+    "analytics": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    },
+    "met": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    },
+    "clinical": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    },
+    "unsupervised": {
+      "start": 202,
+      "state": "completed",
+      "result_http": 200,
+      "available": true,
+      "total": 8
+    }
+  },
+  "scenarios": {
+    "comparison": {
+      "area": "PRUEBA",
+      "change": 0,
+      "change_percent": 0.0,
+      "current": 4,
+      "current_period": {
+        "end": "2026-01-08",
+        "start": "2026-01-05"
+      },
+      "previous": 4,
+      "previous_period": {
+        "end": "2026-01-04",
+        "start": "2026-01-01"
+      }
+    },
+    "empty_available": true,
+    "empty_total": 0,
+    "incomplete_date_http": 400
+  }
+}

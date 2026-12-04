@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="7" time="1.682" timestamp="2026-12-02T12:42:27.417274-06:00" hostname="311f644e4019"><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[analytics-8]" time="0.211"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.104000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">kind = 'analytics', expected = 8
+
+    @pytest.mark.parametrize(('kind', 'expected'), [
+        ('analytics', 8), ('met', 8), ('clinical', 8), ('unsupervised', 8),
+    ])
+    def test_spark_real(kind, expected):
+        headers = login('admin')
+        response = requests.post(f'{API}/spark/run/{kind}', headers=headers, timeout=10)
+        assert response.status_code == 202, response.text
+&gt;       result = wait_result(kind, headers, response.json()['status']['job_id'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+qa/sprint-12/zahid/test_candidate.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'analytics'
+headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidXN...m5iZiI6MTc5NjIzNjk0NywiaXNzIjoiaW5lby1hcGkiLCJhdWQiOiJpbmVvLWNsaWVudHMifQ.07pCd9BcvJEkGdz-KfuBoI3kQGn5XDdIbvRksUPyASQ'}
+job_id = '57b1951a-42e1-4e45-8aa3-19b2de4e405b'
+
+    def wait_result(kind, headers, job_id):
+        started = monotonic()
+        while monotonic() - started &lt; 180:
+            response = requests.get(f'{API}/spark/status/{kind}', headers=headers, timeout=10)
+            response.raise_for_status()
+            state = response.json()
+            if not state['running']:
+                break
+            sleep(0.5)
+&gt;       assert state['state'] == 'completed', state
+E       AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.104000+00:00', ...}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+qa/sprint-12/zahid/test_candidate.py:35: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[met-8]" time="0.094"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.400000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">kind = 'met', expected = 8
+
+    @pytest.mark.parametrize(('kind', 'expected'), [
+        ('analytics', 8), ('met', 8), ('clinical', 8), ('unsupervised', 8),
+    ])
+    def test_spark_real(kind, expected):
+        headers = login('admin')
+        response = requests.post(f'{API}/spark/run/{kind}', headers=headers, timeout=10)
+        assert response.status_code == 202, response.text
+&gt;       result = wait_result(kind, headers, response.json()['status']['job_id'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+qa/sprint-12/zahid/test_candidate.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'met'
+headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidXN...m5iZiI6MTc5NjIzNjk0OCwiaXNzIjoiaW5lby1hcGkiLCJhdWQiOiJpbmVvLWNsaWVudHMifQ.g3ODJYDIbErcX0OWB2XMZXSSiwnTVMpL3-Wi3WRGB6k'}
+job_id = '64ed7101-02bc-4a3d-9cd2-84e24c50fedc'
+
+    def wait_result(kind, headers, job_id):
+        started = monotonic()
+        while monotonic() - started &lt; 180:
+            response = requests.get(f'{API}/spark/status/{kind}', headers=headers, timeout=10)
+            response.raise_for_status()
+            state = response.json()
+            if not state['running']:
+                break
+            sleep(0.5)
+&gt;       assert state['state'] == 'completed', state
+E       AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.400000+00:00', ...}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+qa/sprint-12/zahid/test_candidate.py:35: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[clinical-8]" time="0.106"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.521000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">kind = 'clinical', expected = 8
+
+    @pytest.mark.parametrize(('kind', 'expected'), [
+        ('analytics', 8), ('met', 8), ('clinical', 8), ('unsupervised', 8),
+    ])
+    def test_spark_real(kind, expected):
+        headers = login('admin')
+        response = requests.post(f'{API}/spark/run/{kind}', headers=headers, timeout=10)
+        assert response.status_code == 202, response.text
+&gt;       result = wait_result(kind, headers, response.json()['status']['job_id'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+qa/sprint-12/zahid/test_candidate.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'clinical'
+headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidXN...m5iZiI6MTc5NjIzNjk0OCwiaXNzIjoiaW5lby1hcGkiLCJhdWQiOiJpbmVvLWNsaWVudHMifQ.80tNxyJBs28mae4OkCM2BFazeJ5r-mqcK84eVCG_zZA'}
+job_id = 'ac3323d7-de05-4db9-bd39-efa99ccc5b74'
+
+    def wait_result(kind, headers, job_id):
+        started = monotonic()
+        while monotonic() - started &lt; 180:
+            response = requests.get(f'{API}/spark/status/{kind}', headers=headers, timeout=10)
+            response.raise_for_status()
+            state = response.json()
+            if not state['running']:
+                break
+            sleep(0.5)
+&gt;       assert state['state'] == 'completed', state
+E       AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.521000+00:00', ...}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+qa/sprint-12/zahid/test_candidate.py:35: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_real[unsupervised-8]" time="0.089"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.636000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">kind = 'unsupervised', expected = 8
+
+    @pytest.mark.parametrize(('kind', 'expected'), [
+        ('analytics', 8), ('met', 8), ('clinical', 8), ('unsupervised', 8),
+    ])
+    def test_spark_real(kind, expected):
+        headers = login('admin')
+        response = requests.post(f'{API}/spark/run/{kind}', headers=headers, timeout=10)
+        assert response.status_code == 202, response.text
+&gt;       result = wait_result(kind, headers, response.json()['status']['job_id'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+qa/sprint-12/zahid/test_candidate.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'unsupervised'
+headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidXN...m5iZiI6MTc5NjIzNjk0OCwiaXNzIjoiaW5lby1hcGkiLCJhdWQiOiJpbmVvLWNsaWVudHMifQ.J8HPzKd_Isu20yiAfh3DeeKuRI78PUmcZANUjBSvOLw'}
+job_id = '693a390f-6fef-4820-946e-2fbc3283a018'
+
+    def wait_result(kind, headers, job_id):
+        started = monotonic()
+        while monotonic() - started &lt; 180:
+            response = requests.get(f'{API}/spark/status/{kind}', headers=headers, timeout=10)
+            response.raise_for_status()
+            state = response.json()
+            if not state['running']:
+                break
+            sleep(0.5)
+&gt;       assert state['state'] == 'completed', state
+E       AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.636000+00:00', ...}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+qa/sprint-12/zahid/test_candidate.py:35: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_pbl10_contract_permissions" time="0.074"><failure message="assert False">def test_pbl10_contract_permissions():
+        url = f'{API}/spark/unsupervised'
+        assert requests.get(url, timeout=10).status_code == 401
+        assert requests.get(url, headers=login('enfermeria'), timeout=10).status_code == 403
+        result = requests.get(url, headers=login('admin'), timeout=10).json()
+&gt;       assert result['available']
+E       assert False
+
+qa/sprint-12/zahid/test_candidate.py:72: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_duplicate" time="0.115"><failure message="AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.846000+00:00', ...}&#10;assert 'failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed">def test_spark_duplicate():
+        headers = login('admin')
+        start = Barrier(2)
+    
+        def submit():
+            start.wait(timeout=5)
+            return requests.post(f'{API}/spark/run/unsupervised', headers=headers, timeout=10)
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            responses = list(pool.map(lambda _: submit(), range(2)))
+        assert sorted(r.status_code for r in responses) == [200, 202]
+        jobs = {response.json()['status']['job_id'] for response in responses}
+        assert len(jobs) == 1
+&gt;       wait_result('unsupervised', headers, jobs.pop())
+
+qa/sprint-12/zahid/test_candidate.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'unsupervised'
+headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidXN...m5iZiI6MTc5NjIzNjk0OCwiaXNzIjoiaW5lby1hcGkiLCJhdWQiOiJpbmVvLWNsaWVudHMifQ.CDXrtHNC-xDkNNgvPprJCO9Xj29bI2ncSuTSGOAvl_k'}
+job_id = '7afd7f38-f8e1-4a72-956b-8a88b876d471'
+
+    def wait_result(kind, headers, job_id):
+        started = monotonic()
+        while monotonic() - started &lt; 180:
+            response = requests.get(f'{API}/spark/status/{kind}', headers=headers, timeout=10)
+            response.raise_for_status()
+            state = response.json()
+            if not state['running']:
+                break
+            sleep(0.5)
+&gt;       assert state['state'] == 'completed', state
+E       AssertionError: {'contract_version': '1.0', 'error': 'Spark no tiene memoria suficiente para ejecutarse junto a la API. Usa ANALYSIS_ENGINE=auto o un trabajador separado con más memoria.', 'filters': {}, 'finished_at': '2026-12-02T18:42:28.846000+00:00', ...}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+qa/sprint-12/zahid/test_candidate.py:35: AssertionError</failure></testcase><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_qa_smoke" time="0.188" /></testsuite></testsuites>

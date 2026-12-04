@@ -1,0 +1,88 @@
+pipeline {
+    agent { label 'ineo-windows-qa' }
+
+    parameters {
+        string(name: 'PYTHON_EXE', defaultValue: 'python', description: 'Comando o ruta a Python 3.11+ disponible en el agente Windows')
+        booleanParam(name: 'RUN_ISOLATED_OAT', defaultValue: false, description: 'Habilita OAT solo con Docker/servicios aislados de QA')
+    }
+
+    environment {
+        QA_URL = 'https://ineo-web-qa.vercel.app/login'
+        API_URL = 'https://api-clinica-jx4m.onrender.com'
+    }
+
+    stages {
+        stage('Preparar ambiente') {
+            steps {
+                bat '''
+                    "%PYTHON_EXE%" --version
+                    if errorlevel 1 exit /b 1
+                    if not exist qa\\sprint-12-jesus\\requirements.txt (
+                        echo ERROR: No existe qa\\sprint-12-jesus\\requirements.txt
+                        exit /b 1
+                    )
+                    if not exist .venv-sprint12 "%PYTHON_EXE%" -m venv .venv-sprint12
+                    if errorlevel 1 exit /b 1
+                    .venv-sprint12\\Scripts\\python.exe -m pip install --upgrade pip
+                    if errorlevel 1 exit /b 1
+                    .venv-sprint12\\Scripts\\python.exe -m pip install -r qa\\sprint-12-jesus\\requirements.txt
+                    if errorlevel 1 exit /b 1
+                    if not exist qa\\sprint-12-jesus\\reports mkdir qa\\sprint-12-jesus\\reports
+                    if not exist qa\\sprint-12-jesus\\screenshots mkdir qa\\sprint-12-jesus\\screenshots
+                    if not exist qa\\sprint-12-jesus\\logs mkdir qa\\sprint-12-jesus\\logs
+                    del /q qa\\sprint-12-jesus\\reports\\*.xml 2>nul
+                    del /q qa\\sprint-12-jesus\\reports\\*.json 2>nul
+                    del /q qa\\sprint-12-jesus\\screenshots\\*.png 2>nul
+                '''
+            }
+        }
+
+        stage('SAST') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    bat '''
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\security -v -m sast --junitxml=qa\\sprint-12-jesus\\reports\\SAST.xml
+                    '''
+                }
+            }
+        }
+
+        stage('SIT real') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    bat '''
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\integration -v -m sit --junitxml=qa\\sprint-12-jesus\\reports\\SIT.xml
+                    '''
+                }
+            }
+        }
+
+        stage('UI accesibilidad') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    bat '''
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\selenium -v -m ui --junitxml=qa\\sprint-12-jesus\\reports\\UI.xml
+                    '''
+                }
+            }
+        }
+
+        stage('OAT aislada') {
+            when { expression { return params.RUN_ISOLATED_OAT } }
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    bat '''
+                        .venv-sprint12\\Scripts\\python.exe -m pytest qa\\sprint-12-jesus\\operational -v -m oat --junitxml=qa\\sprint-12-jesus\\reports\\OAT.xml
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit testResults: 'qa/sprint-12-jesus/reports/*.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'qa/sprint-12-jesus/reports/**/*, qa/sprint-12-jesus/screenshots/**/*, qa/sprint-12-jesus/logs/**/*', allowEmptyArchive: true, fingerprint: true
+        }
+    }
+}

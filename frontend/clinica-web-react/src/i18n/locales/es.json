@@ -6,7 +6,9 @@
     "loginButton": "Iniciar Sesión",
     "footer": "OftalCore v2.0 - Sistema de Gestión Hospitalaria",
     "errorEmptyFields": "Por favor ingresa usuario y contraseña",
-    "errorCredentials": "Credenciales incorrectas"
+    "errorCredentials": "Credenciales incorrectas",
+    "showCredential": "Mostrar contraseña",
+    "hideCredential": "Ocultar contraseña"
   },
   "sidebar": {
     "spark": "Análisis de datos",
@@ -1457,6 +1459,10 @@
       "action_clinical": "Revisa la cantidad y calidad de las observaciones con el equipo clínico antes de interpretar una variación o proponer una acción.",
       "action_unsupervised": "Compara los promedios de cada grupo con el promedio general de las observaciones utilizadas. Revisa las exclusiones antes de decidir si hace falta mejorar la captura o investigar un patrón.",
       "referenceMean": "Promedio general de las observaciones utilizadas",
+      "profileTitle_above": "Mayor promedio de {{measure}}",
+      "profileTitle_below": "Menor promedio de {{measure}}",
+      "profileTitle_neutral": "Perfil sin diferencia destacada",
+      "profileComparison": "{{measure}}: {{group}} {{unit}} en el grupo frente a {{overall}} {{unit}} en el conjunto analizado. La comparación es descriptiva.",
       "groupMeaning": "Estos promedios describen las observaciones del grupo. La línea discontinua de cada gráfica de perfil marca el promedio general como referencia."
     },
     "export": {

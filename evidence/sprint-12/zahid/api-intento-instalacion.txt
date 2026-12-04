@@ -1,0 +1,233 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_activity15_services.py ______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_activity15_services.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_activity15_services.py:2: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+________________ ERROR collecting tests/test_analysis_tools.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_analysis_tools.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_analysis_tools.py:5: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+______________ ERROR collecting tests/test_configuration_audit.py ______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_configuration_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_configuration_audit.py:9: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_____________ ERROR collecting tests/test_contract_schema_unit.py ______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_contract_schema_unit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_contract_schema_unit.py:3: in <module>
+    from jsonschema import Draft202012Validator, ValidationError
+E   ModuleNotFoundError: No module named 'jsonschema'
+______________ ERROR collecting tests/test_dashboard_counters.py _______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_dashboard_counters.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dashboard_counters.py:4: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_________________ ERROR collecting tests/test_medical_audit.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_medical_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_medical_audit.py:2: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_______________ ERROR collecting tests/test_medical_pdf_audit.py _______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_medical_pdf_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_medical_pdf_audit.py:4: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+__________________ ERROR collecting tests/test_monitoring.py ___________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_monitoring.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_monitoring.py:2: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_____________ ERROR collecting tests/test_monitoring_pages_push.py _____________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_monitoring_pages_push.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_monitoring_pages_push.py:3: in <module>
+    from tests.test_monitoring import headers, device
+tests/test_monitoring.py:2: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_________________ ERROR collecting tests/test_nursing_audit.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_nursing_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_nursing_audit.py:2: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+______________ ERROR collecting tests/test_security_hardening.py _______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_security_hardening.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_security_hardening.py:1: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_____________ ERROR collecting tests/test_security_remediation.py ______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_security_remediation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_security_remediation.py:6: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+________________ ERROR collecting tests/test_spark_contract.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_spark_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_spark_contract.py:7: in <module>
+    from jsonschema import Draft202012Validator, FormatChecker
+E   ModuleNotFoundError: No module named 'jsonschema'
+______________ ERROR collecting tests/test_sprint10_contracts.py _______________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_sprint10_contracts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sprint10_contracts.py:5: in <module>
+    from jsonschema import ValidationError
+E   ModuleNotFoundError: No module named 'jsonschema'
+____________ ERROR collecting tests/test_sprint1_proxy_endpoints.py ____________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_sprint1_proxy_endpoints.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sprint1_proxy_endpoints.py:1: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_________________ ERROR collecting tests/test_sprint8_zahid.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_sprint8_zahid.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sprint8_zahid.py:7: in <module>
+    from jsonschema import ValidationError
+E   ModuleNotFoundError: No module named 'jsonschema'
+_________________ ERROR collecting tests/test_sprint9_zahid.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_sprint9_zahid.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sprint9_zahid.py:7: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+_________________ ERROR collecting tests/test_studies_audit.py _________________
+ImportError while importing test module '/workspace/ineo-pbl-entrega/backend/api_hospital/tests/test_studies_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<entorno-python>/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_studies_audit.py:5: in <module>
+    from middleware.auth_middleware import generate_token
+middleware/auth_middleware.py:2: in <module>
+    from flask import request, jsonify, g
+E   ModuleNotFoundError: No module named 'flask'
+=========================== short test summary info ============================
+ERROR tests/test_activity15_services.py
+ERROR tests/test_analysis_tools.py
+ERROR tests/test_configuration_audit.py
+ERROR tests/test_contract_schema_unit.py
+ERROR tests/test_dashboard_counters.py
+ERROR tests/test_medical_audit.py
+ERROR tests/test_medical_pdf_audit.py
+ERROR tests/test_monitoring.py
+ERROR tests/test_monitoring_pages_push.py
+ERROR tests/test_nursing_audit.py
+ERROR tests/test_security_hardening.py
+ERROR tests/test_security_remediation.py
+ERROR tests/test_spark_contract.py
+ERROR tests/test_sprint10_contracts.py
+ERROR tests/test_sprint1_proxy_endpoints.py
+ERROR tests/test_sprint8_zahid.py
+ERROR tests/test_sprint9_zahid.py
+ERROR tests/test_studies_audit.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+18 errors in 4.00s

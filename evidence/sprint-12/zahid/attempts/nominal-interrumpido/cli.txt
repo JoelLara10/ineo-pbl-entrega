@@ -1,0 +1,24 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Dec 02, 2026 12:42:34 PM java.util.prefs.FileSystemPreferences$1 run
+WARNING: Couldn't create user preferences directory. User preferences are unusable.
+Dec 02, 2026 12:42:34 PM java.util.prefs.FileSystemPreferences$1 run
+WARNING: java.io.IOException: No such file or directory
+Creating summariser <summary>
+Created the tree successfully using /workspace/ineo-pbl-entrega/qa/sprint-11/jmeter/read.jmx
+Starting standalone test @ 2026 Dec 2 12:42:36 CST (1796236956416)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     42 in 00:00:22 =    1.9/s Avg:    89 Min:    11 Max:   288 Err:     0 (0.00%) Active: 4 Started: 4 Finished: 0
+Dec 02, 2026 12:43:06 PM java.util.prefs.FileSystemPreferences checkLockFile0ErrorCode
+WARNING: Could not lock User prefs.  Unix error code 2.
+Dec 02, 2026 12:43:06 PM java.util.prefs.FileSystemPreferences syncWorld
+WARNING: Couldn't flush user prefs: java.util.prefs.BackingStoreException: Couldn't get file lock.
+summary +    184 in 00:00:30 =    6.2/s Avg:    70 Min:     6 Max:   291 Err:     0 (0.00%) Active: 9 Started: 9 Finished: 0
+summary =    226 in 00:00:52 =    4.3/s Avg:    74 Min:     6 Max:   291 Err:     0 (0.00%)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger

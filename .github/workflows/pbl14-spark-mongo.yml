@@ -1,0 +1,140 @@
+name: PBL-14 Spark y MongoDB
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [test/sprint-12-jaime-pbl-14]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spark-mongo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mongo:
+        image: mongo:7.0
+        ports:
+          - 27017/tcp
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping: 1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    defaults:
+      run:
+        working-directory: backend/api_hospital
+    env:
+      MONGO_DB: ineo_test_pbl14
+      INEO_TEST_RESET: 'YES'
+      ENABLE_SCHEDULER: 'false'
+      ANALYSIS_ENGINE: spark
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r requirements.txt -r requirements-test.txt -r requirements-spark.txt
+      - name: Ejecutar Flask y Spark con MongoDB real
+        shell: bash
+        env:
+          MONGO_URI: mongodb://127.0.0.1:${{ job.services.mongo.ports[27017] }}/
+        run: |
+          export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          python -m testing.seed
+          python -u - <<'PY'
+          import json
+          import os
+          import platform
+          import time
+          from pathlib import Path
+          from importlib.metadata import version
+
+          from app import create_app
+          from utils.database import get_db
+
+          app = create_app()
+          client = app.test_client()
+          db = get_db()
+          report = {
+              'sha': os.environ['GITHUB_SHA'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'python': platform.python_version(),
+              'pyspark': version('pyspark'),
+              'mongo': db.client.server_info()['version'],
+              'fixture': {},
+              'http': {},
+              'analyses': {},
+          }
+
+          def login(role):
+              response = client.post('/api/v1/auth/login', json={
+                  'username': role + '.test',
+                  'password': 'Prueba-Sprint7!',
+              })
+              assert response.status_code == 200, (role, response.status_code)
+              return {'Authorization': 'Bearer ' + response.json['token']}
+
+          base = '/api/v1/spark/'
+          try:
+              for collection in ('pacientes', 'atencion', 'signos_vitales'):
+                  count = db[collection].count_documents({})
+                  report['fixture'][collection] = count
+                  assert count == 8, (collection, count)
+              current = db.atencion.count_documents({'status': 'ABIERTA'})
+              closed = db.atencion.count_documents({'status': 'CERRADA'})
+              mean = next(db.signos_vitales.aggregate([
+                  {'$group': {'_id': None, 'avg': {'$avg': '$fc'}}},
+              ]))['avg']
+              report['fixture'].update(open=current, closed=closed, mean_hr=mean)
+              assert (current, closed, mean) == (4, 4, 82.5)
+              admin = login('admin')
+              nurse = login('enfermeria')
+              for label, headers, expected in (
+                  ('anonymous', {}, 401), ('nurse', nurse, 403), ('admin', admin, 200),
+              ):
+                  actual = client.get(base + 'overview', headers=headers).status_code
+                  report['http'][label] = actual
+                  assert actual == expected, (label, actual)
+              assert client.get(base + 'options', headers=admin).json == {'areas': ['PRUEBA']}
+              for kind in ('analytics', 'met', 'clinical', 'unsupervised'):
+                  start = client.post(base + 'run/' + kind, headers=admin, json={'area': 'PRUEBA'})
+                  case = report['analyses'][kind] = {'start_http': start.status_code}
+                  assert start.status_code == 202, (kind, start.status_code)
+                  deadline = time.monotonic() + 150
+                  while True:
+                      response = client.get(base + 'status/' + kind, headers=admin)
+                      assert response.status_code == 200, (kind, response.status_code)
+                      status = response.json
+                      case['state'] = status['state']
+                      if status['state'] in ('completed', 'failed') or time.monotonic() >= deadline:
+                          break
+                      time.sleep(1)
+                  assert status['state'] == 'completed', (kind, status.get('error'))
+                  response = client.get(base + kind, headers=admin)
+                  assert response.status_code == 200, (kind, response.status_code)
+                  result = response.json
+                  case.update(engine=result.get('engine'), total=result.get('summary', {}).get('total'))
+                  assert result.get('available') and case['total'] == 8, (kind, case)
+                  assert (case['engine'] or {}).get('name') == 'spark', (kind, case)
+                  saved = db.spark_jobs.find_one({'_id': kind})
+                  assert saved['job_id'] == status['job_id']
+                  assert saved['result']['engine']['name'] == 'spark'
+          finally:
+              Path('pbl14-spark-mongo.json').write_text(json.dumps(report, indent=2) + '\n')
+              print(json.dumps(report, indent=2))
+          PY
+      - name: Ejecutar suite de Spark real
+        if: always()
+        env:
+          RUN_SPARK_TESTS: '1'
+        run: python -m pytest tests/test_spark_engine.py -q --junitxml=pbl14-spark-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbl14-spark-mongo
+          path: backend/api_hospital/pbl14-spark-*.*
