@@ -13,7 +13,7 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY requirements-oat.lock ./
-RUN pip install --no-cache-dir --require-hashes -r requirements-oat.lock \
+RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-oat.lock \
     && useradd --create-home --uid 10001 --shell /usr/sbin/nologin app
 
 COPY app.py config.py ./
