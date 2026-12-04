@@ -45,6 +45,9 @@ def test_jenkins_manifest_hashes_are_scoped_to_exact_path_and_detector():
         'source.py': [
             {'type': 'Hex High Entropy String', 'hashed_secret': DIGEST_A, 'line_number': 3},
         ],
+        'evidence/sprint-12/jenkins/build-12/fixture-hash.txt': [
+            {'type': 'Hex High Entropy String', 'hashed_secret': DIGEST_B, 'line_number': 4},
+        ],
     }}
     locations = module.finding_locations(scan, [])
     assert [(item['file'], item['type'], item['line']) for item in locations] == [
