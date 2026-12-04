@@ -1,0 +1,35 @@
+name: Sprint 12 Jesús Selenium UI
+on:
+  push:
+    branches: [sprint-12-jesus]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selenium-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      QA_URL: https://ineo-web-qa.vercel.app/login
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify Chrome
+        run: google-chrome --version
+      - name: Install pinned UI test dependencies
+        run: python -m pip install -r qa/sprint-12-jesus/requirements.txt
+      - name: Run keyboard, viewport and accessible error tests
+        run: python -m pytest qa/sprint-12-jesus/selenium -v -m ui --junitxml=qa/sprint-12-jesus/reports/selenium-ui.xml
+      - name: Upload screenshots and JUnit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint12-jesus-selenium-ui
+          path: |
+            qa/sprint-12-jesus/reports/
+            qa/sprint-12-jesus/screenshots/
+          if-no-files-found: error
