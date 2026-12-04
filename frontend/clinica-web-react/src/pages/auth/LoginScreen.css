@@ -61,6 +61,7 @@
   border: 1.5px solid #e2e8f0; border-radius: 14px;
   margin-bottom: 18px; padding: 0 16px; background: #fafafa;
 }
+.input-group-invalid { border-color: #e53e3e; }
 .input {
   flex: 1; border: none; outline: none;
   padding: 16px 0; font-size: 16px; color: #2d3748; background: transparent;
