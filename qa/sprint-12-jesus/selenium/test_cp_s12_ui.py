@@ -82,12 +82,8 @@ def test_cp_s12_ui_05_errores_anunciables(artifact_dirs):
             "[role='alert'], [role='status'], [aria-live='assertive'], [aria-live='polite']",
         )
 
-        if not invalid_fields and not live_messages:
-            pytest.xfail(
-                "Defecto conocido de accesibilidad: la aplicación muestra el mensaje "
-                "de campos obligatorios, pero no expone input:invalid, aria-invalid, "
-                "role=alert ni aria-live para lectores de pantalla."
-            )
+        assert live_messages, "El error de validación debe anunciarse con role=alert o aria-live"
+        assert invalid_fields, "Los campos requeridos vacíos deben exponerse como inválidos"
 
         for field in invalid_fields:
             field_id = field.get_attribute("id")
