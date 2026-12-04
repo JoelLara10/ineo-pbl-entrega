@@ -6,7 +6,9 @@
     "loginButton": "Iniciar Sesión",
     "footer": "OftalCore v2.0 - Sistema de Gestión Hospitalaria",
     "errorEmptyFields": "Por favor ingresa usuario y contraseña",
-    "errorCredentials": "Credenciales incorrectas"
+    "errorCredentials": "Credenciales incorrectas",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña"
   },
   "sidebar": {
     "spark": "Análisis de datos",
