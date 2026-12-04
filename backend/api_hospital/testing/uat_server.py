@@ -17,11 +17,11 @@ def main():
     from pymongo import MongoClient
     from utils.database import db_instance
     from testing.seed import reset
+    from testing.credentials import test_user_password_hash
     from services import spark_service
     from services.analysis_lightweight import analyze
     from app import create_app
     from bson import ObjectId
-    import bcrypt
 
     original_client = db_instance.client
     db_instance.client = MongoClient(os.environ['MONGO_URI'], serverSelectionTimeoutMS=3000)
@@ -33,7 +33,7 @@ def main():
     db.users.insert_one({'_id': ObjectId('000000000000000000000005'), 'id': 5,
         'username': 'administrativo.test', 'role': 'administrativo', 'activo': True,
         'nombre': 'Administración', 'papell': 'SIMULADA',
-        'password': bcrypt.hashpw(b'Prueba-Sprint7!', bcrypt.gensalt(rounds=4))})
+        'password': test_user_password_hash()})
     db.signos_vitales.update_many({}, {'$set': {'fecha_registro': '2026-01-05T12:00:00Z'}})
     # The same real lightweight engine exercised by API regressions, no Spark subprocess.
     spark_service.run_engine = analyze
