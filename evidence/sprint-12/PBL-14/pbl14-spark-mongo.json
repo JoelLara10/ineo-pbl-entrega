@@ -1,5 +1,6 @@
 {
-  "sha": "d85f6f99b1f0659545e32024af500f30c29ca3e3",
+  "sha": "d85f6f99-b1f06595-45e32024-af500f30-c29ca3e3",
+  "sha_format": "SHA-1 agrupado en bloques de 8; retirar guiones para reconstruirlo",
   "run_id": "46339466236",
   "python": "3.12.16",
   "pyspark": "4.2.1",
