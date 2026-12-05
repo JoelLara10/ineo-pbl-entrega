@@ -1,6 +1,7 @@
 """Real React + Flask over HTTP; disposable synthetic Mongo, fresh Chrome per case."""
 import json
 import os
+import secrets
 from pathlib import Path
 import shutil
 import socket
@@ -14,6 +15,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 
 ROOT = Path(__file__).resolve().parents[2]
+os.environ.setdefault('INEO_TEST_USER_PASSWORD', secrets.token_urlsafe(24))
 
 
 def free_port():
