@@ -4084,5 +4084,11 @@
     "type": "Secret Keyword",
     "hashed_secret": "ae2450117a3720057bdee4b39a3208b229ab1e1e",
     "reason": "Dato sintetico de test o demo local; nunca usar en produccion"
+  },
+  {
+    "file": ".github/workflows/pbl14-spark-mongo.yml",
+    "type": "Secret Keyword",
+    "hashed_secret": "f86962bc539cecb5aaa3a2b00c3a69ca3f0ce021",
+    "reason": "Dato sintetico de test o demo local; nunca usar en produccion"
   }
 ]
