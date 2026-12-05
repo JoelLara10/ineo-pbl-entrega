@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "environment": "ineo_test_s12",
+  "patients": [
+    {"id": 1, "label": "SINTETICO-UNO", "role": "estudios"},
+    {"id": 2, "label": "SINTETICO-DOS", "role": "medico"}
+  ],
+  "studies": [
+    {"exam_id": 901, "filename": "resultado-a.pdf", "owner_id": 1},
+    {"exam_id": 902, "filename": "resultado-b.pdf", "owner_id": 2}
+  ]
+}
+

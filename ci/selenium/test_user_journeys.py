@@ -12,12 +12,16 @@ def wait(browser):
     return WebDriverWait(browser, 25)
 
 
-def login(browser, password='Prueba-Sprint7!'):
+def login(browser, password=None):
+    expected_password = os.environ.get('INEO_TEST_LOGIN')
+    if not expected_password:
+        raise RuntimeError('Define INEO_TEST_LOGIN para el servidor sintético')
+    password = password or expected_password
     browser.get(browser.demo_url + '/login')
     wait(browser).until(EC.visibility_of_element_located((By.NAME, 'ineo-login-username'))).send_keys('enfermeria.test')
     browser.find_element(By.CSS_SELECTOR, 'input[type=password]').send_keys(password)
     browser.find_element(By.CSS_SELECTOR, 'button.login-btn').click()
-    if password == 'Prueba-Sprint7!':
+    if password == expected_password:
         wait(browser).until(lambda b: '/login' not in b.current_url)
 
 

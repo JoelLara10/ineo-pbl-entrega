@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/ineo-pbl-entrega/qa/sprint-12/zahid/performance.py", line 74, in <module>
+    raise SystemExit(run(parser.parse_args()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ineo-pbl-entrega/qa/sprint-12/zahid/performance.py", line 23, in run
+    args.out.mkdir(parents=True, exist_ok=False)
+  File "<entorno-python>/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/workspace/ineo-pbl-entrega/evidence/sprint-12/zahid/nominal'

@@ -4,11 +4,19 @@ from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
+from testing.credentials import TEST_USER_LOGIN
 from jsonschema import Draft202012Validator, FormatChecker
 from middleware.auth_middleware import generate_token
+from pymongo.errors import ConnectionFailure
 from services import spark_service as service
 
 CONTRACT = json.loads((Path(__file__).parents[3] / 'contracts/v1/api.schema.json').read_text())
+BASE = '/api/v1/spark'
+ENDPOINTS = [('get', 'overview'), ('get', 'options')] + [
+    (method, prefix + kind) for kind in service.TYPES
+    for method, prefix in [('get', ''), ('get', 'status/'), ('post', 'run/'),
+                           ('get', 'reviews/'), ('post', 'reviews/')]
+]
 
 
 def validate(name, value):
@@ -63,14 +71,56 @@ def test_lifecycle_contract(client, monkeypatch, executor, kind):
     assert overview.json[kind]['available'] is True
 
 
-@pytest.mark.parametrize('path,method', [('overview', 'get')] + [
-    (prefix + kind, method) for kind in service.TYPES
-    for prefix, method in [('', 'get'), ('status/', 'get'), ('run/', 'post')]])
+@pytest.mark.parametrize('method,path', ENDPOINTS)
 @pytest.mark.parametrize('role,code', [(None, 401), ('medico', 403), ('enfermeria', 403), ('estudios', 403)])
 def test_permissions_all_endpoints(client, path, method, role, code):
     response = getattr(client, method)('/api/v1/spark/' + path, headers=headers(role) if role else {})
     assert response.status_code == code
     validate('spark_error', response.json)
+    assert response.json['code'] == ('unauthorized' if code == 401 else 'forbidden')
+
+
+@pytest.mark.parametrize('kind', service.TYPES)
+def test_empty_source_completes_with_empty_json(client, isolated_database, monkeypatch, kind):
+    isolated_database.atencion.delete_many({})
+    isolated_database.signos_vitales.delete_many({})
+
+    def compute(analysis_type, rows):
+        assert analysis_type == kind
+        assert rows == []
+        return service.empty_result()
+
+    monkeypatch.setattr(service, 'run_engine', compute)
+    response = client.post(f'{BASE}/run/{kind}', headers=headers())
+    assert response.status_code == 202
+    validate('spark_run', response.json)
+    service.execute(kind, response.json['status']['job_id'])
+
+    status = client.get(f'{BASE}/status/{kind}', headers=headers())
+    assert status.status_code == 200
+    validate('spark_status', status.json)
+    assert status.json['state'] == 'completed'
+    assert status.json['error'] is None
+    result = client.get(f'{BASE}/{kind}', headers=headers())
+    assert result.status_code == 200
+    validate('spark_result', result.json)
+    assert result.json['available'] is False
+    assert result.json['summary'] == {}
+    assert result.json['visualizations'] == []
+
+
+def test_options_normalizes_areas_and_returns_empty_list(client, isolated_database):
+    isolated_database.atencion.delete_many({})
+    empty = client.get(f'{BASE}/options', headers=headers())
+    assert empty.status_code == 200
+    assert empty.json == {'areas': []}
+
+    isolated_database.atencion.insert_many([
+        {'area': area} for area in ['Urgencias', 'Consulta', 'Urgencias', '', 42, 'x' * 101]
+    ])
+    response = client.get(f'{BASE}/options', headers=headers())
+    assert response.status_code == 200
+    assert response.json == {'areas': ['Consulta', 'Urgencias']}
 
 
 def test_failure_empty_retry_and_expired_job(client, monkeypatch, isolated_database):
@@ -105,12 +155,14 @@ def test_invalid_type_body_and_token(client):
     validate('spark_error', response.json)
 
 
-def test_database_failure_is_503(client, monkeypatch):
-    from pymongo.errors import ConnectionFailure
+@pytest.mark.parametrize('method,path', [('get', 'overview'), ('get', 'clinical'),
+                                        ('get', 'status/clinical'), ('post', 'run/clinical')])
+def test_database_failure_is_503(client, monkeypatch, method, path):
     monkeypatch.setattr(service, 'get_collection', Mock(side_effect=ConnectionFailure('private-host')))
-    response = client.get('/api/v1/spark/clinical', headers=headers())
+    response = getattr(client, method)(f'{BASE}/{path}', headers=headers())
     assert response.status_code == 503
     validate('spark_error', response.json)
+    assert response.json['code'] == 'unavailable'
     assert 'private-host' not in response.text
 
 
@@ -121,7 +173,7 @@ def test_partial_source_no_sensitive_fields(isolated_database):
 
 
 def test_auth_patients_studies_analytics_contract(client):
-    response = client.post('/api/v1/auth/login', json={'username': 'admin.test', 'password': 'Prueba-Sprint7!'})
+    response = client.post('/api/v1/auth/login', json={'username': 'admin.test', 'password': TEST_USER_LOGIN})
     assert response.status_code == 200
     validate('auth_login', response.json)
     auth = {'Authorization': 'Bearer ' + response.json['token']}

@@ -1,0 +1,60 @@
+{
+  "sha": "d85f6f99-b1f06595-45e32024-af500f30-c29ca3e3",
+  "sha_format": "SHA-1 agrupado en bloques de 8; retirar guiones para reconstruirlo",
+  "run_id": "46339466236",
+  "python": "3.12.16",
+  "pyspark": "4.2.1",
+  "mongo": "7.0.48",
+  "fixture": {
+    "pacientes": 8,
+    "atencion": 8,
+    "signos_vitales": 8,
+    "open": 4,
+    "closed": 4,
+    "mean_hr": 82.5
+  },
+  "http": {
+    "anonymous": 401,
+    "nurse": 403,
+    "admin": 200
+  },
+  "analyses": {
+    "analytics": {
+      "start_http": 202,
+      "state": "completed",
+      "engine": {
+        "method": "pyspark",
+        "name": "spark"
+      },
+      "total": 8
+    },
+    "met": {
+      "start_http": 202,
+      "state": "completed",
+      "engine": {
+        "method": "pyspark",
+        "name": "spark"
+      },
+      "total": 8
+    },
+    "clinical": {
+      "start_http": 202,
+      "state": "completed",
+      "engine": {
+        "method": "pyspark",
+        "name": "spark"
+      },
+      "total": 8
+    },
+    "unsupervised": {
+      "start_http": 202,
+      "state": "completed",
+      "engine": {
+        "method": "pyspark",
+        "name": "spark"
+      },
+      "total": 8
+    }
+  }
+}
+

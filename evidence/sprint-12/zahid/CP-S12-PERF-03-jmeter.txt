@@ -1,0 +1,1 @@
+JMeter: dos solicitudes sincronizadas, HTTP 200 y 202, dos respuestas de contrato correctas.

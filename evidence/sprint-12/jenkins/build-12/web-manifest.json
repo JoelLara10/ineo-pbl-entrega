@@ -1,0 +1,501 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": ".vite/manifest.json",
+      "sha256": "cc7e8cda1479d514633cc389bfbe23cc83bf47ed88db957fd136702c16d228d4",
+      "size": 32556
+    },
+    {
+      "path": "assets/adminCache-CX_qrhG3.js",
+      "sha256": "8c056b4515e8de48f1ced96b1a145dd9bee67af0c5cf14a83d5d7f8fdf0eb12d",
+      "size": 2069
+    },
+    {
+      "path": "assets/adminError-C6OcrxZe.js",
+      "sha256": "c33b4955d350a58b9ac600575b43c489af8f6a90b24ca8d915ea6f25629b9125",
+      "size": 1186
+    },
+    {
+      "path": "assets/AdminLayout-B7Ncb242.js",
+      "sha256": "7988d872558cd22e528f119827b505dddfb19c6fd7c78977ed8db49c155e5a15",
+      "size": 963
+    },
+    {
+      "path": "assets/AdminLayout-DzVzvAn-.css",
+      "sha256": "434a4e6b40574a4d9532a6286b7e12f476efee9cf7bbac7e374ea61530461d73",
+      "size": 4362
+    },
+    {
+      "path": "assets/AdminScreen-GbODY-kL.js",
+      "sha256": "2fb8fe2735ab4a65fa4021d31f659a7c98248efa43a02f903a339d2f90e939c2",
+      "size": 984
+    },
+    {
+      "path": "assets/AnalysisCharts-C9CZ3lAz.js",
+      "sha256": "0c1badde7d6e06c9ab906529ea46694acd2788a9ba8c1bf07474295087043ee1",
+      "size": 28701
+    },
+    {
+      "path": "assets/AnalysisCharts-DB8skq_A.css",
+      "sha256": "03882f27a7933a3817a464e736e098c8a8f686d71ef0e918cae70b9315ca4ce7",
+      "size": 6638
+    },
+    {
+      "path": "assets/AnalyticsScreen-Ti_YwbHC.js",
+      "sha256": "43a50f04852ad422e65e01ad6095ee379cf990cc0a6c9bb3dc083a4ce652d350",
+      "size": 2820
+    },
+    {
+      "path": "assets/api-CcQSCBXb.js",
+      "sha256": "a181944c490e863d4822585722513f95ff0ef5a0c703cd67cabf4f040c4e9f08",
+      "size": 54109
+    },
+    {
+      "path": "assets/AuthContext-CHU-4M0R.js",
+      "sha256": "e095fe691a4e026776d52bcd209db8c4270704e1e0f56d425b2782fd3da2aa50",
+      "size": 2046
+    },
+    {
+      "path": "assets/AutomationConfigScreen-DLwuXIKb.js",
+      "sha256": "2db1a51c8322c905d6468f396c5df448cb3fa1bef03b547ee68c6a9f569f3d95",
+      "size": 5734
+    },
+    {
+      "path": "assets/BackupConfigScreen-DBmo5Plr.js",
+      "sha256": "13c2b4a18b4be209b1cbfdd921c39e8ebb65796993927ec39fc6abb9e5f827cf",
+      "size": 6455
+    },
+    {
+      "path": "assets/BackupStyles-B9tW3XSj.css",
+      "sha256": "13b776ef6642460d6d830c0bd75b4cb37b9890ed327802674f4371834aad4b76",
+      "size": 808
+    },
+    {
+      "path": "assets/BackupStyles-C3BfloY1.js",
+      "sha256": "39d49547e29ea318034cb3f98f36985cdccfb42fcecc58282e37809d8f747708",
+      "size": 1011
+    },
+    {
+      "path": "assets/CamasConfigScreen-cJHzS8DT.js",
+      "sha256": "17ce3f3278bbc9942d83a7b420f36544133b9832afb77532f2567ab29079e560",
+      "size": 8330
+    },
+    {
+      "path": "assets/CensoScreen-rdemZNrK.js",
+      "sha256": "1e6d87341cbe84bb34c3169fd0e0882f701765c192ff5300aa9cbb8b9faa07e2",
+      "size": 3440
+    },
+    {
+      "path": "assets/ClinicalAnalyticsScreen-C7HGqvco.js",
+      "sha256": "4ab726b7581e8ecb06e4fa79800cc48ce382627cf8724a4189acfecdb2d763c1",
+      "size": 7833
+    },
+    {
+      "path": "assets/clinicalCache-7TBf3Ahp.js",
+      "sha256": "60616b39da480152510a62887a28504b9a2d254165466de4220388d872a237b8",
+      "size": 1501
+    },
+    {
+      "path": "assets/configCache-C0vRQvx2.js",
+      "sha256": "5b2a0698ad2b23cad716d858377a2733f281e24252c7222c3d3524922303f274",
+      "size": 388
+    },
+    {
+      "path": "assets/ConfigHeader-BJJdcwS5.js",
+      "sha256": "6e5d0256817c35319728440147cb28060b567d62968efd7306d2fbeb5648b8c2",
+      "size": 600
+    },
+    {
+      "path": "assets/ConfigHeader-Cw924Y-H.css",
+      "sha256": "2a27e1048347d418e8f83797fa26d703d6a6a77f8ded91a9c0765f6cd8e9359d",
+      "size": 12239
+    },
+    {
+      "path": "assets/ConfigScreen-CkfMTScy.js",
+      "sha256": "1d6cb9a4b12beade60abdafa6a92a6f94c346a8ad157ce4b9465c6616066a2df",
+      "size": 1897
+    },
+    {
+      "path": "assets/CorteCajaScreen-CC-R2FhQ.js",
+      "sha256": "ac3d6df8b0a3e3efb8ea0ff627ccae3317d00f741ec9bb9ae3eee31f54b57584",
+      "size": 5218
+    },
+    {
+      "path": "assets/DashboardScreen-BqMs8TNa.js",
+      "sha256": "3819121d2ee4e76d71b6525ff0913c8bdaac3f9299156eda44c89dfa5940fc8a",
+      "size": 8654
+    },
+    {
+      "path": "assets/DashboardScreen-TJr2iOHJ.css",
+      "sha256": "fa020382eb3da972d4a9de8a3343ac4827552eab60bc108efbe41cc681b4edaf",
+      "size": 2221
+    },
+    {
+      "path": "assets/DiagnosisScreen-BwhQJq5n.js",
+      "sha256": "337e92e9850283eb6aaf2ecfeb139cc74f52e097c8f4f78f7d1797fa8478afad",
+      "size": 11556
+    },
+    {
+      "path": "assets/DiagnosticosConfigScreen-BJRTNg32.js",
+      "sha256": "c184ea955d3114dc781433adf1ef7497e4681b432343ad0abbde5456574f4774",
+      "size": 5009
+    },
+    {
+      "path": "assets/EditarResultadoGabScreen-DGx24FIH.js",
+      "sha256": "4008fbbdba600d176c8bb59f7348a3e50bc5dd2d592308060cc588dbe8c6981c",
+      "size": 191
+    },
+    {
+      "path": "assets/EditarResultadoLabScreen-DGx24FIH.js",
+      "sha256": "4008fbbdba600d176c8bb59f7348a3e50bc5dd2d592308060cc588dbe8c6981c",
+      "size": 191
+    },
+    {
+      "path": "assets/EditResultForm-4yrvIGKW.js",
+      "sha256": "21d98fd64d9c84c8b1a6f04e1923631027acdb9a205356ce1d7525a7b621380b",
+      "size": 10567
+    },
+    {
+      "path": "assets/EnfermeriaAssessmentScreen-CdnSgPe8.js",
+      "sha256": "e39b5ec2c68697aab74ab816ffb2e356a4b4c2118a6a20bcbad28764aeab4cb8",
+      "size": 9708
+    },
+    {
+      "path": "assets/EnfermeriaCareScreen-BriA0QIv.css",
+      "sha256": "6ad65fd7afd5bb2087ad88502e82e943f0189d0ba16f41716729443dabf96fcb",
+      "size": 4968
+    },
+    {
+      "path": "assets/EnfermeriaCareScreen-CKExHjO_.js",
+      "sha256": "fcd97834a16addb407927f54fdf5918d7e10e4644986d9b4458d914d429e7566",
+      "size": 5918
+    },
+    {
+      "path": "assets/EnfermeriaFluidBalanceScreen-C1S3peJt.js",
+      "sha256": "47c8010b8fad94159d3491c07b0f8b588a47c95fa09855d1d57912836d2711a4",
+      "size": 9754
+    },
+    {
+      "path": "assets/EnfermeriaMedicationsScreen-BB5O-JnG.js",
+      "sha256": "751503e419933361843defacd419b68f17865bde46bbeda0c3c95329b1b38829",
+      "size": 12000
+    },
+    {
+      "path": "assets/EnfermeriaNoteScreen-B7PdL4Ak.js",
+      "sha256": "e0af9fa33580bfd4a38819201cc220d8460c152289be87db9ae1e2fa2d11ba14",
+      "size": 8605
+    },
+    {
+      "path": "assets/EnfermeriaScreen-CUEsra7K.js",
+      "sha256": "b52e3cabd7c521266147e26d9d04b3113239a6cead54b357b72a0de1bdcc4711",
+      "size": 8715
+    },
+    {
+      "path": "assets/EnfermeriaVitalSignsScreen-D7mWeZWQ.js",
+      "sha256": "8629dccc3e848f8f0d98ce040fe066c70fa9f68d94d552f12a350ce0f63b7c16",
+      "size": 9804
+    },
+    {
+      "path": "assets/EstudiosCache-IHcNZnCc.js",
+      "sha256": "e207bea6fd1fdc26169d615b7e2d872faa1a77f175df4b89b6faf689d6c2578e",
+      "size": 397
+    },
+    {
+      "path": "assets/EstudiosScreen-mvki_TAL.js",
+      "sha256": "8c6d3a367e6bc50885c51c2dbac91cdb36192b6f73a1a54b3df9466f44e8532f",
+      "size": 23844
+    },
+    {
+      "path": "assets/fi-vzXFv6N9.js",
+      "sha256": "58becd6b271bc50a3fff36506663eb38b58409ec90bc022ac83088263adbf8c2",
+      "size": 35186
+    },
+    {
+      "path": "assets/GeneralSettingsScreen-BbveiMBH.js",
+      "sha256": "1f97929c277cac9d161521b68fdbe08eba5665cdfe39d14844152d48cc4c3d94",
+      "size": 3693
+    },
+    {
+      "path": "assets/HistoriaClinicaScreen-D1M1OF1s.js",
+      "sha256": "87286acd3174893d299a68acd94baa6b814e3a7c589f0afe55977417475b894a",
+      "size": 8867
+    },
+    {
+      "path": "assets/ImagingExamsScreen-D86RN4u2.js",
+      "sha256": "2bcad564b245182a876ed93e7b147093f45d96e47e3ae424d8655f55bbf38c59",
+      "size": 10403
+    },
+    {
+      "path": "assets/index-BxHTA4xl.css",
+      "sha256": "fa496390cdb1a0ee23083d5b070a3cf4ce88e0dea625f589a4ae4741cbf7e179",
+      "size": 6112
+    },
+    {
+      "path": "assets/index-CuErV6-N.js",
+      "sha256": "86486f81b16619055324c915aadb9d6617b9b9b81ec512c9aa2e5761e213779a",
+      "size": 409534
+    },
+    {
+      "path": "assets/LabExamsScreen-CXlYrvp2.js",
+      "sha256": "2f5ee20f3264648259e6338e2a32fa2a8f5a5b7d101d73b89eeabe64ac562e07",
+      "size": 10348
+    },
+    {
+      "path": "assets/LoginScreen-DcwcM3ph.css",
+      "sha256": "a61c2fd619498eb591399044c5f6ca31e144e62ef35a9696cf518c03ff04cdb5",
+      "size": 2085
+    },
+    {
+      "path": "assets/LoginScreen-DkuDEKgm.js",
+      "sha256": "283a2c446c41323730ba72a6d72107a05a46d50606b44bbb4201f78fed1152b7",
+      "size": 2558
+    },
+    {
+      "path": "assets/md-DgyeR5OC.js",
+      "sha256": "3eb1459d3ea6cea9184730a78fce9a75fee84bb2a8ac6faa47e821a2610f3889",
+      "size": 2048
+    },
+    {
+      "path": "assets/MedicalConnectionStatus-BDTyf1i1.js",
+      "sha256": "8dcf0944861acad3db315e53e29e3ced1d881eb5449a295cddab691da3c25cbb",
+      "size": 1119
+    },
+    {
+      "path": "assets/medicalFeedback-DdCOO2D_.js",
+      "sha256": "60ff648d7625cdeae2c8803300fcb7783efdf1755535fd0069bfdf051b0e934b",
+      "size": 840
+    },
+    {
+      "path": "assets/MedicalNoteScreen-Bb8H4-wg.js",
+      "sha256": "9a45e84a6c2ce69750ce78eb5269c4d501a7099a7a3a272bb7a85708480063f3",
+      "size": 9755
+    },
+    {
+      "path": "assets/medicalPdf-BteqESXw.js",
+      "sha256": "efa53ce254a6db72e757698190a81a132663b739dd39e0347b8105ab04d18f86",
+      "size": 450
+    },
+    {
+      "path": "assets/MedicalRefreshButton-0QQFfiYY.js",
+      "sha256": "75acaa11130bcd5e6082150904016eac469b358bf70dc2568f1657ade7ffe041",
+      "size": 513
+    },
+    {
+      "path": "assets/medicalSecurity-ZotkWv5J.js",
+      "sha256": "34ca75cf9d08fe716785833ce1add3f0766fdd4041f66bf8852121ad8b8f429d",
+      "size": 1662
+    },
+    {
+      "path": "assets/MedicoScreen-CjyFy470.js",
+      "sha256": "26dd4da394cb429f16f3610e944a13a6cd27f84ec408de41a318444e7a5dd9bb",
+      "size": 8658
+    },
+    {
+      "path": "assets/MetAnalyticsScreen-DFDnBz48.css",
+      "sha256": "bd015011b9ce55065f6f1ea4c76b7fb479e9a24276de8efbedfaaf03be592759",
+      "size": 1454
+    },
+    {
+      "path": "assets/MetAnalyticsScreen-WUwmGXZQ.js",
+      "sha256": "87ea8159090916072f55d9e1df62214cc4925afa298a738e08bab84e65dd4243",
+      "size": 4411
+    },
+    {
+      "path": "assets/MonitoringScreen-3DhwYb8H.js",
+      "sha256": "bca1c192433dfb03f643753942e3ae359893721d59d6b6fc859889b659810887",
+      "size": 9526
+    },
+    {
+      "path": "assets/MonitoringScreen-CGyuSkxk.css",
+      "sha256": "f34598a604eec3f90d8a4e4886710c414c81c7a0ddfa4130bb34d73c4c5d2015",
+      "size": 6881
+    },
+    {
+      "path": "assets/NuevoPacienteScreen-i5RkQsgr.js",
+      "sha256": "221f66f57ede82eb96192e5d885001beb83c8ad7ae590ed0209efefd4c9c9eb2",
+      "size": 8308
+    },
+    {
+      "path": "assets/NursingSections-BsXTQOxa.css",
+      "sha256": "1dbd6a57747a19d388521f68ba18f2189bb289c9e3fe581af78c28cd62cccd15",
+      "size": 2170
+    },
+    {
+      "path": "assets/NursingSections-CNeTeig3.js",
+      "sha256": "e59726a659f4adc15e90eed037ddb7f4ea08efb715fb61cb322302d5ce3751d1",
+      "size": 1609
+    },
+    {
+      "path": "assets/nursingValidation-2_sqbLUk.js",
+      "sha256": "573dd16a2ffa99455c07098b79c9b0fde01ce77b5fb0cd94d47ce30bc122d374",
+      "size": 3280
+    },
+    {
+      "path": "assets/PacienteDetailScreen-Bc-HdAqH.js",
+      "sha256": "898bbcf0a725b7a38c6a798edd37e653b5bc6e3fc84fe3b51d2f8d46691e4494",
+      "size": 10177
+    },
+    {
+      "path": "assets/PacientesScreen-CnCaP3h4.js",
+      "sha256": "fb813cd5e9c86e566f547d626301fb218e1926f50c4aa4a3b9b57468fd34cce6",
+      "size": 4247
+    },
+    {
+      "path": "assets/PatientDetailScreen-Cqli4zKb.js",
+      "sha256": "54cef83745ce648107b2b878bfc7019a7a730c01d22a62b673823cdb4cba3140",
+      "size": 9740
+    },
+    {
+      "path": "assets/PatientDetailScreen-CtPnb9gT.js",
+      "sha256": "c727ed66ddd5ff3506ad69c263a97e9c7f647b81e7c2bd3b00dc12b64ee4ebb7",
+      "size": 10370
+    },
+    {
+      "path": "assets/PrescriptionScreen-4nEKdHgk.js",
+      "sha256": "9a4e225230ea46f3cd71afeb970f4a9628ffaa363c4a679f42be67075851a3e8",
+      "size": 12685
+    },
+    {
+      "path": "assets/PrintDocsScreen-DrelP0m6.js",
+      "sha256": "24a19328a229c797df052c3677db485c4a9b236e5d4d87c6be8f3c922ecaf807",
+      "size": 10690
+    },
+    {
+      "path": "assets/ProfileConfigScreen-DY6yjHWw.js",
+      "sha256": "bfefbf64d6536b538423e2301b2a0ee425dc18fe1569b1a253a11748a29e06dd",
+      "size": 1362
+    },
+    {
+      "path": "assets/regional-DJaqyz4O.js",
+      "sha256": "1dfebba28a78bf485f7c02f189c1315b346fd918bbfbdf377fa96ff5cd51857e",
+      "size": 1174
+    },
+    {
+      "path": "assets/ServiciosConfigScreen-DXkrlA1t.js",
+      "sha256": "a56c81767ed43e6e383d29e77efcd7af6ea690fda758fe2d22f3ebaf13c70e88",
+      "size": 10445
+    },
+    {
+      "path": "assets/Spark-7zXkFRe9.js",
+      "sha256": "5f4300cedfb34372706bac04e422a12bb16aa2326d789b0ad9f3a0be1afeb010",
+      "size": 2090
+    },
+    {
+      "path": "assets/Spark-BLuYd0Za.css",
+      "sha256": "1ab383e4b99eea3a2e7d9d792cc2347611290ccbc933c57ef031fe2e68e297b5",
+      "size": 6967
+    },
+    {
+      "path": "assets/SparkDashboard-BSSTzvrt.js",
+      "sha256": "17a86bfd953b66622f1763d1d3a29c02b5a5ab85d43c96682f0decf1b3408aae",
+      "size": 2226
+    },
+    {
+      "path": "assets/StudyResultsScreen-B40bJ_zx.js",
+      "sha256": "0145856505552b84911a40bba98b6ffb0ea0467377163a1957262be4b71024f3",
+      "size": 14050
+    },
+    {
+      "path": "assets/SubirResultadoScreen-Dpali7B9.js",
+      "sha256": "c092bb2beda0e4bcfa4e3d9becbdccdaa446b089d29ec89000bbd67177679193",
+      "size": 9464
+    },
+    {
+      "path": "assets/UnsupervisedAnalyticsScreen-Dojpesyr.js",
+      "sha256": "73862baeabe16d7e4a41f4a4352f609925756b6232ae2dc5a53277208d9e44a9",
+      "size": 198
+    },
+    {
+      "path": "assets/useAdminData-8snqVyUT.js",
+      "sha256": "959e706667b6b7a98f49c4da137610d5f0d88388952fd2bb36f6a2a666bb5245",
+      "size": 1103
+    },
+    {
+      "path": "assets/useConfigurationRequests-CrGmHo7Q.js",
+      "sha256": "e4bb3e69f9f310e74a6990972d86d45563b13b58aedc252019f4f753bfa59941",
+      "size": 505
+    },
+    {
+      "path": "assets/useMedicalRequests-RliCxxeX.js",
+      "sha256": "ba9584cd6a54627446856fbe7ea3d712956c4e3058fbaafbb715c5c3a63180fe",
+      "size": 1892
+    },
+    {
+      "path": "assets/usePageRevalidation-D-GiFvBp.js",
+      "sha256": "36ac3e53447654f3b57a78b812e12dc6230270c527a2bb0b02ed8afd2ecbe643",
+      "size": 545
+    },
+    {
+      "path": "assets/UsuariosConfigScreen-C2Riryfi.js",
+      "sha256": "523ed0ee9d77c49ddab680749ba313914eb9607432025728aa8ce2f28be80022",
+      "size": 11463
+    },
+    {
+      "path": "assets/VerResultadoGabScreen-CQxCNL53.js",
+      "sha256": "cf230d362c5380ce34893fce4777b1842d40ad6778250db727bb7f3031ec920a",
+      "size": 191
+    },
+    {
+      "path": "assets/VerResultadoLabScreen-CQxCNL53.js",
+      "sha256": "cf230d362c5380ce34893fce4777b1842d40ad6778250db727bb7f3031ec920a",
+      "size": 191
+    },
+    {
+      "path": "assets/ViewResultForm-D0B_hA2o.js",
+      "sha256": "9589b2aef0ff305e423f4c11a1caaa7fb4f6f6bdaf38bd7450cf64f46fb67fe7",
+      "size": 9570
+    },
+    {
+      "path": "assets/VitalSignsListScreen-Do2rJMSX.js",
+      "sha256": "46af78419f63b3bbf3275ac18122539375b7fa2758950114d612275f200ae52a",
+      "size": 8126
+    },
+    {
+      "path": "assets/VitalSignsScreen-CujxMTRv.js",
+      "sha256": "dd9b214aa95085b50aa2a286e09114682ba7b1fb1105a5d5cd8e67fe3c838803",
+      "size": 9773
+    },
+    {
+      "path": "assets/workbox-window.prod.es5-Bd17z0YL.js",
+      "sha256": "17bcc17d60dc78f927834b880c39649b03af46fd1f5cdbb8c42c5ae2b515dce9",
+      "size": 5653
+    },
+    {
+      "path": "icon.svg",
+      "sha256": "4744a0ef29e2e24be70fea6d36798180c0060a31372f543532f16915c58bf1b1",
+      "size": 201
+    },
+    {
+      "path": "index.html",
+      "sha256": "03c3d6387302d8d3c91d8cf7bfffffd6f256a6bd05b891181adb7bf8fb5d796f",
+      "size": 996
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "a15d3592623befceb1f27baae8844ea42d2570e53e1e2a3e2ad86595f8167618",
+      "size": 517
+    },
+    {
+      "path": "pwa-192x192.png",
+      "sha256": "2fe8fa1d54c6f0a15b16bb86040dde7d650dfa462c6a11be670e1b0659e67c8a",
+      "size": 171275
+    },
+    {
+      "path": "pwa-512x512.png",
+      "sha256": "2fe8fa1d54c6f0a15b16bb86040dde7d650dfa462c6a11be670e1b0659e67c8a",
+      "size": 171275
+    },
+    {
+      "path": "sw.js",
+      "sha256": "c1e49ce2a50991f86758a70bb05b89987805b997d5fcbe9589cd202e346733bb",
+      "size": 6673
+    },
+    {
+      "path": "workbox-abeb32eb.js",
+      "sha256": "0e233ad26e783cbcff92534dd4768acec2ad6827a53a0246bcc682c391c2644b",
+      "size": 15507
+    }
+  ]
+}
+

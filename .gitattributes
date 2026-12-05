@@ -6,3 +6,9 @@ evidence/sprint-9-jaime-fix/*.xml binary
 
 # Keep Sprint 11 original logs, JTL and checksums byte-for-byte.
 evidence/sprint-11/** binary
+
+# Preserve the original Sprint 12 QA transcripts and exports byte for byte.
+evidence/sprint-12/**/*.log binary
+evidence/sprint-12/**/*.jtl binary
+evidence/sprint-12/**/*.xml binary
+evidence/sprint-12/**/*.txt binary

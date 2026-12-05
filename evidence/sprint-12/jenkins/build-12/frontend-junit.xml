@@ -1,0 +1,1331 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="291" failures="0" errors="0" time="92.8494022">
+    <testsuite name="src/pages/spark/SparkAnalysisScreen.test.jsx" timestamp="2026-11-30T05:43:14.350Z" hostname="DESKTOP-812BAG9" tests="9" failures="0" errors="0" skipped="0" time="1.7881046">
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el estado sin ejecutar y permite ejecutar" time="0.7187904">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el estado sin datos cuando la ejecución terminó vacía" time="0.1464596">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra un mensaje de conexión cuando la API no responde" time="0.1462614">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el estado de procesamiento" time="0.0693463">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el fallo y permite volver a ejecutar" time="0.1447294">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra los resultados cuando existen datos" time="0.1533365">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; permite regresar al panel de Analytics" time="0.1221272">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; bloquea ejecuciones duplicadas mientras el POST sigue pendiente" time="0.180031">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; consulta un trabajo pendiente incluso con running=false y carga su resultado al terminar" time="0.098369">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/spark/__tests__/Sprint9Joel.test.jsx" timestamp="2026-11-30T05:43:14.378Z" hostname="DESKTOP-812BAG9" tests="7" failures="0" errors="0" skipped="0" time="2.2751371">
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="Sprint 9 - PBL-09 &gt; muestra valor, unidad, nivel textual y contexto clínico accesible" time="0.3833621">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="Sprint 9 - PBL-16 &gt; carga las vistas pesadas por demanda con un fallback visible" time="0.0036724">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; recognizes temp and leaves unknown measures unclassified" time="0.4616624">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; does not invent values for missing or zero-count metrics" time="0.0195737">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; positions range markers using the observed values and preserves unknown dates" time="0.1154422">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; renders real chronological trends, units and selected-language dates" time="0.3976234">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 captured HTTP contract &gt; renders the synthetic response captured from authenticated API and real Spark" time="0.8821848">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/activity15-web-services.test.jsx" timestamp="2026-11-30T05:43:14.390Z" hostname="DESKTOP-812BAG9" tests="4" failures="0" errors="0" skipped="0" time="5.9048209">
+        <testcase classname="src/tests/activity15-web-services.test.jsx" name="normaliza el formulario web con siete precios opcionales vacíos" time="0.0150965">
+        </testcase>
+        <testcase classname="src/tests/activity15-web-services.test.jsx" name="registra costo cero y consulta nuevamente el catálogo sin campos numéricos vacíos" time="2.3131339">
+        </testcase>
+        <testcase classname="src/tests/activity15-web-services.test.jsx" name="bloquea un segundo envío mientras espera al servidor" time="1.9752272">
+        </testcase>
+        <testcase classname="src/tests/activity15-web-services.test.jsx" name="muestra un error seguro y permite reintentar cuando falla el servidor" time="1.5968138">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/activity18-notes.test.jsx" timestamp="2026-11-30T05:43:14.393Z" hostname="DESKTOP-812BAG9" tests="3" failures="0" errors="0" skipped="0" time="1.2381928">
+        <testcase classname="src/tests/activity18-notes.test.jsx" name="A18 web conserva contrato de POST y vuelve a consultar el historial" time="0.8291136">
+        </testcase>
+        <testcase classname="src/tests/activity18-notes.test.jsx" name="A18 web bloquea una nota vacía sin llamar al servidor" time="0.1586975">
+        </testcase>
+        <testcase classname="src/tests/activity18-notes.test.jsx" name="A18 web conserva el borrador si la API falla" time="0.2386744">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/admin-resilience.test.jsx" timestamp="2026-11-30T05:43:14.395Z" hostname="DESKTOP-812BAG9" tests="6" failures="0" errors="0" skipped="0" time="4.5270961">
+        <testcase classname="src/tests/admin-resilience.test.jsx" name="Administración: errores y recuperación &gt; explica un timeout sin filtrar el mensaje técnico y permite recuperar datos" time="0.1664578">
+        </testcase>
+        <testcase classname="src/tests/admin-resilience.test.jsx" name="Administración: errores y recuperación &gt; conserva los datos anteriores al fallar una recarga" time="0.0943392">
+        </testcase>
+        <testcase classname="src/tests/admin-resilience.test.jsx" name="Administración: errores y recuperación &gt; no muestra ceros como resultados válidos cuando la primera consulta falla" time="0.3766081">
+        </testcase>
+        <testcase classname="src/tests/admin-resilience.test.jsx" name="Administración: errores y recuperación &gt; hace visible el fallo al cargar la lista de cuentas" time="0.1109984">
+        </testcase>
+        <testcase classname="src/tests/admin-resilience.test.jsx" name="Administración: errores y recuperación &gt; asocia etiquetas al formulario y conserva los datos cuando falla el envío" time="2.2491794">
+        </testcase>
+        <testcase classname="src/tests/admin-resilience.test.jsx" name="Administración: errores y recuperación &gt; consume los campos reales de catálogos y cargos de la API y envía el servicio correcto" time="1.5217914">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/analysis-dashboard.test.jsx" timestamp="2026-11-30T05:43:14.415Z" hostname="DESKTOP-812BAG9" tests="7" failures="0" errors="0" skipped="0" time="1.5879529">
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="labels actual statuses and exposes every value in an accessible table" time="0.8319403">
+        </testcase>
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="plots all dates and zero days without truncating at twelve rows" time="0.340931">
+        </testcase>
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="uses group labels rather than bed labels and keeps profile units separate" time="0.107813">
+        </testcase>
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="renders unknown occupancy without inventing zero and translates labels" time="0.0860227">
+        </testcase>
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="shows empty and migration states explicitly" time="0.0555284">
+        </testcase>
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="keeps units explicit and makes supporting text optional in es" time="0.0764841">
+        </testcase>
+        <testcase classname="src/tests/analysis-dashboard.test.jsx" name="keeps units explicit and makes supporting text optional in en" time="0.0825344">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/analysis-tools.test.jsx" timestamp="2026-11-30T05:43:14.426Z" hostname="DESKTOP-812BAG9" tests="7" failures="0" errors="0" skipped="0" time="4.3786644">
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="applies dates, area and equal-period comparison only after running" time="1.3457186">
+        </testcase>
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="rejects a partial date range without executing the analysis" time="0.3382276">
+        </testcase>
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="clearly labels both periods, counts, units and a missing percentage baseline" time="0.0572427">
+        </testcase>
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="records a human interpretation, action and qualitative clarity against the displayed snapshot" time="2.4197414">
+        </testcase>
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="reports that a changed result requires refreshing before saving a review" time="0.1598779">
+        </testcase>
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="exports CSV safely for Excel while retaining numeric negative changes" time="0.0019184">
+        </testcase>
+        <testcase classname="src/tests/analysis-tools.test.jsx" name="exports a standalone chart with labels, unit, period and weighted reference without markup injection" time="0.0492646">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/analytics-reliability.test.jsx" timestamp="2026-11-30T05:43:14.440Z" hostname="DESKTOP-812BAG9" tests="12" failures="0" errors="0" skipped="0" time="1.8958497">
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="shows the cached snapshot before the API resolves and replaces it with fresh data" time="0.0848223">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="retains a visible snapshot offline, then recovers without clearing it" time="0.026659">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="rejects unauthorized cached data and purges the denied resource" time="0.015358">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="does not apply or cache an old analysis response after changing modules" time="0.0164406">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="ignores an older refresh that resolves after the latest refresh" time="0.013085">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="preserves edited filters while replacing a cached snapshot in the background" time="0.450563">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="does not expose internal errors or runtime logs in failed analyses" time="0.1427418">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="rejects malformed responses instead of crashing the analysis screen" time="0.1728776">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="does not overlap status polls while a previous status request is pending" time="0.0782897">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="does not apply a late run response to a different analysis screen" time="0.3844307">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="hides the prior snapshot when execution is denied after permissions change" time="0.2506868">
+        </testcase>
+        <testcase classname="src/tests/analytics-reliability.test.jsx" name="keeps working charts visible when another image fails and allows retrying" time="0.2528854">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/auth-session.test.jsx" timestamp="2026-11-30T05:43:14.448Z" hostname="DESKTOP-812BAG9" tests="1" failures="0" errors="0" skipped="0" time="0.6776326">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Cambio de cuenta &gt; limpia la sesión anterior y acepta el inicio de sesión de otra cuenta" time="0.6687434">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/branding.test.js" timestamp="2026-11-30T05:43:14.453Z" hostname="DESKTOP-812BAG9" tests="1" failures="0" errors="0" skipped="0" time="0.0182369">
+        <testcase classname="src/tests/branding.test.js" name="updates the former default without changing connection or custom settings" time="0.0129593">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/cache-api.test.js" timestamp="2026-11-30T05:43:14.456Z" hostname="DESKTOP-812BAG9" tests="8" failures="0" errors="0" skipped="0" time="0.3284635">
+        <testcase classname="src/tests/cache-api.test.js" name="post invalidates cached responses after a successful write" time="0.0409935">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="put invalidates cached responses after a successful write" time="0.0066585">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="patch invalidates cached responses after a successful write" time="0.0028332">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="delete invalidates cached responses after a successful write" time="0.0040239">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="does not invalidate a useful cached response after a rejected write" time="0.0138033">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="an older GET is retried after a concurrent write instead of repopulating stale cache" time="0.0816138">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="a late response from another session cannot read or clear the new user cache (failure=false)" time="0.0929902">
+        </testcase>
+        <testcase classname="src/tests/cache-api.test.js" name="a late response from another session cannot read or clear the new user cache (failure=true)" time="0.0761599">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/cache-policy.test.jsx" timestamp="2026-11-30T05:43:14.471Z" hostname="DESKTOP-812BAG9" tests="11" failures="0" errors="0" skipped="0" time="2.2421279">
+        <testcase classname="src/tests/cache-policy.test.jsx" name="Medical list shows its cached patient before the API responds" time="0.685622">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="Nursing list shows its cached patient before the API responds" time="0.2158637">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="signos: displays cached data while the API is still pending, then revalidates" time="0.2487421">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="notas: displays cached data while the API is still pending, then revalidates" time="0.1603932">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="medicamentos: displays cached data while the API is still pending, then revalidates" time="0.2050947">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="valoración: displays cached data while the API is still pending, then revalidates" time="0.2321533">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="balance: displays cached data while the API is still pending, then revalidates" time="0.2627894">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="cuidados: displays cached data while the API is still pending, then revalidates" time="0.1766043">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="reuses an existing Medical/Studies resource before a delayed API response" time="0.0159155">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="expired entries wait for fresh data instead of displaying another old snapshot" time="0.0123127">
+        </testcase>
+        <testcase classname="src/tests/cache-policy.test.jsx" name="Administration displays its cached response immediately and replaces it after revalidation" time="0.0174617">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/configuration-audit.test.jsx" timestamp="2026-11-30T05:43:14.479Z" hostname="DESKTOP-812BAG9" tests="2" failures="0" errors="0" skipped="0" time="0.9246189">
+        <testcase classname="src/tests/configuration-audit.test.jsx" name="no guarda valores predeterminados si falla la consulta inicial de automatización" time="0.6979745">
+        </testcase>
+        <testcase classname="src/tests/configuration-audit.test.jsx" name="retira la lista temporal de usuarios cuando el servidor deniega el acceso" time="0.2216407">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/home-counters.test.jsx" timestamp="2026-11-30T05:43:14.484Z" hostname="DESKTOP-812BAG9" tests="3" failures="0" errors="0" skipped="0" time="1.204381">
+        <testcase classname="src/tests/home-counters.test.jsx" name="shows real counts and preserves them with a visible notice after a failed refresh" time="0.7990758">
+        </testcase>
+        <testcase classname="src/tests/home-counters.test.jsx" name="never invents zeros when the initial response fails or has an invalid shape" time="0.2178569">
+        </testcase>
+        <testcase classname="src/tests/home-counters.test.jsx" name="keeps successful statistics when only the studies request fails" time="0.1824026">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/medical-audit.test.jsx" timestamp="2026-11-30T05:43:14.489Z" hostname="DESKTOP-812BAG9" tests="22" failures="0" errors="0" skipped="0" time="4.9085596">
+        <testcase classname="src/tests/medical-audit.test.jsx" name="notes safety &gt; shows a safe load failure and recovers on refresh" time="0.7777713">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="notes safety &gt; rejects an empty form without posting" time="0.161653">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="prescription safety &gt; shows a safe load failure and recovers on refresh" time="0.2754256">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="prescription safety &gt; rejects an empty form without posting" time="0.1625689">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="vitals safety &gt; shows a safe load failure and recovers on refresh" time="0.2370335">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="vitals safety &gt; rejects an empty form without posting" time="0.1390141">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="diagnosis safety &gt; shows a safe load failure and recovers on refresh" time="0.2636089">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="diagnosis safety &gt; rejects an empty form without posting" time="0.1653605">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="lab safety &gt; shows a safe load failure and recovers on refresh" time="0.2415189">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="lab safety &gt; rejects an empty form without posting" time="0.1257349">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="imaging safety &gt; shows a safe load failure and recovers on refresh" time="0.2198533">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="imaging safety &gt; rejects an empty form without posting" time="0.1556488">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="history safety &gt; shows a safe load failure and recovers on refresh" time="0.7195281">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="history safety &gt; rejects an empty form without posting" time="0.4265344">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="preserves the note draft on failure and blocks concurrent submits" time="0.272392">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="rejects a partial prescription instead of dropping rows" time="0.1513011">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="rejects malformed vital numbers before posting" time="0.0827401">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="clears unsaved data when changing the selected patient" time="0.2402889">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="uses only a temporary cached copy after a failed refresh and recovers" time="0.0181004">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="does not apply a late request after unmount" time="0.005645">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="discards an earlier history response after a newer refresh" time="0.0328338">
+        </testcase>
+        <testcase classname="src/tests/medical-audit.test.jsx" name="never falls back to a cached history after permission denial" time="0.0232429">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/medical-pdf.test.js" timestamp="2026-11-30T05:43:14.507Z" hostname="DESKTOP-812BAG9" tests="3" failures="0" errors="0" skipped="0" time="0.1171239">
+        <testcase classname="src/tests/medical-pdf.test.js" name="downloads a PDF through the authenticated client without a token in its URL" time="0.0856555">
+        </testcase>
+        <testcase classname="src/tests/medical-pdf.test.js" name="rejects empty files and non-PDF responses" time="0.0136237">
+        </testcase>
+        <testcase classname="src/tests/medical-pdf.test.js" name="rejects empty files and non-PDF responses" time="0.0051336">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/monitoring.test.jsx" timestamp="2026-11-30T05:43:14.509Z" hostname="DESKTOP-812BAG9" tests="7" failures="0" errors="0" skipped="0" time="1.5858594">
+        <testcase classname="src/tests/monitoring.test.jsx" name="monitoring API and screen &gt; uses the API data array without an extra patients wrapper" time="0.0198201">
+        </testcase>
+        <testcase classname="src/tests/monitoring.test.jsx" name="monitoring API and screen &gt; shows a possible fall independently of missing vital readings and acknowledges it" time="0.5363123">
+        </testcase>
+        <testcase classname="src/tests/monitoring.test.jsx" name="switches loaded monitoring and errors between ES and EN without reloading data" time="0.5120003">
+        </testcase>
+        <testcase classname="src/tests/monitoring.test.jsx" name="translates all sensor states, units, dates and known API alerts" time="0.0106835">
+        </testcase>
+        <testcase classname="src/tests/monitoring.test.jsx" name="shows a cached patient immediately while checking for new readings" time="0.1929929">
+        </testcase>
+        <testcase classname="src/tests/monitoring.test.jsx" name="requests another patient page rather than downloading the full list" time="0.2959522">
+        </testcase>
+        <testcase classname="src/tests/monitoring.test.jsx" name="does not repopulate cache from an old session request after logout" time="0.0059834">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/nursing-audit.test.jsx" timestamp="2026-11-30T05:43:14.513Z" hostname="DESKTOP-812BAG9" tests="15" failures="0" errors="0" skipped="0" time="4.7149964">
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="signos: muestra fallo de consulta y permite recuperar el historial" time="1.1013581">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="notas: muestra fallo de consulta y permite recuperar el historial" time="0.3987013">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="medicamentos: muestra fallo de consulta y permite recuperar el historial" time="0.447678">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="valoración: muestra fallo de consulta y permite recuperar el historial" time="0.4066582">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="balance: muestra fallo de consulta y permite recuperar el historial" time="0.3845317">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="cuidados: muestra fallo de consulta y permite recuperar el historial" time="0.2669943">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="signos: formulario incompleto nunca hace POST" time="0.1723702">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="notas: formulario incompleto nunca hace POST" time="0.1573568">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="medicamentos: formulario incompleto nunca hace POST" time="0.1532214">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="valoración: formulario incompleto nunca hace POST" time="0.1747269">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="balance: formulario incompleto nunca hace POST" time="0.203988">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="cuidados: formulario incompleto nunca hace POST" time="0.1725418">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="signos vitales rechaza números parciales en lugar de truncarlos" time="0.1550255">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="cuidados conserva el borrador si falla el envío y no duplica una petición pendiente" time="0.2588753">
+        </testcase>
+        <testcase classname="src/tests/nursing-audit.test.jsx" name="una respuesta tardía de otro paciente no aparece bajo la atención nueva" time="0.252452">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/nursing-layout.test.jsx" timestamp="2026-11-30T05:43:14.527Z" hostname="DESKTOP-812BAG9" tests="5" failures="0" errors="0" skipped="0" time="2.6871974">
+        <testcase classname="src/tests/nursing-layout.test.jsx" name="blocks an empty assessment and rejects an out-of-range numeric pain score before sending" time="0.8286459">
+        </testcase>
+        <testcase classname="src/tests/nursing-layout.test.jsx" name="nursingAssessment keeps its history available and allows collapsing it without reloading" time="0.3077317">
+        </testcase>
+        <testcase classname="src/tests/nursing-layout.test.jsx" name="nursingFluidBalance keeps its history available and allows collapsing it without reloading" time="0.3090913">
+        </testcase>
+        <testcase classname="src/tests/nursing-layout.test.jsx" name="nursingCare keeps its history available and allows collapsing it without reloading" time="0.335102">
+        </testcase>
+        <testcase classname="src/tests/nursing-layout.test.jsx" name="selects a medication date with a calendar and preserves the existing API date format" time="0.9019466">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/nursing-recovery.test.jsx" timestamp="2026-11-30T05:43:14.534Z" hostname="DESKTOP-812BAG9" tests="2" failures="0" errors="0" skipped="0" time="0.9738182">
+        <testcase classname="src/tests/nursing-recovery.test.jsx" name="replaces a failed lazy screen with a safe notice and recovers on navigation" time="0.7618231">
+        </testcase>
+        <testcase classname="src/tests/nursing-recovery.test.jsx" name="hides clinical content while offline and restores the same unsent draft" time="0.2052656">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/patient-list-parity.test.jsx" timestamp="2026-11-30T05:43:14.538Z" hostname="DESKTOP-812BAG9" tests="7" failures="0" errors="0" skipped="0" time="4.7390386">
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="moves all patient groups together and returns to page one after server search" time="1.9977658">
+        </testcase>
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="revalidates a fresh cache on entry and after focus instead of keeping stale patients" time="0.3697999">
+        </testcase>
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="keeps census searches separate by area and resets the filtered area page" time="0.189925">
+        </testcase>
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="clinical lists discard stale snapshots and preserve shared API order (ineo_web_cache_medico_)" time="0.2857408">
+        </testcase>
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="clinical lists discard stale snapshots and preserve shared API order (ineo_web_cache_enfermeria_)" time="0.1329107">
+        </testcase>
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="ignores a late response from a previous patient search" time="1.3779754">
+        </testcase>
+        <testcase classname="src/tests/patient-list-parity.test.jsx" name="keeps the complete patient row when the account API returns patient as a name string" time="0.3789644">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl06-language.test.jsx" timestamp="2026-11-30T05:43:14.544Z" hostname="DESKTOP-812BAG9" tests="14" failures="0" errors="0" skipped="0" time="0.6283525">
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; cambia textos, fecha y moneda en la misma pantalla mediante los botones reales ES/EN" time="0.4368125">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; restaura inglés en una nueva sesión después de cerrar sesión y remontar la aplicación" time="0.140456">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; persiste también cambios de idioma hechos fuera del login" time="0.0034049">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; normaliza la preferencia almacenada en-US a en" time="0.0027903">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; normaliza la preferencia almacenada es-MX a es" time="0.002458">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; normaliza la preferencia almacenada incorrecto a es" time="0.0014959">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; normaliza la preferencia almacenada  a es" time="0.0048232">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; continúa traduciendo si el navegador bloquea la lectura y escritura de almacenamiento" time="0.0035291">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; conserva la fecha de calendario y utiliza el orden regional" time="0.0050854">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; localiza fechas y horas de estilo dateTime" time="0.0080992">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; localiza fechas y horas de estilo long" time="0.0030028">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; localiza fechas y horas de estilo longDateTime" time="0.0030863">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; localiza fechas y horas de estilo short" time="0.0038117">
+        </testcase>
+        <testcase classname="src/tests/pbl06-language.test.jsx" name="PBL-06-T1 — persistencia de idioma y formato regional &gt; formatea cantidades en es-MX/en-US sin confundir México con España" time="0.0024969">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl07-analytics-general.test.jsx" timestamp="2026-11-30T05:43:14.557Z" hostname="DESKTOP-812BAG9" tests="1" failures="0" errors="0" skipped="0" time="0.4681876">
+        <testcase classname="src/tests/pbl07-analytics-general.test.jsx" name="PBL-07 — Analytics general explicado &gt; presenta tarjetas y una gráfica con título, etiquetas, valores, unidad, periodo, leyenda y explicación" time="0.459228">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl08-met.test.js" timestamp="2026-11-30T05:43:14.559Z" hostname="DESKTOP-812BAG9" tests="5" failures="0" errors="0" skipped="0" time="0.0306162">
+        <testcase classname="src/tests/pbl08-met.test.js" name="PBL-08 vista MET operativa &gt; MetAnalyticsScreen sigue delegando en SparkAnalysisScreen con type met" time="0.0078755">
+        </testcase>
+        <testcase classname="src/tests/pbl08-met.test.js" name="PBL-08 vista MET operativa &gt; MetAnalyticsScreen integra el panel operativo sin afectar otros análisis" time="0.0017771">
+        </testcase>
+        <testcase classname="src/tests/pbl08-met.test.js" name="PBL-08 vista MET operativa &gt; MetOperationalPanel expone KPIs, pistas de decisión y detalle técnico" time="0.0019029">
+        </testcase>
+        <testcase classname="src/tests/pbl08-met.test.js" name="PBL-08 vista MET operativa &gt; i18n ES e EN incluyen claves operativas MET" time="0.010223">
+        </testcase>
+        <testcase classname="src/tests/pbl08-met.test.js" name="PBL-08 vista MET operativa &gt; backend registra MET dentro de los tipos Spark disponibles" time="0.0020983">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl15-i18n-validator.test.js" timestamp="2026-11-30T05:43:14.561Z" hostname="DESKTOP-812BAG9" tests="1" failures="0" errors="0" skipped="0" time="0.0643027">
+        <testcase classname="src/tests/pbl15-i18n-validator.test.js" name="PBL-15 — validador de traducciones &gt; reporta archivo, clave e idioma cuando falta una traducción" time="0.0558555">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl17-plain-language.test.js" timestamp="2026-11-30T05:43:14.563Z" hostname="DESKTOP-812BAG9" tests="2" failures="0" errors="0" skipped="0" time="0.0191481">
+        <testcase classname="src/tests/pbl17-plain-language.test.js" name="PBL-17 — terminología comprensible &gt; presenta nombres cotidianos en español" time="0.0086961">
+        </testcase>
+        <testcase classname="src/tests/pbl17-plain-language.test.js" name="PBL-17 — terminología comprensible &gt; mantiene el mismo criterio de lenguaje claro en inglés" time="0.0013552">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl21-nursing-assessment.test.jsx" timestamp="2026-11-30T05:43:14.567Z" hostname="DESKTOP-812BAG9" tests="2" failures="0" errors="0" skipped="0" time="3.4445623">
+        <testcase classname="src/tests/pbl21-nursing-assessment.test.jsx" name="PBL-21 — Valoración de Enfermería unificada &gt; muestra los datos anidados que devuelve la API en el historial" time="0.7318322">
+        </testcase>
+        <testcase classname="src/tests/pbl21-nursing-assessment.test.jsx" name="PBL-21 — Valoración de Enfermería unificada &gt; conserva consulta, campos, guardado e historial con textos del diseño común" time="2.7061739">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl22-fluid-balance.test.jsx" timestamp="2026-11-30T05:43:14.571Z" hostname="DESKTOP-812BAG9" tests="3" failures="0" errors="0" skipped="0" time="1.3744401">
+        <testcase classname="src/tests/pbl22-fluid-balance.test.jsx" name="PBL-22 - Balance hídrico &gt; distingue visualmente entradas, salidas y balance neto" time="0.6158751">
+        </testcase>
+        <testcase classname="src/tests/pbl22-fluid-balance.test.jsx" name="PBL-22 - Balance hídrico &gt; calcula los totales mientras se capturan los datos" time="0.2836049">
+        </testcase>
+        <testcase classname="src/tests/pbl22-fluid-balance.test.jsx" name="PBL-22 - Balance hídrico &gt; conserva el envío y la recarga del historial" time="0.4634324">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl28-react-testing-library.test.jsx" timestamp="2026-11-30T05:43:14.574Z" hostname="DESKTOP-812BAG9" tests="6" failures="0" errors="0" skipped="0" time="1.5357265">
+        <testcase classname="src/tests/pbl28-react-testing-library.test.jsx" name="PBL-28 — componentes, eventos, servicios simulados e i18n con RTL &gt; muestra el estado de carga" time="0.4247131">
+        </testcase>
+        <testcase classname="src/tests/pbl28-react-testing-library.test.jsx" name="PBL-28 — componentes, eventos, servicios simulados e i18n con RTL &gt; representa un resultado exitoso" time="0.2349089">
+        </testcase>
+        <testcase classname="src/tests/pbl28-react-testing-library.test.jsx" name="PBL-28 — componentes, eventos, servicios simulados e i18n con RTL &gt; muestra el estado vacío y permite actualizar" time="0.4247931">
+        </testcase>
+        <testcase classname="src/tests/pbl28-react-testing-library.test.jsx" name="PBL-28 — componentes, eventos, servicios simulados e i18n con RTL &gt; muestra un error accionable y permite reintentar" time="0.2493264">
+        </testcase>
+        <testcase classname="src/tests/pbl28-react-testing-library.test.jsx" name="PBL-28 — componentes, eventos, servicios simulados e i18n con RTL &gt; traduce la interfaz en es sin mostrar claves técnicas" time="0.1116172">
+        </testcase>
+        <testcase classname="src/tests/pbl28-react-testing-library.test.jsx" name="PBL-28 — componentes, eventos, servicios simulados e i18n con RTL &gt; traduce la interfaz en en sin mostrar claves técnicas" time="0.0797616">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" timestamp="2026-11-30T05:43:14.577Z" hostname="DESKTOP-812BAG9" tests="12" failures="0" errors="0" skipped="0" time="15.3006334">
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-001 — Valoración de Enfermería (completar y validar) &gt; muestra campos, permite completar con teclado y conserva patrón unificado" time="4.3216372">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-001 — Valoración de Enfermería (completar y validar) &gt; muestra error de servicio sin borrar datos válidos ya capturados" time="3.4248587">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-001 — Valoración de Enfermería (completar y validar) &gt; navegación y botones secundarios siguen el patrón unificado" time="0.2545825">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-002 — Balance hídrico (entradas/salidas y totales) &gt; calcula totales correctos con valores positivos, cero y límite" time="0.2894476">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-002 — Balance hídrico (entradas/salidas y totales) &gt; acepta cero y valores límite sin borrar datos válidos en error" time="0.3932708">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-002 — Balance hídrico (entradas/salidas y totales) &gt; distingue visualmente entradas, salidas y balance neto" time="0.1224419">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-003 — Cuidados de Enfermería (crear / mensajes consistentes) &gt; permite crear cuidado sintético y muestra mensajes consistentes" time="4.8019335">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-003 — Cuidados de Enfermería (crear / mensajes consistentes) &gt; conserva datos al fallar el guardado (no pérdida silenciosa)" time="1.177302">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-003 — Cuidados de Enfermería (crear / mensajes consistentes) &gt; botones de recarga y guardar están presentes y con etiquetas consistentes" time="0.179527">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-004 — Analytics (gráfica + tabla equivalente) &gt; título, periodo, etiquetas, valores, unidades y tabla coinciden" time="0.1930159">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-004 — Analytics (gráfica + tabla equivalente) &gt; mantiene valores conocidos y unidades en tabla y gráfica" time="0.1097745">
+        </testcase>
+        <testcase classname="src/tests/pbl29-uit-enfermeria-analytics.test.jsx" name="CP-UIT-004 — Analytics (gráfica + tabla equivalente) &gt; estado vacío se comunica de forma clara" time="0.0227391">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl32-patient-reactivation.test.jsx" timestamp="2026-11-30T05:43:14.696Z" hostname="DESKTOP-812BAG9" tests="2" failures="0" errors="0" skipped="0" time="2.3154874">
+        <testcase classname="src/tests/pbl32-patient-reactivation.test.jsx" name="Registro y reactivación de pacientes existentes &gt; busca un expediente previo y abre su edición para crear una nueva atención" time="1.4712336">
+        </testcase>
+        <testcase classname="src/tests/pbl32-patient-reactivation.test.jsx" name="Registro y reactivación de pacientes existentes &gt; impide iniciar otra atención desde el buscador si el paciente ya está activo" time="0.8336186">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl33-user-registration.test.jsx" timestamp="2026-11-30T05:43:14.700Z" hostname="DESKTOP-812BAG9" tests="4" failures="0" errors="0" skipped="0" time="7.8992448">
+        <testcase classname="src/tests/pbl33-user-registration.test.jsx" name="Alta de usuarios &gt; recorta el usuario, guarda el rol y muestra el alta sin depender de otra consulta" time="2.8986943">
+        </testcase>
+        <testcase classname="src/tests/pbl33-user-registration.test.jsx" name="Alta de usuarios &gt; explica el límite de bcrypt antes de enviar una contraseña demasiado larga" time="1.3495762">
+        </testcase>
+        <testcase classname="src/tests/pbl33-user-registration.test.jsx" name="Edición de usuarios &gt; carga los datos, actualiza el usuario y conserva su contraseña si se deja vacía" time="1.5522737">
+        </testcase>
+        <testcase classname="src/tests/pbl33-user-registration.test.jsx" name="Cambio voluntario de contraseña &gt; solo incluye contraseña si se activa explícitamente el cambio" time="2.0911038">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/pbl34-admin-patient-service.test.js" timestamp="2026-11-30T05:43:14.705Z" hostname="DESKTOP-812BAG9" tests="2" failures="0" errors="0" skipped="0" time="0.0212159">
+        <testcase classname="src/tests/pbl34-admin-patient-service.test.js" name="Administrative patient API flow &gt; loads, creates, and edits through the attention-aware administrative routes" time="0.0133535">
+        </testcase>
+        <testcase classname="src/tests/pbl34-admin-patient-service.test.js" name="Administrative patient API flow &gt; searches existing records through the authenticated patient lookup route" time="0.002264">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/project-structure.test.js" timestamp="2026-11-30T05:43:14.708Z" hostname="DESKTOP-812BAG9" tests="10" failures="0" errors="0" skipped="0" time="0.0410243">
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir src/main.jsx" time="0.0064383">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir src/router/AppRouter.jsx" time="0.0022962">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir src/context/AuthContext.jsx" time="0.0021329">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir src/context/PatientContext.jsx" time="0.0032348">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir el módulo src/pages/administrativo" time="0.0026313">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir el módulo src/pages/enfermeria" time="0.0021204">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir el módulo src/pages/medico" time="0.0015122">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir el módulo src/pages/estudios" time="0.0011115">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe conservar la configuración de la API" time="0.0055614">
+        </testcase>
+        <testcase classname="src/tests/project-structure.test.js" name="Estructura principal de INEO Web &gt; debe incluir rutas protegidas" time="0.0030271">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint1-joel.test.js" timestamp="2026-11-30T05:43:14.719Z" hostname="DESKTOP-812BAG9" tests="3" failures="0" errors="0" skipped="0" time="0.0281636">
+        <testcase classname="src/tests/sprint1-joel.test.js" name="Tareas de Joel del Sprint 1 &gt; PBL-01-T2 registra el panel y los cuatro módulos Spark" time="0.0074503">
+        </testcase>
+        <testcase classname="src/tests/sprint1-joel.test.js" name="Tareas de Joel del Sprint 1 &gt; PBL-04-T2 presenta estados con acciones de recuperación" time="0.0022705">
+        </testcase>
+        <testcase classname="src/tests/sprint1-joel.test.js" name="Tareas de Joel del Sprint 1 &gt; PBL-05-T3 mantiene las claves Spark equivalentes en ambos idiomas" time="0.0112588">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint10-contract-sit.test.js" timestamp="2026-11-30T05:43:14.723Z" hostname="DESKTOP-812BAG9" tests="1" failures="0" errors="0" skipped="1" time="0">
+        <testcase classname="src/tests/sprint10-contract-sit.test.js" name="PBL-30 SIT React client - Flask - MongoDB &gt; logs in and consumes patients, studies, Analytics and all Spark types" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint2-joel.test.jsx" timestamp="2026-11-30T05:43:14.727Z" hostname="DESKTOP-812BAG9" tests="5" failures="0" errors="0" skipped="0" time="1.6421106">
+        <testcase classname="src/tests/sprint2-joel.test.jsx" name="PBL-03 — flujo clínico Spark &gt; muestra resultados reales al completar el análisis" time="0.4703422">
+        </testcase>
+        <testcase classname="src/tests/sprint2-joel.test.jsx" name="PBL-03 — flujo clínico Spark &gt; permite ejecutar y comunica pendiente o procesamiento" time="0.2420191">
+        </testcase>
+        <testcase classname="src/tests/sprint2-joel.test.jsx" name="PBL-03 — flujo clínico Spark &gt; presenta un fallo previo y permite volver a ejecutar" time="0.2706994">
+        </testcase>
+        <testcase classname="src/tests/sprint2-joel.test.jsx" name="PBL-23 — diseño de Cuidados de Enfermería &gt; conserva consulta, captura, estados y guardado con componentes responsivos" time="0.4362241">
+        </testcase>
+        <testcase classname="src/tests/sprint2-joel.test.jsx" name="PBL-23 — diseño de Cuidados de Enfermería &gt; muestra un error recuperable cuando falla el historial" time="0.2108662">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint7-jaime.test.js" timestamp="2026-11-30T05:43:14.739Z" hostname="DESKTOP-812BAG9" tests="3" failures="0" errors="0" skipped="0" time="0.0278099">
+        <testcase classname="src/tests/sprint7-jaime.test.js" name="Entrega corregida de Jaime para Sprint 7 &gt; PBL-03-T3 conserva el flujo ejecutar, consultar estado y cargar resultado" time="0.0141246">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jaime.test.js" name="Entrega corregida de Jaime para Sprint 7 &gt; PBL-03-T4 integra pendiente, procesamiento, completado y fallo" time="0.0022916">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jaime.test.js" name="Entrega corregida de Jaime para Sprint 7 &gt; PBL-04-T1 mantiene acciones para estados vacíos, sin conexión y fallo" time="0.0026615">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint7-jesus-routes.test.jsx" timestamp="2026-11-30T05:43:14.744Z" hostname="DESKTOP-812BAG9" tests="10" failures="0" errors="0" skipped="0" time="2.7284468">
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; admin abre directamente /admin/spark sin redirección" time="0.5577697">
+            <system-err>
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkDashboard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; admin abre directamente /admin/spark/analytics sin redirección" time="0.4984327">
+            <system-err>
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; admin abre directamente /admin/spark/met sin redirección" time="0.374895">
+            <system-err>
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; admin abre directamente /admin/spark/clinical sin redirección" time="0.4195636">
+            <system-err>
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; admin abre directamente /admin/spark/unsupervised sin redirección" time="0.4062204">
+            <system-err>
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+An update to SparkAnalysisScreen inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; sin sesión envía al acceso" time="0.1993966">
+            <system-err>
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() =&gt; {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="PBL-01-T3 — rutas reales y control de acceso &gt; un médico no accede al módulo de administración" time="0.052244">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="Módulos visibles por rol &gt; administrativo ve gestión administrativa y análisis, sin módulos clínicos ni configuración" time="0.0041649">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="Módulos visibles por rol &gt; administrador conserva los módulos completos y análisis" time="0.0040352">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-routes.test.jsx" name="Módulos visibles por rol &gt; administrativo puede entrar a análisis, pero no a enfermería ni configuración" time="0.2018082">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint7-jesus-screen.test.jsx" timestamp="2026-11-30T05:43:14.763Z" hostname="DESKTOP-812BAG9" tests="10" failures="0" errors="0" skipped="0" time="1.5398544">
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-04-T3 — estados y acciones visibles de Spark &gt; sin ejecutar permite iniciar el trabajo y muestra procesamiento" time="0.4208454">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-04-T3 — estados y acciones visibles de Spark &gt; un resultado vacío ofrece actualizar y vuelve a consultar la API" time="0.1653583">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-04-T3 — estados y acciones visibles de Spark &gt; sin conexión muestra una acción de reintento que recupera la vista" time="0.126969">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-04-T3 — estados y acciones visibles de Spark &gt; un trabajo fallido permite ejecutarlo de nuevo" time="0.1120294">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-04-T3 — estados y acciones visibles de Spark &gt; un trabajo en ejecución muestra progreso y botón para actualizar" time="0.1284991">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-05-T4 — pantalla Spark completa en español e inglés &gt; traduce título, botones, mensajes, secciones y etiquetas dinámicas sin claves técnicas" time="0.2281697">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-05-T4 — pantalla Spark completa en español e inglés &gt; traduce los mensajes de estado y sus acciones al cambiar de idioma" time="0.0963374">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="PBL-13-T5 — imagen sintética del contrato &gt; descarga y representa una imagen autenticada mediante sparkService" time="0.0809118">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="Sprint 8 — ciclo de vida de las imágenes del contrato &gt; libera una imagen cuya descarga termina después de salir de la pantalla" time="0.0929388">
+        </testcase>
+        <testcase classname="src/tests/sprint7-jesus-screen.test.jsx" name="Sprint 8 — ciclo de vida de las imágenes del contrato &gt; libera las imágenes ya cargadas al salir de la pantalla" time="0.0762843">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint7-zahid.test.jsx" timestamp="2026-11-30T05:43:14.777Z" hostname="DESKTOP-812BAG9" tests="8" failures="0" errors="0" skipped="0" time="0.1969791">
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; traduce todas las claves estáticas y dinámicas de Spark" time="0.0195816">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; renderiza etiquetas y medidas reales en es" time="0.1339602">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; renderiza etiquetas y medidas reales en en" time="0.0168798">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; consume las rutas y formatos de analytics" time="0.0031684">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; consume las rutas y formatos de met" time="0.0009462">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; consume las rutas y formatos de clinical" time="0.0069712">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; consume las rutas y formatos de unsupervised" time="0.0018823">
+        </testcase>
+        <testcase classname="src/tests/sprint7-zahid.test.jsx" name="Sprint 7 — Zahid: PBL-05-T5 y contrato consumidor Spark &gt; propaga errores de API para que la pantalla permita reintentar" time="0.0033382">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint9-network.test.js" timestamp="2026-11-30T05:43:14.783Z" hostname="DESKTOP-812BAG9" tests="4" failures="0" errors="0" skipped="0" time="0.1841375">
+        <testcase classname="src/tests/sprint9-network.test.js" name="PBL-25 rejects clinical writes before the adapter when offline" time="0.0322357">
+        </testcase>
+        <testcase classname="src/tests/sprint9-network.test.js" name="PBL-25 cannot synchronize the previous account preference with another account token" time="0.0052115">
+        </testcase>
+        <testcase classname="src/tests/sprint9-network.test.js" name="PBL-25 discards a clinical response that finishes after the session changes" time="0.0794851">
+        </testcase>
+        <testcase classname="src/tests/sprint9-network.test.js" name="PBL-25 does not expire a new session when an older request returns 401" time="0.0614581">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint9-worker.test.js" timestamp="2026-11-30T05:43:14.787Z" hostname="DESKTOP-812BAG9" tests="1" failures="0" errors="0" skipped="0" time="0.0241712">
+        <testcase classname="src/tests/sprint9-worker.test.js" name="PBL-25 static shell &gt; never intercepts API, credentials, mutations, external or unknown assets" time="0.0175177">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/sprint9-zahid.test.jsx" timestamp="2026-11-30T05:43:14.789Z" hostname="DESKTOP-812BAG9" tests="10" failures="0" errors="0" skipped="0" time="1.2274143">
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-11 &gt; shows generation, source freshness and calendar period in both languages" time="0.4282132">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-11 &gt; does not invent dates for historical or empty results" time="0.0303157">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-25 &gt; coalesces language only, keeps no clinical payload and synchronizes after reconnection" time="0.0093827">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-25 &gt; retains failed network operations for an explicit safe retry" time="0.0090696">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-25 &gt; expires, rejects tampering, isolates accounts and clears unauthorized work" time="0.0199582">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-25 &gt; serializes concurrent synchronization and preserves a newer preference" time="0.0019239">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-25 &gt; uses online memory only and removes legacy persistent clinical entries" time="0.0098593">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="PBL-25 &gt; hides clinical children offline and lets the user queue a translated preference" time="0.2289605">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="Language selector placement &gt; keeps only ES / EN on the online login without the global toolbar" time="0.1963771">
+        </testcase>
+        <testcase classname="src/tests/sprint9-zahid.test.jsx" name="Language selector placement &gt; changes and synchronizes the language from the sidebar" time="0.2867535">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/studies-audit.test.jsx" timestamp="2026-11-30T05:43:14.793Z" hostname="DESKTOP-812BAG9" tests="7" failures="0" errors="0" skipped="0" time="2.3515054">
+        <testcase classname="src/tests/studies-audit.test.jsx" name="recovers after a safe connection failure using the header icon" time="1.0490006">
+        </testcase>
+        <testcase classname="src/tests/studies-audit.test.jsx" name="recovers after a safe connection failure using the header icon" time="0.2486953">
+        </testcase>
+        <testcase classname="src/tests/studies-audit.test.jsx" name="recovers after a safe connection failure using the header icon" time="0.1713125">
+        </testcase>
+        <testcase classname="src/tests/studies-audit.test.jsx" name="keeps the draft and shows only the cached connection card on a failed reload" time="0.2399509">
+        </testcase>
+        <testcase classname="src/tests/studies-audit.test.jsx" name="keeps the draft and shows only the cached connection card on a failed reload" time="0.2256153">
+        </testcase>
+        <testcase classname="src/tests/studies-audit.test.jsx" name="offers an authenticated PDF download without a blocked embedded frame" time="0.1508424">
+        </testcase>
+        <testcase classname="src/tests/studies-audit.test.jsx" name="retries the same attachment after a connection failure using refresh" time="0.2584826">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/study-request-safety.test.jsx" timestamp="2026-11-30T05:43:14.797Z" hostname="DESKTOP-812BAG9" tests="18" failures="0" errors="0" skipped="0" time="0.9202754">
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for view &gt; does not send an authenticated request for invalid exam ID ../../auth/logout" time="0.2530918">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for view &gt; does not send an authenticated request for invalid exam ID //other.example/path" time="0.0284642">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for view &gt; does not send an authenticated request for invalid exam ID 1?type=GABINETE" time="0.0329363">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for view &gt; does not send an authenticated request for invalid exam ID -1" time="0.0306081">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for view &gt; does not send an authenticated request for invalid exam ID 0" time="0.0211094">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for view &gt; continues loading the same endpoint for a valid numeric exam" time="0.1314238">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for edit &gt; does not send an authenticated request for invalid exam ID ../../auth/logout" time="0.0192573">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for edit &gt; does not send an authenticated request for invalid exam ID //other.example/path" time="0.0289725">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for edit &gt; does not send an authenticated request for invalid exam ID 1?type=GABINETE" time="0.0322456">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for edit &gt; does not send an authenticated request for invalid exam ID -1" time="0.0164052">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for edit &gt; does not send an authenticated request for invalid exam ID 0" time="0.0115682">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for edit &gt; continues loading the same endpoint for a valid numeric exam" time="0.1058499">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for upload &gt; does not send an authenticated request for invalid exam ID ../../auth/logout" time="0.0195796">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for upload &gt; does not send an authenticated request for invalid exam ID //other.example/path" time="0.031828">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for upload &gt; does not send an authenticated request for invalid exam ID 1?type=GABINETE" time="0.0317549">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for upload &gt; does not send an authenticated request for invalid exam ID -1" time="0.0320535">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for upload &gt; does not send an authenticated request for invalid exam ID 0" time="0.0167076">
+        </testcase>
+        <testcase classname="src/tests/study-request-safety.test.jsx" name="Study request safety for upload &gt; continues loading the same endpoint for a valid numeric exam" time="0.0680787">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/uat-history-timezone.test.js" timestamp="2026-11-30T05:43:14.810Z" hostname="DESKTOP-812BAG9" tests="5" failures="0" errors="0" skipped="0" time="0.1177194">
+        <testcase classname="src/tests/uat-history-timezone.test.js" name="Clinical history uses Mexico time exactly once &gt; renders 2026-10-29T18:30:00 as 12 30 in Mexico" time="0.0938877">
+        </testcase>
+        <testcase classname="src/tests/uat-history-timezone.test.js" name="Clinical history uses Mexico time exactly once &gt; renders 2026-10-29T18:30:00Z as 12 30 in Mexico" time="0.0036077">
+        </testcase>
+        <testcase classname="src/tests/uat-history-timezone.test.js" name="Clinical history uses Mexico time exactly once &gt; renders 2026-10-29T18:30:00+00:00 as 12 30 in Mexico" time="0.0028245">
+        </testcase>
+        <testcase classname="src/tests/uat-history-timezone.test.js" name="Clinical history uses Mexico time exactly once &gt; renders 2026-10-29T12:30:00-06:00 as 12 30 in Mexico" time="0.0041518">
+        </testcase>
+        <testcase classname="src/tests/uat-history-timezone.test.js" name="Clinical history uses Mexico time exactly once &gt; keeps calendar-only dates and handles invalid values" time="0.0056976">
+        </testcase>
+    </testsuite>
+</testsuites>
+

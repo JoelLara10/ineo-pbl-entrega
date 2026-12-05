@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="29.702" timestamp="2026-12-02T13:12:11.887387-06:00" hostname="311f644e4019"><testcase classname="qa.sprint-12.zahid.test_candidate" name="test_spark_duplicate" time="29.395" /></testsuite></testsuites>

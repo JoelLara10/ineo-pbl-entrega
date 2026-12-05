@@ -4066,5 +4066,29 @@
     "type": "Secret Keyword",
     "hashed_secret": "ae2450117a3720057bdee4b39a3208b229ab1e1e",
     "reason": "Dato sintetico de test o demo local; nunca usar en produccion"
+  },
+  {
+    "file": "evidence/sprint-12/zahid/CP-S12-IAC-04-limpieza-a.log",
+    "type": "Hex High Entropy String",
+    "hashed_secret": "399199ec915bf75f385669eb832c700a1b057bf3",
+    "reason": "SHA de version o checksum de evidencia; no es credencial"
+  },
+  {
+    "file": "evidence/sprint-12/zahid/CP-S12-IAC-04-limpieza-b.log",
+    "type": "Hex High Entropy String",
+    "hashed_secret": "2ef116c68a7132841910375a1a992e40ad0a1e3e",
+    "reason": "SHA de version o checksum de evidencia; no es credencial"
+  },
+  {
+    "file": "qa/sprint-12/zahid/test_candidate.py",
+    "type": "Secret Keyword",
+    "hashed_secret": "ae2450117a3720057bdee4b39a3208b229ab1e1e",
+    "reason": "Dato sintetico de test o demo local; nunca usar en produccion"
+  },
+  {
+    "file": ".github/workflows/pbl14-spark-mongo.yml",
+    "type": "Secret Keyword",
+    "hashed_secret": "f86962bc539cecb5aaa3a2b00c3a69ca3f0ce021",
+    "reason": "Dato sintetico de test o demo local; nunca usar en produccion"
   }
 ]

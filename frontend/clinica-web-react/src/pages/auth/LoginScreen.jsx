@@ -10,8 +10,10 @@ const LoginScreen = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [validationError, setValidationError] = useState(false);
   const { login } = useAuth();
 
   const changeLanguage = (lng) => {
@@ -20,10 +22,12 @@ const LoginScreen = () => {
 
   const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
+      setValidationError(true);
       setErrorMsg(t('login.errorEmptyFields'));
       return;
     }
     setLoading(true);
+    setValidationError(false);
     setErrorMsg('');
     const result = await login(username, password);
     setLoading(false);
@@ -31,6 +35,9 @@ const LoginScreen = () => {
   };
 
   const currentLang = i18n.language;
+  const usernameInvalid = validationError && !username.trim();
+  const passwordInvalid = validationError && !password.trim();
+  const errorDescription = errorMsg ? 'login-error' : undefined;
 
   return (
     <div className="login-container">
@@ -63,15 +70,20 @@ const LoginScreen = () => {
 
       {/* Form */}
       <div className="form-container">
-        <div className="input-group">
+        <div className={`input-group${focusedField === 'username' ? ' input-group-focused' : ''} ${usernameInvalid ? 'input-group-invalid' : ''}`}>
           <FiUser size={22} color="#667eea" />
           <input
             className="input"
             placeholder={t('login.username')}
+            aria-label={t('login.username')}
+            aria-invalid={usernameInvalid}
+            aria-describedby={usernameInvalid ? errorDescription : undefined}
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => { setUsername(e.target.value); if (validationError) { setValidationError(false); setErrorMsg(''); } }}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
             name="ineo-login-username"
+            onFocus={() => setFocusedField('username')}
+            onBlur={() => setFocusedField(null)}
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
@@ -79,26 +91,34 @@ const LoginScreen = () => {
           />
         </div>
 
-        <div className="input-group">
+        <div className={`input-group${focusedField === 'password' ? ' input-group-focused' : ''} ${passwordInvalid ? 'input-group-invalid' : ''}`}>
           <FiLock size={22} color="#667eea" />
           <input
             className="input"
             placeholder={t('login.password')}
+            aria-label={t('login.password')}
+            aria-invalid={passwordInvalid}
+            aria-describedby={passwordInvalid ? errorDescription : undefined}
             type={showPassword ? 'text' : 'password'}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => { setPassword(e.target.value); if (validationError) { setValidationError(false); setErrorMsg(''); } }}
             onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
             name="ineo-login-password"
+            onFocus={() => setFocusedField('password')}
+            onBlur={() => setFocusedField(null)}
             autoComplete="new-password"
             spellCheck={false}
             disabled={loading}
           />
-          <button className="eye-btn" onClick={() => setShowPassword(!showPassword)} type="button">
+          <button className="eye-btn" onClick={() => setShowPassword(!showPassword)} type="button"
+            aria-label={showPassword ? t('login.hideCredential') : t('login.showCredential')}
+            aria-pressed={showPassword}
+            aria-pressed={showPassword}>
             {showPassword ? <FiEyeOff size={22} color="#a0aec0" /> : <FiEye size={22} color="#a0aec0" />}
           </button>
         </div>
 
-        {errorMsg && <p className="error-text">{errorMsg}</p>}
+        {errorMsg && <p id="login-error" className="error-text" role="alert" aria-live="assertive" aria-atomic="true">{errorMsg}</p>}
 
         <button className={`login-btn ${loading ? 'disabled' : ''}`} onClick={handleLogin} disabled={loading}>
           {loading ? (

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="16" failures="0" errors="0" time="1.3120012">
+    <testsuite name="src/pages/spark/SparkAnalysisScreen.test.jsx" timestamp="2026-11-30T00:20:25.727Z" hostname="DESKTOP-N6EERLJ" tests="9" failures="0" errors="0" skipped="0" time="0.5118532">
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el estado sin ejecutar y permite ejecutar" time="0.1731571">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el estado sin datos cuando la ejecución terminó vacía" time="0.0467443">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra un mensaje de conexión cuando la API no responde" time="0.0404101">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el estado de procesamiento" time="0.0222132">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra el fallo y permite volver a ejecutar" time="0.0599094">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; muestra los resultados cuando existen datos" time="0.0525207">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; permite regresar al panel de Analytics" time="0.0336402">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; bloquea ejecuciones duplicadas mientras el POST sigue pendiente" time="0.0527289">
+        </testcase>
+        <testcase classname="src/pages/spark/SparkAnalysisScreen.test.jsx" name="SparkAnalysisScreen — PBL-04 &gt; consulta un trabajo pendiente incluso con running=false y carga su resultado al terminar" time="0.0283301">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/spark/__tests__/Sprint9Joel.test.jsx" timestamp="2026-11-30T00:20:25.732Z" hostname="DESKTOP-N6EERLJ" tests="7" failures="0" errors="0" skipped="0" time="0.800148">
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="Sprint 9 - PBL-09 &gt; muestra valor, unidad, nivel textual y contexto clínico accesible" time="0.3970822">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="Sprint 9 - PBL-16 &gt; carga las vistas pesadas por demanda con un fallback visible" time="0.0302129">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; recognizes temp and leaves unknown measures unclassified" time="0.0772288">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; does not invent values for missing or zero-count metrics" time="0.0038041">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; positions range markers using the observed values and preserves unknown dates" time="0.0186219">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 real API regressions &gt; renders real chronological trends, units and selected-language dates" time="0.1334">
+        </testcase>
+        <testcase classname="src/pages/spark/__tests__/Sprint9Joel.test.jsx" name="PBL-09 captured HTTP contract &gt; renders the synthetic response captured from authenticated API and real Spark" time="0.1374331">
+        </testcase>
+    </testsuite>
+</testsuites>
