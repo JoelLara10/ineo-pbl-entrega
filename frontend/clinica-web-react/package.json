@@ -46,6 +46,8 @@
     "picomatch": "file:vendor/picomatch-guarded"
   },
   "overrides": {
-    "picomatch": "$picomatch"
+    "picomatch": "$picomatch",
+    "glob": "15.0.0",
+    "minimatch": "11.0.10"
   }
 }
