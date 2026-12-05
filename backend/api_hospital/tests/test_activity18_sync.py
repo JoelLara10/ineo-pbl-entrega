@@ -1,12 +1,12 @@
 import pytest
-from testing.credentials import TEST_USER_PASSWORD
+from testing.credentials import TEST_USER_LOGIN
 
 URL = '/api/v1/appointments/1/nursing-notes'
 
 
 def login(client, role='enfermeria'):
     result = client.post('/api/v1/auth/login', json={
-        'username': role + '.test', 'password': TEST_USER_PASSWORD
+        'username': role + '.test', 'password': TEST_USER_LOGIN
     })
     assert result.status_code == 200
     return {'Authorization': 'Bearer ' + result.get_json()['token']}

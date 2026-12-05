@@ -13,9 +13,9 @@ def wait(browser):
 
 
 def login(browser, password=None):
-    expected_password = os.environ.get('INEO_TEST_USER_PASSWORD')
+    expected_password = os.environ.get('INEO_TEST_LOGIN')
     if not expected_password:
-        raise RuntimeError('Define INEO_TEST_USER_PASSWORD para el servidor sintético')
+        raise RuntimeError('Define INEO_TEST_LOGIN para el servidor sintético')
     password = password or expected_password
     browser.get(browser.demo_url + '/login')
     wait(browser).until(EC.visibility_of_element_located((By.NAME, 'ineo-login-username'))).send_keys('enfermeria.test')

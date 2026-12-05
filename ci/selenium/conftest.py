@@ -15,7 +15,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 
 ROOT = Path(__file__).resolve().parents[2]
-os.environ.setdefault('INEO_TEST_USER_PASSWORD', secrets.token_urlsafe(24))
+os.environ.setdefault('INEO_TEST_LOGIN', secrets.token_urlsafe(24))
 
 
 def free_port():

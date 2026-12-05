@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 import pytest
-from testing.credentials import TEST_USER_PASSWORD
+from testing.credentials import TEST_USER_LOGIN
 from jsonschema import ValidationError
 
 from tests.test_spark_contract import CONTRACT, validate
@@ -11,7 +11,7 @@ from tests.test_spark_contract import CONTRACT, validate
 @pytest.fixture
 def session_headers(client):
     response = client.post('/api/v1/auth/login', json={
-        'username': 'admin.test', 'password': TEST_USER_PASSWORD})
+        'username': 'admin.test', 'password': TEST_USER_LOGIN})
     assert response.status_code == 200
     validate('auth_login', response.json)
     return {'Authorization': 'Bearer ' + response.json['token']}
@@ -58,7 +58,7 @@ def test_login_negative_contract(client, payload, code):
 
 def test_login_contract_rejects_token_type_change(client):
     response = client.post('/api/v1/auth/login', json={
-        'username': 'admin.test', 'password': TEST_USER_PASSWORD})
+        'username': 'admin.test', 'password': TEST_USER_LOGIN})
     assert response.status_code == 200
     validate('auth_login', response.json)
     with pytest.raises(ValidationError):

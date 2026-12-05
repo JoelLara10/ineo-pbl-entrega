@@ -13,7 +13,7 @@ describe.skipIf(process.env.RUN_CONTRACT_SIT !== '1')('PBL-30 SIT React client -
 
   it('logs in and consumes patients, studies, Analytics and all Spark types', async () => {
     const login = await api.post('/auth/login', {
-      username: 'admin.test', password: process.env.INEO_TEST_USER_PASSWORD,
+      username: 'admin.test', password: process.env.INEO_TEST_LOGIN,
     });
     expect(login.status).toBe(200);
     expect(login.data.token).toBeTypeOf('string');

@@ -5,8 +5,8 @@ from functools import lru_cache
 
 import bcrypt
 
-TEST_USER_PASSWORD = os.environ.setdefault(
-    "INEO_TEST_USER_PASSWORD", secrets.token_urlsafe(24)
+TEST_USER_LOGIN = os.environ.setdefault(
+    "INEO_TEST_LOGIN", secrets.token_urlsafe(24)
 )
 
 
@@ -14,5 +14,5 @@ TEST_USER_PASSWORD = os.environ.setdefault(
 def test_user_password_hash():
     """Hash the per-process synthetic password once with production-grade cost."""
     return bcrypt.hashpw(
-        TEST_USER_PASSWORD.encode("utf-8"), bcrypt.gensalt(rounds=12)
+        TEST_USER_LOGIN.encode("utf-8"), bcrypt.gensalt(rounds=12)
     )

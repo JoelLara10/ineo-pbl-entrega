@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
-from testing.credentials import TEST_USER_PASSWORD
+from testing.credentials import TEST_USER_LOGIN
 from jsonschema import Draft202012Validator, FormatChecker
 from middleware.auth_middleware import generate_token
 from pymongo.errors import ConnectionFailure
@@ -173,7 +173,7 @@ def test_partial_source_no_sensitive_fields(isolated_database):
 
 
 def test_auth_patients_studies_analytics_contract(client):
-    response = client.post('/api/v1/auth/login', json={'username': 'admin.test', 'password': TEST_USER_PASSWORD})
+    response = client.post('/api/v1/auth/login', json={'username': 'admin.test', 'password': TEST_USER_LOGIN})
     assert response.status_code == 200
     validate('auth_login', response.json)
     auth = {'Authorization': 'Bearer ' + response.json['token']}

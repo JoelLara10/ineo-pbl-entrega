@@ -45,7 +45,7 @@ jobs:
           MONGO_URI: mongodb://127.0.0.1:${{ job.services.mongo.ports[27017] }}/
         run: |
           export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-          export INEO_TEST_USER_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          export INEO_TEST_LOGIN="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
           python -m testing.seed
           python -u - <<'PY'
           import json
@@ -75,7 +75,7 @@ jobs:
           def login(role):
               response = client.post('/api/v1/auth/login', json={
                   'username': role + '.test',
-                  'password': os.environ['INEO_TEST_USER_PASSWORD'],
+                  'password': os.environ['INEO_TEST_LOGIN'],
               })
               assert response.status_code == 200, (role, response.status_code)
               return {'Authorization': 'Bearer ' + response.json['token']}
