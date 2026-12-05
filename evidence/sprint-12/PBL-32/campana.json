@@ -1,0 +1,145 @@
+{
+  "status": "completed",
+  "conclusion": "success",
+  "sha": "150cfecd-9fc9bfe1-34ef73e7-68d0385e-07d9b583",
+  "date": "2026-11-30T03:18:48Z",
+  "url": "https://github.com/JoelLara10/ineo-pbl-entrega/actions/runs/46345917510",
+  "artifacts": [
+    [
+      "pbl32-firefox-en-1366",
+      15344815128
+    ],
+    [
+      "pbl32-firefox-es-390",
+      15344585620
+    ],
+    [
+      "pbl32-chrome-en-1366",
+      15344540760
+    ],
+    [
+      "pbl32-chrome-en-390",
+      15343907910
+    ],
+    [
+      "pbl32-chrome-es-390",
+      15343848216
+    ],
+    [
+      "pbl32-firefox-en-390",
+      15343703948
+    ],
+    [
+      "pbl32-firefox-es-1366",
+      15343683931
+    ],
+    [
+      "pbl32-chrome-es-1366",
+      15343394466
+    ]
+  ],
+  "total": 80,
+  "passed": 80,
+  "failed": 0,
+  "skipped": 0,
+  "complete_matrix": true,
+  "matrix": [
+    {
+      "name": "pbl32-firefox-en-1366",
+      "artifact": 15344815128,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-firefox-es-390",
+      "artifact": 15344585620,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-chrome-en-1366",
+      "artifact": 15344540760,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-chrome-en-390",
+      "artifact": 15343907910,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-chrome-es-390",
+      "artifact": 15343848216,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-firefox-en-390",
+      "artifact": 15343703948,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-firefox-es-1366",
+      "artifact": 15343683931,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pbl32-chrome-es-1366",
+      "artifact": 15343394466,
+      "total": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "cases": {
+    "ui_01": {
+      "total": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ui_02": {
+      "total": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ui_03_04": {
+      "total": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "uat_01": {
+      "total": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "uat_02": {
+      "total": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "uat_03": {
+      "total": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "regression_url": "https://github.com/JoelLara10/ineo-pbl-entrega/actions/runs/46345917510/job/141608041529",
+  "regression_database": "mongomock",
+  "sha_format": "SHA-1 agrupado en bloques de 8; retirar guiones para reconstruirlo"
+}

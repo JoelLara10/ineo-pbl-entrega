@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from bson import BSON
 import pytest
+from testing.credentials import TEST_USER_LOGIN
 from utils.clinical_dates import serialize_clinical_record
 
 
@@ -25,7 +26,7 @@ def test_explicit_offset_converts_once_and_calendar_fields_are_unchanged():
                          intervenciones='Vigilancia', evaluacion='Estable', estado='EN_PROCESO')),
 ])
 def test_saved_clinical_history_reports_current_utc_instant(client, endpoint, payload):
-    response = client.post('/api/v1/auth/login', json={'username': 'enfermeria.test', 'password': 'Prueba-Sprint7!'})
+    response = client.post('/api/v1/auth/login', json={'username': 'enfermeria.test', 'password': TEST_USER_LOGIN})
     headers = {'Authorization': 'Bearer ' + response.json['token']}
     url = '/api/v1/appointments/1/' + endpoint
     before = datetime.now(timezone.utc) - timedelta(seconds=1)

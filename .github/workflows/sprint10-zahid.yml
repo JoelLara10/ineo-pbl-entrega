@@ -41,6 +41,9 @@ jobs:
       - name: Start synthetic API
         working-directory: backend/api_hospital
         run: |
+          TEST_LOGIN="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          echo "INEO_TEST_LOGIN=$TEST_LOGIN" >> "$GITHUB_ENV"
+          export INEO_TEST_LOGIN="$TEST_LOGIN"
           python -m testing.contract_server > /tmp/ineo-contract-server.log 2>&1 &
           for attempt in $(seq 1 30); do
             if curl --fail http://127.0.0.1:5029/ready; then exit 0; fi

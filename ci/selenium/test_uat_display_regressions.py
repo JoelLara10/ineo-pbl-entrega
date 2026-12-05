@@ -1,4 +1,5 @@
 """Regressions reported by Zahid: actual browser theme, role navigation and history."""
+import os
 import re
 import pytest
 from selenium.webdriver.common.by import By
@@ -15,7 +16,9 @@ def login(b, role='enfermeria', theme='dark'):
     b.execute_cdp_cmd('Emulation.setAutoDarkModeOverride', {'enabled': theme == 'dark'})
     b.get(b.demo_url + '/login')
     wait(b).until(EC.visibility_of_element_located((By.NAME, 'ineo-login-username'))).send_keys(role + '.test')
-    b.find_element(By.CSS_SELECTOR, 'input[type=password]').send_keys('Prueba-Sprint7!')
+    password = os.environ.get('INEO_TEST_LOGIN')
+    assert password, 'Define INEO_TEST_LOGIN para el servidor sintético'
+    b.find_element(By.CSS_SELECTOR, 'input[type=password]').send_keys(password)
     b.find_element(By.CSS_SELECTOR, 'button.login-btn').click()
     wait(b).until(lambda d: '/login' not in d.current_url)
 

@@ -63,8 +63,12 @@
 }
 .input-group-invalid { border-color: #b91c1c; }
 .input {
-  flex: 1; border: none; outline: none;
+  flex: 1; min-width: 0; border: none; outline: none;
   padding: 16px 0; font-size: 16px; color: #2d3748; background: transparent;
+}
+.login-container .input-group-focused {
+  border-color: #3730a3;
+  box-shadow: 0 0 0 2px #3730a3;
 }
 .eye-btn { border: none; background: none; cursor: pointer; padding: 6px; display: flex; }
 .error-text { color: #e53e3e; font-size: 14px; text-align: center; margin: 0 0 12px; }

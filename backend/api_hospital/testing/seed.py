@@ -3,8 +3,9 @@ from datetime import datetime
 import os
 from urllib.parse import urlsplit
 
-import bcrypt
 from bson import ObjectId
+
+from testing.credentials import test_user_password_hash
 
 ROLES = ('admin', 'medico', 'enfermeria', 'estudios')
 COLLECTIONS = ('users', 'pacientes', 'atencion', 'signos_vitales', 'catalogo_examenes',
@@ -12,6 +13,7 @@ COLLECTIONS = ('users', 'pacientes', 'atencion', 'signos_vitales', 'catalogo_exa
 
 
 def reset(db):
+    password_hash = test_user_password_hash()
     if not db.name.startswith('ineo_test_'):
         raise ValueError('La base debe comenzar con ineo_test_.')
     for name in COLLECTIONS:
@@ -20,7 +22,7 @@ def reset(db):
         db.users.insert_one({'_id': ObjectId(f'{index:024x}'), 'id': index,
                              'username': role + '.test', 'role': role, 'activo': True,
                              'nombre': 'Usuario sintético', 'papell': role,
-                             'password': bcrypt.hashpw(b'Prueba-Sprint7!', bcrypt.gensalt(rounds=4))})
+                             'password': password_hash})
     for index in range(1, 9):
         db.pacientes.insert_one({'Id_exp': index, 'nom_pac': f'SINTETICO {index}',
                                   'papell': 'PRUEBA', 'curp': f'SINTETICO-{index:08d}',

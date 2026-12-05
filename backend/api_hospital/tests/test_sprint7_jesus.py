@@ -1,11 +1,12 @@
 """PBL-26-T3: real HTTP cases against isolated, repeatable synthetic data."""
 import pytest
+from testing.credentials import TEST_USER_LOGIN
 
 
 @pytest.mark.parametrize('role', ['admin', 'medico', 'enfermeria', 'estudios'])
 def test_each_seeded_role_logs_in_and_resolves_its_own_identity(client, isolated_database, role):
     response = client.post('/api/v1/auth/login', json={
-        'username': role + '.test', 'password': 'Prueba-Sprint7!',
+        'username': role + '.test', 'password': TEST_USER_LOGIN,
     })
     assert response.status_code == 200
     token = response.json['token']
@@ -21,7 +22,7 @@ def test_each_seeded_role_logs_in_and_resolves_its_own_identity(client, isolated
 
 
 @pytest.mark.parametrize('username,password', [
-    ('admin.test', 'incorrecta'), ('inexistente.test', 'Prueba-Sprint7!'),
+    ('admin.test', 'incorrecta'), ('inexistente.test', TEST_USER_LOGIN),
 ])
 def test_bad_credentials_cannot_access_synthetic_data(client, username, password):
     login = client.post('/api/v1/auth/login', json={'username': username, 'password': password})

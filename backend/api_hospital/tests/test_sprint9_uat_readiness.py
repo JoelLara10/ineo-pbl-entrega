@@ -1,12 +1,13 @@
 """Technical prerequisites for CP-UAT-001/002; never a human acceptance signature."""
 import pytest
+from testing.credentials import TEST_USER_LOGIN
 from services import spark_service as service
 from services.analysis_lightweight import analyze
 
 
 def login(client, role):
     response = client.post('/api/v1/auth/login', json={
-        'username': role + '.test', 'password': 'Prueba-Sprint7!',
+        'username': role + '.test', 'password': TEST_USER_LOGIN,
     })
     assert response.status_code == 200
     return {'Authorization': 'Bearer ' + response.json['token']}
