@@ -29,7 +29,10 @@ COPY static/ ./static/
 COPY testing/ ./testing/
 COPY utils/ ./utils/
 
+RUN install -d -o app -g app /app/uploads
+
 USER app
 
 EXPOSE 5001
 CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "1", "--threads", "4", "app:create_app()"]
+

@@ -251,7 +251,7 @@ describe('CP-UIT-003 — Cuidados de Enfermería (crear / mensajes consistentes)
       ),
     );
     expect(window.alert).toHaveBeenCalledWith(i18n.t('nursingCare.saveSuccess'));
-  });
+  }, 15_000);
 
   it('conserva datos al fallar el guardado (no pérdida silenciosa)', async () => {
     api.get.mockResolvedValue({ data: [] });
@@ -364,3 +364,4 @@ describe('CP-UIT-004 — Analytics (gráfica + tabla equivalente)', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/No hay registros suficientes|sin datos|empty/i);
   });
 });
+

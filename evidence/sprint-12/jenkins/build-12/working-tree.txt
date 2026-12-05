@@ -1,0 +1,10 @@
+ M backend/api_hospital/Dockerfile.oat
+ M frontend/clinica-web-react/src/tests/pbl29-uit-enfermeria-analytics.test.jsx
+?? backend/api_hospital/tests/test_sprint12_sit_joel.py
+?? ci/Jenkinsfile-sprint12
+?? ci/sprint12_gate.py
+?? ci/test_sprint12_gate.py
+?? docs/sprints/sprint-12-joel/
+?? evidence/sprint-12/
+?? qa/sprint-12/
+

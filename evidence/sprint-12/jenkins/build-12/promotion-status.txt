@@ -1,0 +1,5 @@
+DEPLOY=NO
+CP-S12-OAT-04=Pendiente de responsable de operaciones
+UAT=Pendiente de prueba real y aceptaciÃ³n del profesor
+El build no promueve a QA ni producciÃ³n.
+
