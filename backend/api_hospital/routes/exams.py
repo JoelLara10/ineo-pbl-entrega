@@ -413,7 +413,7 @@ def upload_exam_results_multiple(id_examen):
         return jsonify({'message': 'Resultados subidos correctamente'}), 200
 
     except ValueError as error:
-        return jsonify({'error': str(error)}), 400
+        return jsonify({'error': 'No se pudieron procesar los resultados. Verifique los archivos y datos enviados.'}), 400
     except Exception as e:
         print(f"Error en upload_exam_results: {e}")
         import traceback
@@ -508,7 +508,7 @@ def update_exam_results_edit(id_examen):
             return jsonify({'error': 'Error al actualizar'}), 400
         return jsonify({'message': 'Actualizado correctamente'}), 200
     except ValueError as error:
-        return jsonify({'error': str(error)}), 400
+        return jsonify({'error': 'No se pudieron procesar los resultados. Verifique los archivos y datos enviados.'}), 400
     except Exception as e:
         print(f"Error en update_exam_results_edit: {e}")
         import traceback
